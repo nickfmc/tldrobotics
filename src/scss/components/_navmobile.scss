@@ -147,6 +147,11 @@ button.c-modal-nav-button {
     .c-cl-mobile-nav button.c-close-modal-nav {
         right: 25px;
     }
+
+    // Open button is a flex item of the edge-to-edge header, not absolutely placed
+    .c-cl-mobile-nav button.c-modal-nav-button {
+        position: static;
+    }
 // END Open/Close Button
 
 // Menu Items

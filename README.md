@@ -8,6 +8,13 @@ Get ready to launch into Full Site Editing with style. Credit goes to Trevor Rob
 * gdt-plugins in Functions.php is there to make some plugin installs faster, you can comment it out once you setup your theme, no reason to leave that in there for a live site unless you want to just leave in the REQUIRE ACF message when someone deactives it.
 
 
+## LAYOUT MODEL (full width)
+* Block theme only — all views render from `templates/*.html` + `parts/*.html`. There are no PHP page templates. For a page with no header or footer, pick the **Blank Canvas** template.
+* Pages are built from full-width **sections**: ONE element (GenerateBlocks Element or Group) set to *Full width* with the `o-section` class (or the **Section** block style). Backgrounds run edge to edge; the section's direct children are held to the 1180px content column by a CSS grid. **No inner max-width wrappers.**
+* Children opt into wider tracks with `alignwide`, `alignfull`, `bleed-right`, `bleed-left`, `grid-narrow`. Full reference: `src/scss/objects/GRID.md`. Pattern authoring: `patterns.md`.
+* One gutter value: `theme.json → styles.spacing.padding` (exposed as `--grid-gutter`). Header and footer run edge to edge with that gutter.
+* The live header is the PHP partial `template-part/header/site-header.php`, swapped into the header template-part slot by `inc/gdt-custom.php`.
+
 ## DETAILS & TIPS
 * Custom ACF blocks are registerd in gdt-gutenberg.php and managed in template-part/block/blockname 
 * Theme supports Toolset blocks and WP Stackable blocks.

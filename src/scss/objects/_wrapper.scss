@@ -1,6 +1,7 @@
 /* ==========================================================================
    WRAPPERS & PAGE GRID
    ========================================================================== */
+@use "../_index" as *;
 
 // ─── Named-line page grid ────────────────────────────────────────────────────
 //
@@ -18,14 +19,27 @@
 //    minmax(--grid-gutter, 1fr)           ← elastic right gutter
 //  [full-end]
 //
+// The element carrying the grid spans the full viewport (backgrounds go
+// edge-to-edge) while its direct children sit in the content track — so a
+// full-width section needs NO inner max-width wrapper.
+//
 // Children opt in by grid-column name:
 //   default                → content track (contained)
+//   .grid-narrow           → content track, capped at --wrapper-width-narrow
 //   .grid-wide / alignwide → wide track
 //   .grid-full / alignfull → full track (edge-to-edge)
 //   .bleed-right           → content-start / full-end
 //   .bleed-left            → full-start / content-end
+//
+// Selectors:
+//   .o-section / .is-style-section — full-width page section (see _section.scss)
+//   .o-page-grid                   — same grid, no vertical rhythm
+//
+// The grid is skipped on WP constrained-layout groups: WP gives their children
+// `margin-inline: auto !important`, which would shrink grid items to their
+// content width. Constrained groups already contain their children natively.
 
-.o-page-grid {
+%o-page-grid {
   display: grid;
   grid-template-columns:
     [full-start]    minmax(var(--grid-gutter), 1fr)
@@ -46,31 +60,55 @@
   > .bleed-right { grid-column: content-start / full-end; }
   > .bleed-left  { grid-column: full-start / content-end; }
 
+  // Stacked layouts can't bleed sensibly — keep copy inside both gutters.
+  // Matches the column-stacking breakpoint in _blocks-default.scss (<= medium).
+  @media (width <= $bp-medium) {
+    > .bleed-right,
+    > .bleed-left { grid-column: content; }
+  }
+
   // Named utility classes (non-WP contexts)
   > .grid-content { grid-column: content; }
   > .grid-wide    { grid-column: wide; }
   > .grid-full    { grid-column: full; }
+  > .grid-narrow  {
+    grid-column: content;
+    justify-self: center;
+    max-width: var(--wrapper-width-narrow);
+    width: 100%;
+  }
+
+  // Grid children manage their own width — cancel WP's alignfull/wide sizing
+  > .alignfull,
+  > .alignwide {
+    margin-inline: 0;
+    max-width: none;
+    width: auto;
+  }
 }
 
-// ─── Subgrid for nested alignment ────────────────────────────────────────────
-//
-// Full-bleed / bleed children that need their own children to align to the
-// same named tracks. Apply .o-subgrid to the child element, or rely on the
-// automatic subgrid applied to alignfull / bleed-* children.
+.o-page-grid,
+:is(.o-section, .is-style-section):not(.is-layout-constrained) {
+  @extend %o-page-grid;
+}
 
-.o-page-grid > .o-subgrid,
-.o-page-grid > .alignfull,
-.o-page-grid > .bleed-right,
-.o-page-grid > .bleed-left {
+// ─── Subgrid for nested alignment (opt-in) ───────────────────────────────────
+//
+// Add .o-subgrid to a direct child that spans more than the content track
+// (alignfull, bleed-*, grid-full) when ITS children must still line up with the
+// page tracks — e.g. a full-width coloured band with copy in the content column.
+
+.o-subgrid {
   display: grid;
   grid-template-columns: subgrid;
 
+  > *             { grid-column: content; }
   > .grid-content { grid-column: content; }
   > .grid-wide    { grid-column: wide; }
   > .grid-full    { grid-column: full; }
 }
 
-// ─── Classic wrappers (kept for backward compat / simple contexts) ─────────
+// ─── Classic wrappers (non-section contexts, e.g. PHP partials) ──────────────
 
 .o-wrapper {
   margin-inline: auto;

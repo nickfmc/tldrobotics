@@ -9,15 +9,11 @@
 // ++ show main navigation wrapper when the time is right ++++++++++++++++++++++++++++++++++++
 @media (width >= $bp-large) {
   .c-main-navigation {
-    /* DISPLAY FULL SIZE MENU */
-    padding-left: calc(var(--logo-size) + 1rem);
-    width: 100%;
-    position: absolute;
-    right: 0;
-    top: 0;
-    min-width: 60%;
+    /* DISPLAY FULL SIZE MENU — flex item of .c-page-header, pushed right */
+    align-items: center;
     display: flex;
     justify-content: flex-end;
+    margin-left: auto;
   }
 }
 

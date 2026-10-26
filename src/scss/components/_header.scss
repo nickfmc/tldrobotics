@@ -2,12 +2,19 @@
    HEADER
    ========================================================================== */
 
+// Edge-to-edge header bar: logo hard left, nav hard right, fluid gutter only.
+// The header itself is the flex row (no inner wrapper) and the positioning
+// context for #search-popup.
 .c-page-header {
+  align-items: center;
   background: #fff;
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
-  height: 100px;  
-  padding-left: 25px;
-  padding-right: 25px;
+  display: flex;
+  gap: 1rem;
+  height: var(--page-header-height);
+  justify-content: space-between;
+  padding-inline: var(--grid-gutter);
+  position: relative;
   // enable styles below for usage with headroom.js
   // position: fixed;
   // top: 0;

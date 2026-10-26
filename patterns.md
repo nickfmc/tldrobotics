@@ -56,44 +56,55 @@ add_action( 'init', 'mytheme_register_pattern_category' );
 GB Pro v2 uses a single block type for all containers: `generateblocks/element`.  
 A heading/text element uses: `generateblocks/text`.
 
-### The Two-Shell Row Pattern
+### The One-Shell Section Pattern (full-width, no inner wrapper)
 
-Every horizontal section on the page uses this structure:
+This theme is a **full-width** site: every horizontal section is a **single**
+element whose background runs edge to edge, with its content held to the
+content column by the theme's section grid. There is **no inner max-width
+container** — do not add one.
 
 ```
-[outer: full-width wrapper]     ← background colour, vertical padding live here
-  [inner: max-width container]  ← centres content to --gb-container-width
-    [content]                   ← headings, paragraphs, grids, etc.
+[section: alignfull + o-section]   ← background, vertical rhythm, AND content width
+  [content]                        ← headings, paragraphs, grids — sit in the 1180px track
+  [content.alignwide]              ← 1400px track
+  [content.bleed-right]            ← content column's left edge → viewport's right edge
 ```
-
-#### Outer wrapper block
 
 ```html
-<!-- wp:generateblocks/element {"uniqueId":"XXXXXXXX","tagName":"div","align":"full","className":"alignfull pat-section-name"} -->
-<div class="alignfull pat-section-name">
-  [inner container]
+<!-- wp:generateblocks/element {"uniqueId":"XXXXXXXX","tagName":"div","align":"full","className":"alignfull o-section pat-section-name"} -->
+<div class="alignfull o-section pat-section-name">
+  [content blocks — direct children]
 </div>
 <!-- /wp:generateblocks/element -->
 ```
 
-- `"align":"full"` makes the block full-width in the editor.
-- `"className":"alignfull"` applies the CSS class that removes the max-width constraint.
-- When you add styles (background, padding), append `gb-element-{uniqueId}` to the HTML class list.
+- `"align":"full"` / `alignfull` — the section breaks out of post-content to the viewport edges (WP root-padding-aware alignment; no `100vw` tricks).
+- `o-section` — turns the element into the named-line page grid (`src/scss/objects/_wrapper.scss`) and adds `padding-block: var(--section-space)`. Direct children land in the content track automatically.
+- Editors can apply the same thing from the sidebar: **Styles → Section** (`is-style-section`) on a GB Element or Group.
+- Background colour/image goes on the section element. **Don't set horizontal padding** on it — the grid's gutter tracks handle that.
+- Vertical padding: `o-section` supplies it. Use `o-section--tight` or `o-section--flush` instead of hard-coding `paddingTop/Bottom`, unless the design needs a one-off value.
 
-#### Inner container block (max-width centering)
+#### Child placement classes
 
-```html
-<!-- wp:generateblocks/element {"uniqueId":"YYYYYYYY","tagName":"div","className":"pat-section-name__inner","styles":{"maxWidth":"var(--gb-container-width)","marginLeft":"auto","marginRight":"auto"},"css":".gb-element-YYYYYYYY{margin-left:auto;margin-right:auto;max-width:var(--gb-container-width))"} -->
-<div class="pat-section-name__inner gb-element-YYYYYYYY">
-  [content]
-</div>
-<!-- /wp:generateblocks/element -->
-```
+| Class on a direct child | Track |
+|---|---|
+| *(none)* | content (1180px) |
+| `grid-narrow` | content, capped at 760px and centred |
+| `alignwide` / `grid-wide` | wide (1400px) |
+| `alignfull` / `grid-full` | full viewport width |
+| `bleed-right` | content-start → right viewport edge (collapses to content below 768px) |
+| `bleed-left` | left viewport edge → content-end (collapses to content below 768px) |
 
-- `--gb-container-width` is set globally in GenerateBlocks plugin settings (typically 1240px).
-- The inner container handles **horizontal** centering only. Vertical padding goes on the outer wrapper.
+A child that spans more than the content track but whose own children must line
+up with the page columns gets `o-subgrid` (opt-in).
 
----
+#### Core Group alternative
+
+A core **Group** set to *Full width* with the **constrained** layout (WP's
+default for Group) also needs no inner wrapper — WP contains its children
+natively. Add `o-section` for the vertical rhythm. The grid is deliberately
+skipped on constrained groups, so `bleed-*` only works on a GB Element or a
+Group whose layout is *Flow* (`"layout":{"type":"default"}`).
 
 ## 3. The `styles` and `css` Attributes
 
@@ -182,18 +193,18 @@ Never reuse the IDs from the user's own editor content. If the user pastes their
 ### Single column (no grid)
 
 ```html
-<!-- wp:generateblocks/element {outer} -->
-<div class="alignfull pat-section gb-element-outer">
-  <!-- wp:generateblocks/element {inner: max-width} -->
-  <div class="pat-section__inner gb-element-inner">
-    <!-- wp:heading ... -->
-    <!-- wp:paragraph ... -->
-    <!-- wp:buttons ... -->
-  </div>
-  <!-- /wp:generateblocks/element -->
+<!-- wp:generateblocks/element {section: alignfull o-section} -->
+<div class="alignfull o-section pat-section gb-element-outer">
+  <!-- wp:heading ... -->
+  <!-- wp:paragraph ... -->
+  <!-- wp:buttons ... -->
 </div>
 <!-- /wp:generateblocks/element -->
 ```
+
+### Text + image bleeding to the edge
+
+Put the two-column grid/columns block on a `bleed-right` child of the section — see `patterns/section-split-bleed.php`.
 
 ### Two columns — image left, text right
 
@@ -245,8 +256,7 @@ Every `generateblocks/element` block must carry a `pat-` prefixed `className`. T
 ### Naming convention (BEM-style)
 
 ```
-pat-{section}               ← outer wrapper
-pat-{section}__inner        ← max-width container
+pat-{section}               ← the section element (alignfull o-section)
 pat-{section}__grid         ← CSS grid wrapper
 pat-{section}__col-image    ← image column
 pat-{section}__col-text     ← text column
@@ -258,10 +268,10 @@ pat-{section}__stat-line    ← decorative accent line
 ### How to add to the block attribute
 
 ```json
-{"uniqueId":"a0100001","tagName":"div","align":"full","className":"alignfull pat-hero","styles":{...},"css":"..."}
+{"uniqueId":"a0100001","tagName":"div","align":"full","className":"alignfull o-section pat-hero","styles":{...},"css":"..."}
 ```
 
-HTML: `<div class="alignfull pat-hero gb-element-a0100001">`
+HTML: `<div class="alignfull o-section pat-hero gb-element-a0100001">`
 
 For elements with **no styles** (plain structural divs):
 
@@ -354,8 +364,8 @@ Use the **Figma Dev Mode MCP** to pull exact values before writing patterns.
 
 | Figma value | Where it goes in the pattern |
 |---|---|
-| Frame padding (`px-[205px]`, `py-[120px]`) | `paddingTop/Bottom` on outer wrapper |
-| Gap between sections (`gap-[88px]`) | `gap` on inner flex container |
+| Frame padding (`py-[120px]`) | `o-section` rhythm, or `paddingTop/Bottom` on the section for one-offs. Ignore horizontal frame padding — the grid gutters/tracks replace it |
+| Gap between stacked items (`gap-[88px]`) | `gap` on a flex/grid child of the section (sections themselves stack flush) |
 | Column gap (`gap-[54px]`) | `columnGap` on grid element |
 | Fixed column width (`w-[344px]`) | `gridTemplateColumns: "344px 1fr"` |
 | Background colour (`bg-[#8c3641]`) | `backgroundColor` on outer wrapper |
@@ -399,14 +409,12 @@ Copy this as the starting point for any new section pattern:
  * Description: Brief description of this section.
  */
 ?>
-<!-- wp:generateblocks/element {"uniqueId":"XXXXXXXX","tagName":"div","align":"full","className":"alignfull pat-name-here","styles":{"paddingTop":"60px","paddingBottom":"60px"},"css":".gb-element-XXXXXXXX{padding-bottom:60px;padding-top:60px}"} -->
-<div class="alignfull pat-name-here gb-element-XXXXXXXX"><!-- wp:generateblocks/element {"uniqueId":"YYYYYYYY","tagName":"div","className":"pat-name-here__inner","styles":{"marginLeft":"auto","marginRight":"auto","maxWidth":"var(--gb-container-width)"},"css":".gb-element-YYYYYYYY{margin-left:auto;margin-right:auto;max-width:var(--gb-container-width))"} -->
-<div class="pat-name-here__inner gb-element-YYYYYYYY">
+<!-- wp:generateblocks/element {"uniqueId":"XXXXXXXX","tagName":"div","align":"full","className":"alignfull o-section pat-name-here"} -->
+<div class="alignfull o-section pat-name-here">
 
-  <!-- content goes here -->
+  <!-- content goes here — direct children, no inner container -->
 
 </div>
-<!-- /wp:generateblocks/element --></div>
 <!-- /wp:generateblocks/element -->
 ```
 
@@ -418,7 +426,8 @@ Copy this as the starting point for any new section pattern:
 - [ ] `styles` and `css` attributes are in sync
 - [ ] CSS properties in `css` string are alphabetically ordered
 - [ ] `gb-element-{uniqueId}` class appears in the HTML element (only when `css` attribute is present)
-- [ ] `alignfull` class is on the outer wrapper HTML element (only when `align:"full"` is set)
+- [ ] The section is ONE element: `align:"full"` + `alignfull o-section` — no inner max-width container
+- [ ] No horizontal padding on the section (the grid gutters handle it)
 - [ ] All images have meaningful `alt` text placeholders
 - [ ] Button links have `href="#"` as placeholder
 - [ ] Run `php -l patterns/your-file.php` — no syntax errors

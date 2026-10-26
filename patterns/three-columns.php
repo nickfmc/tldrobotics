@@ -6,11 +6,11 @@
  * Description: Three-column layout with heading and body text per column. Good for features or services.
  */
 ?>
-<!-- wp:group {"align":"full","className":"o-section","style":{"spacing":{"padding":{"top":"var:preset|spacing|16","bottom":"var:preset|spacing|16"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull o-section" style="padding-top:var(--wp--preset--spacing--16);padding-bottom:var(--wp--preset--spacing--16)">
+<!-- wp:group {"align":"full","className":"o-section","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull o-section">
 
-    <!-- wp:columns {"isStackedOnMobile":true} -->
-    <div class="wp-block-columns">
+    <!-- wp:columns {"align":"wide","isStackedOnMobile":true} -->
+    <div class="wp-block-columns alignwide">
 
         <!-- wp:column -->
         <div class="wp-block-column">

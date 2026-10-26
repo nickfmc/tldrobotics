@@ -113,6 +113,14 @@
         "color": {
             "background": "var(--wp--preset--color--white)"
         },
+        "spacing": {
+            "padding": {
+                "top": "0",
+                "bottom": "0",
+                "left": "clamp(1rem, 5vw, 3rem)",
+                "right": "clamp(1rem, 5vw, 3rem)"
+            }
+        },
         "typography": {
             "fontFamily": "var(--wp--preset--font-family--primary)",
             "fontSize": "var(--wp--preset--font-size--base)",
@@ -201,6 +209,10 @@
             }
         }
     },
+
+    "customTemplates": [
+        { "name": "blank", "title": "Blank Canvas (no header/footer)", "postTypes": [ "page" ] }
+    ],
 
     "templateParts": [
         { "name": "header", "title": "Header", "area": "header" },

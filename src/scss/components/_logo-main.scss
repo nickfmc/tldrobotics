@@ -4,8 +4,8 @@
 @use "../_index" as *;
 
 .c-logo-main {
-  position: absolute;
-  top: 18px;
+  flex-shrink: 0;
+  position: relative;
   z-index: z(default);
   & a {
     display: block;

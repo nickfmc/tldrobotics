@@ -1,3 +1,22 @@
+# v3.0.0
+## 26-10-2026
+1. [](#new)
+    * Full-width layout model: one-element `.o-section` sections (named-line grid, no inner wrapper), `--section-space` rhythm, `.grid-narrow`, "Section" block style for Group + GB Element
+    * Blank Canvas custom template (replaces pg-blank.php)
+    * `section-split-bleed` pattern
+1. [](#improved)
+    * Root padding in theme.json drives all gutters; alignfull uses WP root-padding-aware alignment (removed 100vw / translateX breakout hacks)
+    * Header and footer run edge to edge; header is a flex row (no absolute logo/nav)
+    * Header / main / footer stack flush (WP's 24px root block gap removed) so a hero sits directly under the header
+    * hero + three-columns patterns rebuilt as single-element sections
+    * List / heading-style rules re-scoped from `.editor-content` to `.wp-block-post-content` so they apply on block templates
+    * Subgrid is opt-in (`.o-subgrid`) only
+1. [](#removed)
+    * Legacy PHP templates (page, pg-*, single, archive, search, 404, index, header, footer, sidebar, comments, searchform, template-part/post/*); a11y widget markup kept in template-part/a11y-widget.php (unhooked)
+1. [](#bugfix)
+    * search.html rendered the footer twice
+    * Skip links output twice
+
 # v2.2.2
 ## 18-02-2020
 1. [](#bugfix)

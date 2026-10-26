@@ -1,7 +1,43 @@
 /* ==========================================================================
-   SECTIONS (these are single layout sections, or rows if you will)
+   SECTIONS — full-width page bands (one element, no inner wrapper)
    ========================================================================== */
 
-.o-section {
-  background-color: transparent;
+// A section is a single element (GenerateBlocks Element or core Group) set to
+// align: full. The background spans the viewport; children are contained by
+// one of two mechanisms:
+//
+//   GB Element / flow-layout Group + .o-section
+//       → named-line grid from _wrapper.scss (supports bleed-right/left)
+//   Constrained-layout Group + .o-section
+//       → WP's native constrained layout (children max contentSize)
+//
+// Either way this file only adds the vertical rhythm.
+//
+// Editors can add the class by hand or pick the "Section" block style
+// (.is-style-section), which is identical.
+
+.o-section,
+.is-style-section {
+  padding-block: var(--section-space);
+  position: relative;
+}
+
+.o-section--tight {
+  padding-block: var(--section-space-tight);
+}
+
+.o-section--flush {
+  padding-block: 0;
+}
+
+
+// Split section (patterns/section-split-bleed.php): image fills its column
+.c-split-bleed .wp-block-image {
+  margin: 0;
+
+  img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
 }

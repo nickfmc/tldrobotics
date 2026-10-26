@@ -20,6 +20,15 @@ registerBlockStyle( 'core/columns', {
 	label: 'No Gutters',
 } );
 
+// Full-width page section (.is-style-section = .o-section) — set the block to
+// "Full width" alignment; children are contained without an inner wrapper.
+[ 'core/group', 'generateblocks/element' ].forEach( ( blockName ) =>
+	registerBlockStyle( blockName, {
+		name: 'section',
+		label: 'Section',
+	} )
+);
+
 // GenerateBlocks — text block styles
 [
 	{ name: 'h1-style', label: 'H1 Style' },

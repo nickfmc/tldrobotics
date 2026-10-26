@@ -13,7 +13,7 @@
     padding: 0;
     position: absolute;
     top: 0.33rem;
-    right: 0.5rem;
+    right: var(--grid-gutter);
     & li {
       border-left: 1px solid #000;
       display: inline-block;

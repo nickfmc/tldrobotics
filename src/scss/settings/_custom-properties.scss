@@ -23,11 +23,13 @@
   --heading-color: var(--color-gray-dark);
 
   // ++ LAYOUT +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-  // Fluid gutter — ~16px at 320px viewport, ~25px at 500px, max 48px
-  --grid-gutter: clamp(1rem, 5vw, 3rem);
-  // Fixed safe-edge padding for FSE constrained content areas.
-  // alignfull blocks use negative margins to break out of this.
-  --content-padding-inline: 25px;
+  // Fluid gutter — ~16px at 320px viewport, ~25px at 500px, max 48px.
+  // Source of truth is theme.json styles.spacing.padding (WP root padding);
+  // the clamp is a fallback for contexts where WP's var isn't output.
+  --grid-gutter: var(--wp--style--root--padding-left, clamp(1rem, 5vw, 3rem));
+  // Vertical rhythm for full-width sections (.o-section)
+  --section-space: clamp(3rem, 6vw, 6rem);
+  --section-space-tight: clamp(2rem, 4vw, 3.5rem);
 
   // Alias WP-generated layout tokens (fallbacks for editor context)
   --wrapper-width-base:   var(--wp--style--global--content-size, 1180px);
