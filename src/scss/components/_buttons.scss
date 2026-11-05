@@ -32,3 +32,49 @@
     top: 3px;
   }
 }
+
+
+// Brand pill buttons: add the class to a core Button block.
+.wp-block-button[class*="c-btn--"] .wp-block-button__link {
+  align-items: center;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 30px;
+  display: inline-flex;
+  font-size: 1rem;
+  font-weight: 500;
+  justify-content: center;
+  line-height: 1.25;
+  min-height: 40px;
+  padding: 5px 24px;
+  text-decoration: none;
+  transition: var(--transition-ease);
+  white-space: nowrap;
+
+  &:hover { opacity: 0.85; }
+}
+
+.wp-block-button.c-btn--teal .wp-block-button__link {
+  background: var(--wp--preset--color--secondary);
+  color: var(--wp--preset--color--tld-black);
+}
+
+.wp-block-button.c-btn--blue .wp-block-button__link {
+  background: var(--wp--preset--color--primary);
+  color: var(--wp--preset--color--white);
+}
+
+.wp-block-button.c-btn--white .wp-block-button__link {
+  background: var(--wp--preset--color--white);
+  color: var(--wp--preset--color--navy);
+}
+
+.wp-block-button.c-btn--white-blue .wp-block-button__link {
+  background: var(--wp--preset--color--white);
+  color: var(--wp--preset--color--primary);
+}
+
+.wp-block-button.c-btn--outline-light .wp-block-button__link {
+  border-color: var(--wp--preset--color--white);
+  color: var(--wp--preset--color--white);
+}

@@ -18,8 +18,13 @@
                 { "name": "Light",       "slug": "light",       "color": "#f9fafb"     },
                 { "name": "Dark Grey",   "slug": "dark-grey",   "color": "#121212"     },
                 { "name": "Medium Grey", "slug": "medium-grey", "color": "#6b7280"     },
-                { "name": "Primary",     "slug": "primary",     "color": "#1d4ed8"     },
-                { "name": "Secondary",   "slug": "secondary",   "color": "#7c3aed"     },
+                { "name": "TLD Blue",    "slug": "primary",     "color": "#014f9a"     },
+                { "name": "Robotics Teal", "slug": "secondary", "color": "#00939d"     },
+                { "name": "TLD Black",   "slug": "tld-black",   "color": "#131e29"     },
+                { "name": "Navy",        "slug": "navy",        "color": "#003057"     },
+                { "name": "Teal 2",      "slug": "teal-2",      "color": "#9cdbd9"     },
+                { "name": "Teal 3",      "slug": "teal-3",      "color": "#d3f2f1"     },
+                { "name": "Mist",        "slug": "mist",        "color": "#dde5ed"     },
                 { "name": "Transparent", "slug": "transparent", "color": "transparent" }
             ],
             "gradients": [
@@ -40,13 +45,13 @@
             "defaultFontSizes": false,
             "fontFamilies": [
                 {
-                    "fontFamily": "'Inter', sans-serif",
-                    "name": "Inter",
+                    "fontFamily": "'Google Sans', sans-serif",
+                    "name": "Google Sans",
                     "slug": "primary"
                 },
                 {
-                    "fontFamily": "'Inter', serif",
-                    "name": "Inter Serif",
+                    "fontFamily": "'Space Grotesk', sans-serif",
+                    "name": "Space Grotesk",
                     "slug": "secondary"
                 }
             ],

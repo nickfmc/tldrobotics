@@ -1,0 +1,1550 @@
+{
+ "redirects": [
+  {
+   "old": "https://tracteasy.com/news/tld-robotics-launched-as-alvest-group-acquires-easymile-and-tracteasy/",
+   "new": "/news/tld-robotics-launched-as-alvest-group-acquires-easymile-and-tracteasy/",
+   "slug_changed": false,
+   "title": "TLD Robotics Launched as ALVEST Group Acquires EasyMile and TractEasy"
+  },
+  {
+   "old": "https://tracteasy.com/news/tracteasy-deploys-autonomous-cargo-operations-at-istanbul-airport/",
+   "new": "/news/tld-robotics-deploys-autonomous-cargo-operations-at-istanbul-airport/",
+   "slug_changed": true,
+   "title": "TLD Robotics Deploys Autonomous Cargo Operations at Istanbul Airport"
+  },
+  {
+   "old": "https://tracteasy.com/news/from-trials-to-scale-the-shift-to-level-4-autonomous-gse/",
+   "new": "/news/from-trials-to-scale-the-shift-to-level-4-autonomous-gse/",
+   "slug_changed": false,
+   "title": "From trials to scale: The shift to level 4 autonomous GSE"
+  },
+  {
+   "old": "https://tracteasy.com/news/tracteasys-eztow-delivers-120-daily-autonomous-missions-at-lufthansa-cargo-frankfurt/",
+   "new": "/news/tld-robotics-eztow-delivers-120-daily-autonomous-missions-at-lufthansa-cargo-frankfurt/",
+   "slug_changed": true,
+   "title": "TLD Robotics’ EZTow delivers 120 daily autonomous missions at Lufthansa Cargo Frankfurt"
+  },
+  {
+   "old": "https://tracteasy.com/news/tracteasy-supports-japan-airlines-milestone-level-4-autonomous-towing-narita-airport/",
+   "new": "/news/tld-robotics-supports-japan-airlines-milestone-level-4-autonomous-towing-narita-airport/",
+   "slug_changed": true,
+   "title": "TLD Robotics Supports Japan Airlines in Milestone Level 4 Autonomous Towing at Narita International Airport"
+  },
+  {
+   "old": "https://tracteasy.com/news/tracteasy-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing/",
+   "new": "/news/tld-robotics-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing/",
+   "slug_changed": true,
+   "title": "TLD Robotics Announces Partnership with Munich Airport to Advance Autonomous Cargo Towing"
+  },
+  {
+   "old": "https://tracteasy.com/news/tracteasy-reveals-serial-ready-ezdolly-at-international-gse-expo-2025-in-las-vegas/",
+   "new": "/news/tld-robotics-reveals-serial-ready-ezdolly-at-international-gse-expo-2025-in-las-vegas/",
+   "slug_changed": true,
+   "title": "TLD Robotics Reveals Serial-Ready EZDolly at International GSE Expo 2025 in Las Vegas"
+  },
+  {
+   "old": "https://tracteasy.com/news/dnata-first-to-deploy-multiple-autonomous-vehicles-in-live-airport-baggage-operations/",
+   "new": "/news/dnata-first-to-deploy-multiple-autonomous-vehicles-in-live-airport-baggage-operations/",
+   "slug_changed": false,
+   "title": "dnata rolls out autonomous vehicles in airport operations"
+  },
+  {
+   "old": "https://tracteasy.com/news/new-feature-automated-hooking-and-unhooking/",
+   "new": "/news/new-feature-automated-hooking-and-unhooking/",
+   "slug_changed": false,
+   "title": "New feature: Automated hooking and unhooking"
+  },
+  {
+   "old": "https://tracteasy.com/news/tracteasy-sets-new-standard-with-record-length-autonomous-tandem-tow-at-major-european-tier-1-automotive-supplier/",
+   "new": "/news/tld-robotics-sets-new-standard-with-record-length-autonomous-tandem-tow-at-major-european-tier-1-automotive-supplier/",
+   "slug_changed": true,
+   "title": "TLD Robotics sets new standard with record-length autonomous tandem tow at major European Tier 1 automotive supplier"
+  },
+  {
+   "old": "https://tracteasy.com/news/tracteasy-deploys-eztow-autonomous-tow-tractor-with-airbus/",
+   "new": "/news/tld-robotics-deploys-eztow-autonomous-tow-tractor-with-airbus/",
+   "slug_changed": true,
+   "title": "TLD Robotics deploys EZTow autonomous tow tractor with Airbus"
+  },
+  {
+   "old": "https://tracteasy.com/news/tracteasy-announces-first-level-4-autonomous-baggage-towing-in-japan/",
+   "new": "/news/tld-robotics-announces-first-level-4-autonomous-baggage-towing-in-japan/",
+   "slug_changed": true,
+   "title": "TLD Robotics Announces First Level 4 Autonomous Baggage Towing in Japan"
+  },
+  {
+   "old": "https://tracteasy.com/news/industrial-automation-is-for-everyone/",
+   "new": "/news/industrial-automation-is-for-everyone/",
+   "slug_changed": false,
+   "title": "Industrial automation is for everyone"
+  },
+  {
+   "old": "https://tracteasy.com/news/tracteasys-autonomous-cargo-dolly-reaches-next-milestone-for-series-production-expands-interest/",
+   "new": "/news/tld-robotics-autonomous-cargo-dolly-reaches-next-milestone-for-series-production-expands-interest/",
+   "slug_changed": true,
+   "title": "TLD Robotics’ autonomous cargo dolly reaches next milestone for series production, expands interest"
+  },
+  {
+   "old": "https://tracteasy.com/news/tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling/",
+   "new": "/news/tld-robotics-and-synaos-announce-partnership-to-advance-automated-material-handling/",
+   "slug_changed": true,
+   "title": "TLD Robotics and SYNAOS Announce Partnership to Advance Automated Material Handling"
+  },
+  {
+   "old": "https://tracteasy.com/news/ghi-panel-debrief-the-future-of-ground-handling-and-the-role-of-automation/",
+   "new": "/news/ghi-panel-debrief-the-future-of-ground-handling-and-the-role-of-automation/",
+   "slug_changed": false,
+   "title": "GHI panel debrief: The future of ground handling and the role of automation"
+  },
+  {
+   "old": "https://tracteasy.com/news/tracteasy-gmbh-launches/",
+   "new": "/news/tracteasy-gmbh-launches/",
+   "slug_changed": false,
+   "title": "TractEasy GmbH launches"
+  },
+  {
+   "old": "https://tracteasy.com/news/addressing-the-legal-framework-for-autonomous-vehicles-at-airports/",
+   "new": "/news/addressing-the-legal-framework-for-autonomous-vehicles-at-airports/",
+   "slug_changed": false,
+   "title": "Addressing the legal framework for autonomous vehicles at airports"
+  },
+  {
+   "old": "https://tracteasy.com/news/sustainability-through-efficiency-autonomous-vehicles-integration-with-airport-sustainability-goals/",
+   "new": "/news/sustainability-through-efficiency-autonomous-vehicles-integration-with-airport-sustainability-goals/",
+   "slug_changed": false,
+   "title": "Sustainability through efficiency: Autonomous vehicles integration with airport sustainability goals"
+  },
+  {
+   "old": "https://tracteasy.com/news/the-power-of-cross-industry-application/",
+   "new": "/news/the-power-of-cross-industry-application/",
+   "slug_changed": false,
+   "title": "The power of cross-industry application"
+  },
+  {
+   "old": "https://tracteasy.com/news/tracteasy-launches-autonomous-cargo-dolly/",
+   "new": "/news/tld-robotics-launches-autonomous-cargo-dolly/",
+   "slug_changed": true,
+   "title": "TLD Robotics launches autonomous cargo dolly"
+  },
+  {
+   "old": "https://tracteasy.com/news/tracteasy-achieves-record-breaking-summer-with-major-orders-and-market-milestones/",
+   "new": "/news/tld-robotics-achieves-record-breaking-summer-with-major-orders-and-market-milestones/",
+   "slug_changed": true,
+   "title": "TLD Robotics achieves record-breaking summer with major orders and market milestones"
+  },
+  {
+   "old": "https://tracteasy.com/news/tracteasy-announces-deployment-in-partnership-with-dnata/",
+   "new": "/news/tld-robotics-announces-deployment-in-partnership-with-dnata/",
+   "slug_changed": true,
+   "title": "TLD Robotics announces deployment in partnership with dnata"
+  },
+  {
+   "old": "https://tracteasy.com/news/eztow-autonomous-tow-tractor-deployed-at-greenville-spartanburg-international-airport/",
+   "new": "/news/eztow-autonomous-tow-tractor-deployed-at-greenville-spartanburg-international-airport/",
+   "slug_changed": false,
+   "title": "EZTow Autonomous Tow Tractor deployed at Greenville-Spartanburg International Airport"
+  },
+  {
+   "old": "https://tracteasy.com/news/tracteasy-selected-to-automate-outdoor-flow-for-major-european-manufacturer/",
+   "new": "/news/tld-robotics-selected-to-automate-outdoor-flow-for-major-european-manufacturer/",
+   "slug_changed": true,
+   "title": "TLD Robotics selected to automate outdoor flow for major European manufacturer"
+  },
+  {
+   "old": "https://tracteasy.com/news/alvest-group-and-easymile-officially-launch-joint-venture/",
+   "new": "/news/alvest-group-and-easymile-officially-launch-joint-venture/",
+   "slug_changed": false,
+   "title": "Alvest Group and EasyMile officially launch joint venture"
+  },
+  {
+   "old": "https://tracteasy.com/news/airport-autonomous-tow-tractor-adoption-is-ready-for-take-off/",
+   "new": "/news/airport-autonomous-tow-tractor-adoption-is-ready-for-take-off/",
+   "slug_changed": false,
+   "title": "Airport autonomous tow tractor adoption is ready for take off"
+  },
+  {
+   "old": "https://tracteasy.com/news/isitec-international-partners-with-tracteasy/",
+   "new": "/news/isitec-international-partners-with-tld-robotics/",
+   "slug_changed": true,
+   "title": "ISITEC International partners with TLD Robotics"
+  },
+  {
+   "old": "https://tracteasy.com/news/news-1/",
+   "new": "/news/news-1/",
+   "slug_changed": false,
+   "title": "Driverless tow-tractor in 3-shift operations at major German car manufacturing plant"
+  },
+  {
+   "old": "https://tracteasy.com/news/autonomous-baggage-towing-in-the-snow-at-oslo-gardermoen-airport/",
+   "new": "/news/autonomous-baggage-towing-in-the-snow-at-oslo-gardermoen-airport/",
+   "slug_changed": false,
+   "title": "Autonomous baggage towing in the snow at Oslo Gardermoen Airport"
+  },
+  {
+   "old": "https://tracteasy.com/news/tracteasy-joins-john-deere-supply-base/",
+   "new": "/news/tld-robotics-joins-john-deere-supply-base/",
+   "slug_changed": true,
+   "title": "TLD Robotics joins John Deere supply base"
+  },
+  {
+   "old": "https://tracteasy.com/news/act-provides-chargers-for-tracteasy-eztow-deployments-in-the-us-and-france/",
+   "new": "/news/act-provides-chargers-for-tld-robotics-eztow-deployments-in-the-us-and-france/",
+   "slug_changed": true,
+   "title": "ACT provides chargers for TLD Robotics EZTow deployments in the US and France"
+  },
+  {
+   "old": "https://tracteasy.com/news/choosing-the-right-material-handling-solution-to-automate-an-outdoor-logistics-flow/",
+   "new": "/news/choosing-the-right-material-handling-solution-to-automate-an-outdoor-logistics-flow/",
+   "slug_changed": false,
+   "title": "Choosing the “right” material handling solution to automate an outdoor logistics flow"
+  },
+  {
+   "old": "https://tracteasy.com/news/how-fully-autonomous-tow-tractors-transform-industrial-manufacturing-flows/",
+   "new": "/news/how-fully-autonomous-tow-tractors-transform-industrial-manufacturing-flows/",
+   "slug_changed": false,
+   "title": "How fully autonomous tow tractors transform industrial manufacturing flows"
+  },
+  {
+   "old": "https://tracteasy.com/news/driving-change-in-aviation-the-use-case-for-autonomous-vehicles/",
+   "new": "/news/driving-change-in-aviation-the-use-case-for-autonomous-vehicles/",
+   "slug_changed": false,
+   "title": "Driving change in aviation: The use case for autonomous vehicles"
+  },
+  {
+   "old": "https://tracteasy.com/news/autonomous-baggage-tractor-at-toulouse-blagnac-airport-goes-fully-driverless-and-extends-route/",
+   "new": "/news/autonomous-baggage-tractor-at-toulouse-blagnac-airport-goes-fully-driverless-and-extends-route/",
+   "slug_changed": false,
+   "title": "Autonomous baggage tractor at Toulouse-Blagnac Airport goes fully driverless and extends route"
+  },
+  {
+   "old": "https://tracteasy.com/news/there-is-money-to-be-made-in-driverless-logistics/",
+   "new": "/news/there-is-money-to-be-made-in-driverless-logistics/",
+   "slug_changed": false,
+   "title": "There is money to be made in driverless logistics"
+  },
+  {
+   "old": "https://tracteasy.com/news-category/news/",
+   "new": "/news-category/news/",
+   "slug_changed": false,
+   "title": "News Category: news"
+  },
+  {
+   "old": "https://tracteasy.com/news-category/insights/",
+   "new": "/news-category/articles/",
+   "slug_changed": true,
+   "title": "News Category: insights"
+  },
+  {
+   "old": "https://tracteasy.com/news/",
+   "new": "/news/",
+   "slug_changed": false,
+   "title": "News archive"
+  },
+  {
+   "old": "https://tracteasy.com/news/feed/",
+   "new": "/news/feed/",
+   "slug_changed": false,
+   "title": "News RSS feed"
+  },
+  {
+   "old": "https://tracteasy.com/news/page/(.*)",
+   "new": "/news/page/$1",
+   "slug_changed": false,
+   "title": "News pagination (regex; old site paged differently, new has 5 pages of 9)"
+  }
+ ],
+ "replaced": [
+  {
+   "post": "tracteasy-deploys-autonomous-cargo-operations-at-istanbul-airport",
+   "field": "title",
+   "context": "[[TractEasy]] Deploys Autonomous Cargo Operations at Istanbul Airport"
+  },
+  {
+   "post": "tracteasys-eztow-delivers-120-daily-autonomous-missions-at-lufthansa-cargo-frankfurt",
+   "field": "title",
+   "context": "[[TractEasy’s]] EZTow delivers 120 daily autonomous missions at Lufthansa C"
+  },
+  {
+   "post": "tracteasy-supports-japan-airlines-milestone-level-4-autonomous-towing-narita-airport",
+   "field": "title",
+   "context": "[[TractEasy]] Supports Japan Airlines in Milestone Level 4 Autonomous Tow"
+  },
+  {
+   "post": "tracteasy-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing",
+   "field": "title",
+   "context": "[[TractEasy]] Announces Partnership with Munich Airport to Advance Autono"
+  },
+  {
+   "post": "tracteasy-reveals-serial-ready-ezdolly-at-international-gse-expo-2025-in-las-vegas",
+   "field": "title",
+   "context": "[[TractEasy]] Reveals Serial-Ready EZDolly at International GSE Expo 2025"
+  },
+  {
+   "post": "tracteasy-sets-new-standard-with-record-length-autonomous-tandem-tow-at-major-european-tier-1-automotive-supplier",
+   "field": "title",
+   "context": "[[TractEasy]] sets new standard with record-length autonomous tandem tow"
+  },
+  {
+   "post": "tracteasy-deploys-eztow-autonomous-tow-tractor-with-airbus",
+   "field": "title",
+   "context": "[[TractEasy]] deploys EZTow autonomous tow tractor with Airbus"
+  },
+  {
+   "post": "tracteasy-announces-first-level-4-autonomous-baggage-towing-in-japan",
+   "field": "title",
+   "context": "[[TractEasy]] Announces First Level 4 Autonomous Baggage Towing in Japan"
+  },
+  {
+   "post": "tracteasys-autonomous-cargo-dolly-reaches-next-milestone-for-series-production-expands-interest",
+   "field": "title",
+   "context": "[[TractEasy’s]] autonomous cargo dolly reaches next milestone for series pr"
+  },
+  {
+   "post": "tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling",
+   "field": "title",
+   "context": "[[TractEasy]] and SYNAOS Announce Partnership to Advance Automated Materi"
+  },
+  {
+   "post": "tracteasy-launches-autonomous-cargo-dolly",
+   "field": "title",
+   "context": "[[TractEasy]] launches autonomous cargo dolly"
+  },
+  {
+   "post": "tracteasy-achieves-record-breaking-summer-with-major-orders-and-market-milestones",
+   "field": "title",
+   "context": "[[TractEasy]] achieves record-breaking summer with major orders and marke"
+  },
+  {
+   "post": "tracteasy-announces-deployment-in-partnership-with-dnata",
+   "field": "title",
+   "context": "[[TractEasy]] announces deployment in partnership with dnata"
+  },
+  {
+   "post": "tracteasy-selected-to-automate-outdoor-flow-for-major-european-manufacturer",
+   "field": "title",
+   "context": "[[TractEasy]] selected to automate outdoor flow for major European manufa"
+  },
+  {
+   "post": "isitec-international-partners-with-tracteasy",
+   "field": "title",
+   "context": "ISITEC International partners with [[TractEasy]]"
+  },
+  {
+   "post": "tracteasy-joins-john-deere-supply-base",
+   "field": "title",
+   "context": "[[TractEasy]] joins John Deere supply base"
+  },
+  {
+   "post": "act-provides-chargers-for-tracteasy-eztow-deployments-in-the-us-and-france",
+   "field": "title",
+   "context": "ACT provides chargers for [[TractEasy]] EZTow deployments in the US and France"
+  },
+  {
+   "post": "tracteasy-deploys-autonomous-cargo-operations-at-istanbul-airport",
+   "field": "content",
+   "context": "Berlin, 3 June 2026 – [[TractEasy]] has completed a live autonomous cargo operation in collabor"
+  },
+  {
+   "post": "tracteasy-deploys-autonomous-cargo-operations-at-istanbul-airport",
+   "field": "content",
+   "context": "ons between the cargo warehouse and the airside apron using [[TractEasy’s]] Level 4 autonomous vehicle technology."
+  },
+  {
+   "post": "tracteasy-deploys-autonomous-cargo-operations-at-istanbul-airport",
+   "field": "content",
+   "context": "vigation of evolving operational and regulatory frameworks. [[TractEasy]] continues to support airport and cargo partners through thi"
+  },
+  {
+   "post": "tracteasy-deploys-autonomous-cargo-operations-at-istanbul-airport",
+   "field": "content",
+   "context": "Richard Reno, CEO of [[TractEasy]]."
+  },
+  {
+   "post": "tracteasy-deploys-autonomous-cargo-operations-at-istanbul-airport",
+   "field": "content",
+   "context": "al cargo hub. Through this collaboration, Turkish Cargo and [[TractEasy]] are helping shape the future of autonomous airport operatio"
+  },
+  {
+   "post": "tracteasy-deploys-autonomous-cargo-operations-at-istanbul-airport",
+   "field": "content",
+   "context": "The Istanbul Airport deployment further expands [[TractEasy’s]] portfolio in autonomous airport logistics, complementing on"
+  },
+  {
+   "post": "tracteasy-deploys-autonomous-cargo-operations-at-istanbul-airport",
+   "field": "content",
+   "context": "[[TractEasy]] also supplies automation for leading industrial customers i"
+  },
+  {
+   "post": "tracteasy-deploys-autonomous-cargo-operations-at-istanbul-airport",
+   "field": "image alt",
+   "context": "[[TractEasy]] Deploys Autonomous Cargo Operations at Istanbul Airport"
+  },
+  {
+   "post": "from-trials-to-scale-the-shift-to-level-4-autonomous-gse",
+   "field": "content",
+   "context": "ports, you are already late, according to Rich Reno, CEO of [[TractEasy]]. Speaking at the 26th Annual GHI Conference during the sess"
+  },
+  {
+   "post": "from-trials-to-scale-the-shift-to-level-4-autonomous-gse",
+   "field": "content",
+   "context": "explained there are several autonomous vehicle projects and [[TractEasy]] launched its first project over six years ago."
+  },
+  {
+   "post": "from-trials-to-scale-the-shift-to-level-4-autonomous-gse",
+   "field": "content",
+   "context": "[[TractEasy]] has done deployments at 13 airports, many of them at Level"
+  },
+  {
+   "post": "tracteasys-eztow-delivers-120-daily-autonomous-missions-at-lufthansa-cargo-frankfurt",
+   "field": "content",
+   "context": "complex, real-world environments” said Richard Reno, CEO of [[TractEasy]]. “With Lufthansa Cargo, we are demonstrating how autonomy c"
+  },
+  {
+   "post": "tracteasys-eztow-delivers-120-daily-autonomous-missions-at-lufthansa-cargo-frankfurt",
+   "field": "content",
+   "context": "Selected after rigorous evaluation, [[TractEasy’s]] technology met stringent European regulatory requirements w"
+  },
+  {
+   "post": "tracteasys-eztow-delivers-120-daily-autonomous-missions-at-lufthansa-cargo-frankfurt",
+   "field": "content",
+   "context": "This high use underscores the maturity of [[TractEasy’s]] autonomous platform and its readiness for large-scale indus"
+  },
+  {
+   "post": "tracteasys-eztow-delivers-120-daily-autonomous-missions-at-lufthansa-cargo-frankfurt",
+   "field": "content",
+   "context": "By automating repetitive towing operations, [[TractEasy’s]] solution helps address industry-wide workforce challenges,"
+  },
+  {
+   "post": "tracteasys-eztow-delivers-120-daily-autonomous-missions-at-lufthansa-cargo-frankfurt",
+   "field": "content",
+   "context": "“Autonomy is a force multiplier,” added Richard Reno, CEO, [[TractEasy]]. “We enable our customers to focus on what matters most, wh"
+  },
+  {
+   "post": "tracteasys-eztow-delivers-120-daily-autonomous-missions-at-lufthansa-cargo-frankfurt",
+   "field": "content",
+   "context": "e disruptive to be transformative,” said Richard Reno, CEO, [[TractEasy]]. “We integrate into existing operations and deliver value f"
+  },
+  {
+   "post": "tracteasys-eztow-delivers-120-daily-autonomous-missions-at-lufthansa-cargo-frankfurt",
+   "field": "content",
+   "context": "The Frankfurt deployment highlights [[TractEasy’s]] mission to bring safe, scalable autonomy to logistics hubs"
+  },
+  {
+   "post": "tracteasys-eztow-delivers-120-daily-autonomous-missions-at-lufthansa-cargo-frankfurt",
+   "field": "content",
+   "context": "ning advanced technology with deep operational integration, [[TractEasy]] is enabling industry leaders like Lufthansa Cargo to build"
+  },
+  {
+   "post": "tracteasys-eztow-delivers-120-daily-autonomous-missions-at-lufthansa-cargo-frankfurt",
+   "field": "image alt",
+   "context": "[[TractEasy’s]] EZTow delivers 120 daily autonomous missions at Lufthansa C"
+  },
+  {
+   "post": "tracteasy-supports-japan-airlines-milestone-level-4-autonomous-towing-narita-airport",
+   "field": "content",
+   "context": "15 December 2025 — [[TractEasy]], a global provider of autonomous airport ground-support sol"
+  },
+  {
+   "post": "tracteasy-supports-japan-airlines-milestone-level-4-autonomous-towing-narita-airport",
+   "field": "content",
+   "context": "pan, reflecting close collaboration between Japan Airlines, [[TractEasy]], and Japanese aviation authorities. The move to Level 4 ope"
+  },
+  {
+   "post": "tracteasy-supports-japan-airlines-milestone-level-4-autonomous-towing-narita-airport",
+   "field": "content",
+   "context": "Richard Reno, CEO of [[TractEasy]]"
+  },
+  {
+   "post": "tracteasy-supports-japan-airlines-milestone-level-4-autonomous-towing-narita-airport",
+   "field": "content",
+   "context": ". “It’s been a six-year journey, and we made it together. [[TractEasy]] is proud of what we have accomplished with JAL, and we are"
+  },
+  {
+   "post": "tracteasy-supports-japan-airlines-milestone-level-4-autonomous-towing-narita-airport",
+   "field": "content",
+   "context": "[[TractEasy’s]] autonomous towing solution has been developed in close part"
+  },
+  {
+   "post": "tracteasy-supports-japan-airlines-milestone-level-4-autonomous-towing-narita-airport",
+   "field": "content",
+   "context": "rity, safety performance, and operational robustness of the [[TractEasy]] system. It also reflects Japan’s continued leadership in ad"
+  },
+  {
+   "post": "tracteasy-supports-japan-airlines-milestone-level-4-autonomous-towing-narita-airport",
+   "field": "content",
+   "context": "Level 4 autonomy enables [[TractEasy]] tractors to perform complex towing missions — including bag"
+  },
+  {
+   "post": "tracteasy-supports-japan-airlines-milestone-level-4-autonomous-towing-narita-airport",
+   "field": "content",
+   "context": "“We are honored that JAL entrusted [[TractEasy]] to support this important deployment at Narita,” added Reno"
+  },
+  {
+   "post": "tracteasy-supports-japan-airlines-milestone-level-4-autonomous-towing-narita-airport",
+   "field": "content",
+   "context": "for [[TractEasy]], including"
+  },
+  {
+   "post": "tracteasy-supports-japan-airlines-milestone-level-4-autonomous-towing-narita-airport",
+   "field": "image alt",
+   "context": "[[TractEasy]] Supports Japan Airlines in Milestone Level 4 Autonomous Tow"
+  },
+  {
+   "post": "tracteasy-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing",
+   "field": "content",
+   "context": ", 15 December 2025 — [[TractEasy]], the global leader in autonomous towing solutions for airpo"
+  },
+  {
+   "post": "tracteasy-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing",
+   "field": "content",
+   "context": "Through this partnership, [[TractEasy]] and Munich Airport will work together to explore the deploy"
+  },
+  {
+   "post": "tracteasy-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing",
+   "field": "content",
+   "context": "safer, more resilient, and more efficient. Partnering with [[TractEasy]] allows us to gain valuable operational insights and assess"
+  },
+  {
+   "post": "tracteasy-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing",
+   "field": "content",
+   "context": "[[TractEasy’s]] autonomous tow tractor platform has been proven across live"
+  },
+  {
+   "post": "tracteasy-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing",
+   "field": "content",
+   "context": "as workforce shortages. By partnering with Munich Airport, [[TractEasy]] expands its collaboration network with leading, forward-thi"
+  },
+  {
+   "post": "tracteasy-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing",
+   "field": "content",
+   "context": "Richard Reno, CEO of [[TractEasy]]:"
+  },
+  {
+   "post": "tracteasy-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing",
+   "field": "content",
+   "context": "This partnership reinforces [[TractEasy’s]] mission to deliver practical, high-impact autonomous soluti"
+  },
+  {
+   "post": "tracteasy-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing",
+   "field": "content",
+   "context": "About [[TractEasy]]"
+  },
+  {
+   "post": "tracteasy-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing",
+   "field": "content",
+   "context": "[[TractEasy]] is a world-leading provider of autonomous towing and logist"
+  },
+  {
+   "post": "tracteasy-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing",
+   "field": "content",
+   "context": "For further information, please visit [[tracteasy]].com"
+  },
+  {
+   "post": "tracteasy-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing",
+   "field": "image alt",
+   "context": "[[TractEasy]] Announces Partnership with Munich Airport to Advance Autono"
+  },
+  {
+   "post": "tracteasy-reveals-serial-ready-ezdolly-at-international-gse-expo-2025-in-las-vegas",
+   "field": "content",
+   "context": "[[TractEasy]] has unveiled the final EZDolly, its Level 4 autonomous carg"
+  },
+  {
+   "post": "tracteasy-reveals-serial-ready-ezdolly-at-international-gse-expo-2025-in-las-vegas",
+   "field": "content",
+   "context": "y model that clients receive, marking the next evolution of [[TractEasy’s]] proven driverless ground support equipment."
+  },
+  {
+   "post": "tracteasy-reveals-serial-ready-ezdolly-at-international-gse-expo-2025-in-las-vegas",
+   "field": "content",
+   "context": "The EZDolly builds directly on the achievements of EZTow, [[TractEasy’s]] autonomous tow tractor already widely-deployed globally. EZ"
+  },
+  {
+   "post": "tracteasy-reveals-serial-ready-ezdolly-at-international-gse-expo-2025-in-las-vegas",
+   "field": "content",
+   "context": "Richard Reno, CEO of [[TractEasy]], commented:"
+  },
+  {
+   "post": "tracteasy-reveals-serial-ready-ezdolly-at-international-gse-expo-2025-in-las-vegas",
+   "field": "content",
+   "context": "[[tracteasy]].com"
+  },
+  {
+   "post": "tracteasy-reveals-serial-ready-ezdolly-at-international-gse-expo-2025-in-las-vegas",
+   "field": "image alt",
+   "context": "[[TractEasy]] ezdolly"
+  },
+  {
+   "post": "dnata-first-to-deploy-multiple-autonomous-vehicles-in-live-airport-baggage-operations",
+   "field": "content",
+   "context": "erates six electric tractors – the EZTow model developed by [[TractEasy]]– at DWC. Traditionally, baggage is transported between the"
+  },
+  {
+   "post": "dnata-first-to-deploy-multiple-autonomous-vehicles-in-live-airport-baggage-operations",
+   "field": "content",
+   "context": "rollout follows over a year of collaboration between dnata, [[TractEasy]], Dubai Airports and the UAE General Civil Aviation Authorit"
+  },
+  {
+   "post": "dnata-first-to-deploy-multiple-autonomous-vehicles-in-live-airport-baggage-operations",
+   "field": "content",
+   "context": "“Autonomous GSE adoption is taking off,” said Rich Reno, [[TractEasy’s]] CEO. “TractEasy is proud and excited to partner with an ind"
+  },
+  {
+   "post": "dnata-first-to-deploy-multiple-autonomous-vehicles-in-live-airport-baggage-operations",
+   "field": "content",
+   "context": "adoption is taking off,” said Rich Reno, TractEasy’s CEO. “[[TractEasy]] is proud and excited to partner with an industry leader lik"
+  },
+  {
+   "post": "tracteasy-sets-new-standard-with-record-length-autonomous-tandem-tow-at-major-european-tier-1-automotive-supplier",
+   "field": "content",
+   "context": "[[TractEasy]] has successfully deployed two EZTow autonomous tow tractors"
+  },
+  {
+   "post": "tracteasy-sets-new-standard-with-record-length-autonomous-tandem-tow-at-major-european-tier-1-automotive-supplier",
+   "field": "content",
+   "context": "This milestone showcases both the manufacturer’s and [[TractEasy’s]] commitment to cutting-edge industrial automation and next-g"
+  },
+  {
+   "post": "tracteasy-sets-new-standard-with-record-length-autonomous-tandem-tow-at-major-european-tier-1-automotive-supplier",
+   "field": "content",
+   "context": "This implementation represents [[TractEasy’s]] most sophisticated configuration to date, handling material"
+  },
+  {
+   "post": "tracteasy-sets-new-standard-with-record-length-autonomous-tandem-tow-at-major-european-tier-1-automotive-supplier",
+   "field": "content",
+   "context": "“The project’s decisive factors included [[TractEasy’s]] ability to meet lead time expectations and infrastructure r"
+  },
+  {
+   "post": "tracteasy-sets-new-standard-with-record-length-autonomous-tandem-tow-at-major-european-tier-1-automotive-supplier",
+   "field": "content",
+   "context": "Rich Reno, CEO of [[TractEasy]]"
+  },
+  {
+   "post": "tracteasy-deploys-eztow-autonomous-tow-tractor-with-airbus",
+   "field": "content",
+   "context": "[[TractEasy]], a global leader in autonomous logistics solutions, is prou"
+  },
+  {
+   "post": "tracteasy-deploys-eztow-autonomous-tow-tractor-with-airbus",
+   "field": "content",
+   "context": "Richard Reno, CEO at [[TractEasy]]"
+  },
+  {
+   "post": "tracteasy-deploys-eztow-autonomous-tow-tractor-with-airbus",
+   "field": "image alt",
+   "context": "[[TractEasy]] deploys EZTow autonomous tow tractor with Airbus"
+  },
+  {
+   "post": "tracteasy-deploys-eztow-autonomous-tow-tractor-with-airbus",
+   "field": "image alt",
+   "context": "[[TractEasy]] deploys EZTow autonomous tow tractor with Airbus"
+  },
+  {
+   "post": "tracteasy-announces-first-level-4-autonomous-baggage-towing-in-japan",
+   "field": "content",
+   "context": "[[TractEasy]], leading distributor of autonomous material handling soluti"
+  },
+  {
+   "post": "tracteasy-announces-first-level-4-autonomous-baggage-towing-in-japan",
+   "field": "content",
+   "context": "[[tracteasy]].com"
+  },
+  {
+   "post": "tracteasy-announces-first-level-4-autonomous-baggage-towing-in-japan",
+   "field": "image alt",
+   "context": "[[TractEasy]] Announces First Level 4 Autonomous Baggage Towing in Japan"
+  },
+  {
+   "post": "industrial-automation-is-for-everyone",
+   "field": "image alt",
+   "context": "[[TractEasy]] EZTow at factory"
+  },
+  {
+   "post": "tracteasys-autonomous-cargo-dolly-reaches-next-milestone-for-series-production-expands-interest",
+   "field": "content",
+   "context": "Denver/Berlin, 24 March 2025 – [[TractEasy]], a global leader in autonomous material handling solutions,"
+  },
+  {
+   "post": "tracteasys-autonomous-cargo-dolly-reaches-next-milestone-for-series-production-expands-interest",
+   "field": "content",
+   "context": "[[TractEasy]]"
+  },
+  {
+   "post": "tracteasys-autonomous-cargo-dolly-reaches-next-milestone-for-series-production-expands-interest",
+   "field": "content",
+   "context": "y in autonomous cargo transportation,” said Evan Krepps, at [[TractEasy]]. “With industry-leading precision, safety, and connectivity"
+  },
+  {
+   "post": "tracteasys-autonomous-cargo-dolly-reaches-next-milestone-for-series-production-expands-interest",
+   "field": "content",
+   "context": "[[TractEasy’s]] autonomous solutions have led the way in operations at lead"
+  },
+  {
+   "post": "tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling",
+   "field": "content",
+   "context": "Berlin, Germany – 11 March 2025 – [[TractEasy]], global leader in autonomous material handling solutions, a"
+  },
+  {
+   "post": "tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling",
+   "field": "content",
+   "context": "inherent advantages each AGV may have to offer. SYNAOS and [[TractEasy]] are excited to announce this challenge has been overcome: n"
+  },
+  {
+   "post": "tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling",
+   "field": "content",
+   "context": "ent navigational and safety features of advanced AGV’s like [[TractEasy’s]] EZTow, an autonomous tow tractor capable of both indoor and"
+  },
+  {
+   "post": "tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling",
+   "field": "content",
+   "context": "perations to outdoor material flows with confidence knowing [[TractEasy’s]] autonomous towing solutions will seamlessly integrate with"
+  },
+  {
+   "post": "tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling",
+   "field": "content",
+   "context": "-all SYNAOS Intralogistics Platform” said Rich Reno, CEO at [[TractEasy]]. “Together, we are providing a powerful, scalable solution"
+  },
+  {
+   "post": "tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling",
+   "field": "content",
+   "context": "focus on ensuring seamless technical compatibility between [[TractEasy’s]] autonomous technology and SYNAOS’ central fleet management"
+  },
+  {
+   "post": "tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling",
+   "field": "content",
+   "context": "“This collaboration is a perfect match, as both [[TractEasy]] and SYNAOS share a strong track record in automation techno"
+  },
+  {
+   "post": "tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling",
+   "field": "content",
+   "context": "r. Wolfgang Hackenberg, CEO and co-founder of SYNAOS. “With [[TractEasy’s]] expertise in autonomous vehicle technology and our intralog"
+  },
+  {
+   "post": "tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling",
+   "field": "content",
+   "context": "About [[TractEasy]]"
+  },
+  {
+   "post": "tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling",
+   "field": "content",
+   "context": "[[TractEasy]] is a joint venture between two industry leaders: ground sup"
+  },
+  {
+   "post": "tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling",
+   "field": "content",
+   "context": "www.[[tracteasy]].com"
+  },
+  {
+   "post": "tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling",
+   "field": "content",
+   "context": "or follow [[TractEasy]] on"
+  },
+  {
+   "post": "tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling",
+   "field": "content",
+   "context": "Meet [[TractEasy]] and SYNAOS experts to assess your automation journey and un"
+  },
+  {
+   "post": "ghi-panel-debrief-the-future-of-ground-handling-and-the-role-of-automation",
+   "field": "content",
+   "context": "Annual GHI Conference in Barcelona at the end of last year, [[TractEasy]] participated in the panel discussion “Ramp 2050: What Does"
+  },
+  {
+   "post": "ghi-panel-debrief-the-future-of-ground-handling-and-the-role-of-automation",
+   "field": "content",
+   "context": "[[TractEasy’s]] EZTow Product Manager, Daniel Sánchez Clemente, joined indu"
+  },
+  {
+   "post": "ghi-panel-debrief-the-future-of-ground-handling-and-the-role-of-automation",
+   "field": "content",
+   "context": "mation as a distant priority, technology leaders, including [[TractEasy]], argued that automation is already a reality and that the t"
+  },
+  {
+   "post": "ghi-panel-debrief-the-future-of-ground-handling-and-the-role-of-automation",
+   "field": "content",
+   "context": "Key takeaways from [[TractEasy’s]] perspective"
+  },
+  {
+   "post": "ghi-panel-debrief-the-future-of-ground-handling-and-the-role-of-automation",
+   "field": "content",
+   "context": "fety, regulations, and integration with existing workflows. [[TractEasy]] emphasizes the need for structured education and case studi"
+  },
+  {
+   "post": "ghi-panel-debrief-the-future-of-ground-handling-and-the-role-of-automation",
+   "field": "content",
+   "context": "[[TractEasy]] remains committed to driving this conversation forward and"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "field": "content",
+   "context": "Berlin, Germany – December 17, 2024 – [[TractEasy]] proudly announces the launch of its new subsidiary, TractEa"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "field": "content",
+   "context": ". The autonomous cargo dolly is [[TractEasy’s]] newest product, with a major launch client already secured"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "field": "content",
+   "context": "“Germany represents [[TractEasy’s]] largest market to date due to its strong industrial base an"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "field": "content",
+   "context": "Richard Reno, CEO of [[TractEasy]]"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "field": "content",
+   "context": "“This new [[TractEasy]] office is the largest office in Germany for any Alvest divi"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "field": "content",
+   "context": "o Germany and will strengthen our ability to serve not only [[TractEasy’s]] customers as but also customers for the greater Alvest grou"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "field": "content",
+   "context": "For further information, please visit [[tracteasy]].com"
+  },
+  {
+   "post": "addressing-the-legal-framework-for-autonomous-vehicles-at-airports",
+   "field": "content",
+   "context": "ps, the implications for AV deployment in airports, and how [[TractEasy]] is helping to pave the way for a standardized and safe appr"
+  },
+  {
+   "post": "addressing-the-legal-framework-for-autonomous-vehicles-at-airports",
+   "field": "content",
+   "context": "t in airports faces multiple challenges. A clear example is [[TractEasy’s]] experience in the U.S., where its autonomous tow tractors c"
+  },
+  {
+   "post": "addressing-the-legal-framework-for-autonomous-vehicles-at-airports",
+   "field": "content",
+   "context": "tention of the Federal Aviation Administration (FAA). After [[TractEasy]] initiated operations, the FAA requested a pause due to the"
+  },
+  {
+   "post": "addressing-the-legal-framework-for-autonomous-vehicles-at-airports",
+   "field": "content",
+   "context": "[[TractEasy’s]] role in bridging the gap"
+  },
+  {
+   "post": "addressing-the-legal-framework-for-autonomous-vehicles-at-airports",
+   "field": "content",
+   "context": "[[TractEasy’s]] autonomous towing solutions, like the EZTow and EZDolly, ar"
+  },
+  {
+   "post": "addressing-the-legal-framework-for-autonomous-vehicles-at-airports",
+   "field": "content",
+   "context": "sport. Recognizing the need for standardization and safety, [[TractEasy]] is actively involved in discussions with industry stakehold"
+  },
+  {
+   "post": "addressing-the-legal-framework-for-autonomous-vehicles-at-airports",
+   "field": "content",
+   "context": "Furthermore, [[TractEasy’s]] commitment to safety drives its support for certification s"
+  },
+  {
+   "post": "sustainability-through-efficiency-autonomous-vehicles-integration-with-airport-sustainability-goals",
+   "field": "content",
+   "context": "ound support technology. In our latest blog, we examine how [[TractEasy’s]] autonomous vehicles (AVs) contribute to streamlined airport"
+  },
+  {
+   "post": "sustainability-through-efficiency-autonomous-vehicles-integration-with-airport-sustainability-goals",
+   "field": "content",
+   "context": "on the transformative impact of AVs on airport efficiency, [[TractEasy]] enhances sustainability with its Extensive Operational Perf"
+  },
+  {
+   "post": "sustainability-through-efficiency-autonomous-vehicles-integration-with-airport-sustainability-goals",
+   "field": "content",
+   "context": "[[TractEasy’s]] EZFleet system takes this a step further by streamlining ro"
+  },
+  {
+   "post": "sustainability-through-efficiency-autonomous-vehicles-integration-with-airport-sustainability-goals",
+   "field": "content",
+   "context": "ort environments is a significant hurdle. Rich Reno, CEO of [[TractEasy]], explained that while the Federal Aviation Administration ("
+  },
+  {
+   "post": "sustainability-through-efficiency-autonomous-vehicles-integration-with-airport-sustainability-goals",
+   "field": "content",
+   "context": "ment, they have begun addressing the deployment of AVs like [[TractEasy’s]] EZTow. TractEasy views this regulatory engagement as a posi"
+  },
+  {
+   "post": "sustainability-through-efficiency-autonomous-vehicles-integration-with-airport-sustainability-goals",
+   "field": "content",
+   "context": "un addressing the deployment of AVs like TractEasy’s EZTow. [[TractEasy]] views this regulatory engagement as a positive step towards"
+  },
+  {
+   "post": "sustainability-through-efficiency-autonomous-vehicles-integration-with-airport-sustainability-goals",
+   "field": "content",
+   "context": "Vs for various ground support tasks. Many have also adopted [[TractEasy’s]] EZTow for baggage and cargo handling, enhancing operations"
+  },
+  {
+   "post": "sustainability-through-efficiency-autonomous-vehicles-integration-with-airport-sustainability-goals",
+   "field": "content",
+   "context": "ous vehicles, especially with fleet management systems like [[TractEasy’s]] XOps, has the potential to significantly lower GSE emission"
+  },
+  {
+   "post": "sustainability-through-efficiency-autonomous-vehicles-integration-with-airport-sustainability-goals",
+   "field": "image alt",
+   "context": "EZTow-autonomous-tow-tractor_GSP_airport_©-[[TractEasy]]"
+  },
+  {
+   "post": "the-power-of-cross-industry-application",
+   "field": "content",
+   "context": "The EZTow autonomous tow tractor, a key product of [[TractEasy]], is uniquely positioned with dual applications across both"
+  },
+  {
+   "post": "the-power-of-cross-industry-application",
+   "field": "content",
+   "context": "oven track record in both industrial and aviation contexts, [[TractEasy]] sets itself apart in the market. This blog article delves i"
+  },
+  {
+   "post": "the-power-of-cross-industry-application",
+   "field": "content",
+   "context": "ng in environments such as factories and logistics centers. [[TractEasy’s]] solution enhances operational efficiency by reducing costs,"
+  },
+  {
+   "post": "the-power-of-cross-industry-application",
+   "field": "content",
+   "context": "In an airport setting, [[TractEasy’s]] EZTow represents a significant technological advancement in"
+  },
+  {
+   "post": "the-power-of-cross-industry-application",
+   "field": "content",
+   "context": "[[TractEasy]] is benefiting from cross-industrial learnings as it scales"
+  },
+  {
+   "post": "the-power-of-cross-industry-application",
+   "field": "content",
+   "context": "The cross-pollination of ideas drives innovation, enabling [[TractEasy]] to meet the distinct requirements of both industrial and ai"
+  },
+  {
+   "post": "the-power-of-cross-industry-application",
+   "field": "image alt",
+   "context": "EZTow-autonomous-tow-tractor_GSP_airport_©-[[TractEasy]]"
+  },
+  {
+   "post": "tracteasy-launches-autonomous-cargo-dolly",
+   "field": "content",
+   "context": "Second commercial product for [[TractEasy]], joint venture between Alvest Group with its companies TLD"
+  },
+  {
+   "post": "tracteasy-launches-autonomous-cargo-dolly",
+   "field": "content",
+   "context": "Denver, 17 September, 2024 – [[TractEasy]], the joint venture between Alvest Group, with its companies"
+  },
+  {
+   "post": "tracteasy-launches-autonomous-cargo-dolly",
+   "field": "content",
+   "context": "It is [[TractEasy’s]] second commercial product for level 4 at scale autonomous o"
+  },
+  {
+   "post": "tracteasy-launches-autonomous-cargo-dolly",
+   "field": "content",
+   "context": "Richard Reno, CEO of [[TractEasy]]"
+  },
+  {
+   "post": "tracteasy-launches-autonomous-cargo-dolly",
+   "field": "content",
+   "context": "“[[TractEasy]] is committed to delivering proven performance, guaranteed a"
+  },
+  {
+   "post": "tracteasy-launches-autonomous-cargo-dolly",
+   "field": "content",
+   "context": "About [[TractEasy]]"
+  },
+  {
+   "post": "tracteasy-launches-autonomous-cargo-dolly",
+   "field": "content",
+   "context": "[[TractEasy]] is a joint venture between two industry leaders: ground sup"
+  },
+  {
+   "post": "tracteasy-launches-autonomous-cargo-dolly",
+   "field": "image alt",
+   "context": "[[TractEasy]] logo"
+  },
+  {
+   "post": "tracteasy-launches-autonomous-cargo-dolly",
+   "field": "content",
+   "context": "[[TractEasy]]"
+  },
+  {
+   "post": "tracteasy-achieves-record-breaking-summer-with-major-orders-and-market-milestones",
+   "field": "content",
+   "context": "ents. These orders point to the reliability and efficacy of [[TractEasy’s]] EZTow autonomous tow tractor solution, which runs on EasyMi"
+  },
+  {
+   "post": "tracteasy-achieves-record-breaking-summer-with-major-orders-and-market-milestones",
+   "field": "content",
+   "context": "Additionally, [[TractEasy]] has successfully secured two new orders with prominent indu"
+  },
+  {
+   "post": "tracteasy-achieves-record-breaking-summer-with-major-orders-and-market-milestones",
+   "field": "content",
+   "context": "previously, highlighting the confidence and trust placed in [[TractEasy’s]] technology by key market players."
+  },
+  {
+   "post": "tracteasy-achieves-record-breaking-summer-with-major-orders-and-market-milestones",
+   "field": "content",
+   "context": "In a notable expansion in the airport market, [[TractEasy]] has also sealed four new projects across Europe, Asia and N"
+  },
+  {
+   "post": "tracteasy-achieves-record-breaking-summer-with-major-orders-and-market-milestones",
+   "field": "content",
+   "context": "Director for the Alvest Group, the majority shareholder for [[TractEasy]] said “Supporting the growth of TractEasy in its two main o"
+  },
+  {
+   "post": "tracteasy-achieves-record-breaking-summer-with-major-orders-and-market-milestones",
+   "field": "content",
+   "context": "y shareholder for TractEasy said “Supporting the growth of [[TractEasy]] in its two main operating offices in Berlin and Denver, Col"
+  },
+  {
+   "post": "tracteasy-achieves-record-breaking-summer-with-major-orders-and-market-milestones",
+   "field": "content",
+   "context": "[[tracteasy]].com"
+  },
+  {
+   "post": "tracteasy-achieves-record-breaking-summer-with-major-orders-and-market-milestones",
+   "field": "image alt",
+   "context": "[[TractEasy]] Achieves Record-Breaking Summer with Major Orders and Marke"
+  },
+  {
+   "post": "tracteasy-announces-deployment-in-partnership-with-dnata",
+   "field": "content",
+   "context": "Dubai, UAE – 12 September 2024 – [[TractEasy]], global leader in autonomous vehicle solutions, is thrilled"
+  },
+  {
+   "post": "tracteasy-announces-deployment-in-partnership-with-dnata",
+   "field": "content",
+   "context": "The deployment at DWC marks yet another milestone in [[TractEasy’s]] mission to bring precision, efficiency and capability to gr"
+  },
+  {
+   "post": "tracteasy-announces-deployment-in-partnership-with-dnata",
+   "field": "content",
+   "context": "e biggest airports in the world,” said Richard Reno, CEO of [[TractEasy]]. “The positive reception during the ForsaTEK event has rein"
+  },
+  {
+   "post": "tracteasy-announces-deployment-in-partnership-with-dnata",
+   "field": "content",
+   "context": "on industry, and their commitment to innovation aligns with [[TractEasy’s]] vision for the future of autonomous ground handling. The EZ"
+  },
+  {
+   "post": "eztow-autonomous-tow-tractor-deployed-at-greenville-spartanburg-international-airport",
+   "field": "content",
+   "context": "Denver, CO/Greenville, SC – September 4, 2024 – [[TractEasy]] is thrilled to announce the start of an EZTow autonomous to"
+  },
+  {
+   "post": "eztow-autonomous-tow-tractor-deployed-at-greenville-spartanburg-international-airport",
+   "field": "content",
+   "context": "We are excited about the opportunity to partner with [[TractEasy]] and the GSP airport to build on our established success wit"
+  },
+  {
+   "post": "eztow-autonomous-tow-tractor-deployed-at-greenville-spartanburg-international-airport",
+   "field": "content",
+   "context": "[[TractEasy’s]] EZTow has already proven its effectiveness in other major a"
+  },
+  {
+   "post": "eztow-autonomous-tow-tractor-deployed-at-greenville-spartanburg-international-airport",
+   "field": "content",
+   "context": "e gained from global operations,” said Richard Reno, CEO of [[TractEasy]]. “We are excited to demonstrate how our technology can make"
+  },
+  {
+   "post": "eztow-autonomous-tow-tractor-deployed-at-greenville-spartanburg-international-airport",
+   "field": "content",
+   "context": "About [[TractEasy]]"
+  },
+  {
+   "post": "eztow-autonomous-tow-tractor-deployed-at-greenville-spartanburg-international-airport",
+   "field": "content",
+   "context": "[[TractEasy]] is a joint venture between two industry leaders:"
+  },
+  {
+   "post": "eztow-autonomous-tow-tractor-deployed-at-greenville-spartanburg-international-airport",
+   "field": "content",
+   "context": "[[tracteasy]].com"
+  },
+  {
+   "post": "tracteasy-selected-to-automate-outdoor-flow-for-major-european-manufacturer",
+   "field": "content",
+   "context": "Blaj, Romania, 27 August, 2024 – [[TractEasy]] has been selected by Bosch to automate a critical manufactu"
+  },
+  {
+   "post": "tracteasy-selected-to-automate-outdoor-flow-for-major-european-manufacturer",
+   "field": "content",
+   "context": "[[TractEasy’s]] CEO, Richard Reno, “We are proud to be selected by Bosch fo"
+  },
+  {
+   "post": "tracteasy-selected-to-automate-outdoor-flow-for-major-european-manufacturer",
+   "field": "content",
+   "context": "[[TractEasy]] is a joint venture between the Alvest Group and its company"
+  },
+  {
+   "post": "tracteasy-selected-to-automate-outdoor-flow-for-major-european-manufacturer",
+   "field": "image alt",
+   "context": "[[TractEasy]] Selected to Automate Outdoor Flow for Major European Manufa"
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "field": "content",
+   "context": "nology provider, are proud to announce the formal launch of [[TractEasy]], created to manage the commercialization of the EZTow auton"
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "field": "content",
+   "context": "ne the customer experience, with clients engaging only with [[TractEasy]] as the exclusive distributor of the co-developed autonomous"
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "field": "content",
+   "context": "Alvest Group sister-company Smart Airport Solutions (SAS), [[TractEasy]] is positioned to serve a wide range of clients across multi"
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "field": "content",
+   "context": "“[[TractEasy]] is purpose built to scale autonomous vehicle deployments wi"
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "field": "content",
+   "context": "[[TractEasy]] CEO, Richard Reno."
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "field": "content",
+   "context": "ow proven, and the financial stability of the Alvest Group, [[TractEasy]] is positioned as a unique partner for the long term,” added"
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "field": "content",
+   "context": "“[[TractEasy]] is testament to the successful synergy between TLD’s extens"
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "field": "content",
+   "context": "o take the next step with our long-term partner TLD to form [[TractEasy]]. Our multi-platform software and experience combined with"
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "field": "content",
+   "context": "s industrial capability and global service footprint ensure [[TractEasy]] has the technology and capability to continue leading the w"
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "field": "content",
+   "context": "[[TractEasy]] is dedicated to expanding the deployment of the EZTow auton"
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "field": "content",
+   "context": "[[tracteasy]].com"
+  },
+  {
+   "post": "airport-autonomous-tow-tractor-adoption-is-ready-for-take-off",
+   "field": "content",
+   "context": "[[TractEasy]]"
+  },
+  {
+   "post": "isitec-international-partners-with-tracteasy",
+   "field": "content",
+   "context": ", ISITEC International announces its first partnership with [[TractEasy]]. Newly created at the beginning of 2024, TractEasy is the r"
+  },
+  {
+   "post": "isitec-international-partners-with-tracteasy",
+   "field": "content",
+   "context": "hip with TractEasy. Newly created at the beginning of 2024, [[TractEasy]] is the result of a joint venture between two French compani"
+  },
+  {
+   "post": "isitec-international-partners-with-tracteasy",
+   "field": "content",
+   "context": "The partnership with [[TractEasy]] aligns with ISITEC International’s strategy to expand its r"
+  },
+  {
+   "post": "isitec-international-partners-with-tracteasy",
+   "field": "content",
+   "context": "hree shifts at the BMW Group’s Dingolfing plant in Germany. [[TractEasy]] was also recently selected by the JOHN DEERE industrial gro"
+  },
+  {
+   "post": "isitec-international-partners-with-tracteasy",
+   "field": "content",
+   "context": "and off the factory floor. As part of its partnership with [[TractEasy]], ISITEC International is responsible for sales and after-sa"
+  },
+  {
+   "post": "isitec-international-partners-with-tracteasy",
+   "field": "content",
+   "context": "Clément Masson, EMEA Business Development Director at [[TractEasy]]"
+  },
+  {
+   "post": "isitec-international-partners-with-tracteasy",
+   "field": "content",
+   "context": "e. Highly flexible and safe, the EZTow vehicle, marketed by [[TractEasy]], opens up a whole new world of possibilities in autonomous"
+  },
+  {
+   "post": "isitec-international-partners-with-tracteasy",
+   "field": "content",
+   "context": "The result of a collaboration between TLD and EasyMile, the [[TractEasy]] vehicle equipped with EasyMile’s autonomous mobility techno"
+  },
+  {
+   "post": "isitec-international-partners-with-tracteasy",
+   "field": "image alt",
+   "context": "[[TractEasy]]'s Autonomous Tow Tractor"
+  },
+  {
+   "post": "news-1",
+   "field": "content",
+   "context": "Tow tractor supplied by [[TractEasy]], a joint venture between ground support equipment manufactu"
+  },
+  {
+   "post": "news-1",
+   "field": "content",
+   "context": "tion flow’s automation solution,” said Richard Reno, CEO of [[TractEasy]]."
+  },
+  {
+   "post": "tracteasy-joins-john-deere-supply-base",
+   "field": "content",
+   "context": "[[TractEasy]] has been chosen to supply its “EZTow” autonomous tow-tracto"
+  },
+  {
+   "post": "tracteasy-joins-john-deere-supply-base",
+   "field": "content",
+   "context": "its “EZTow” autonomous tow-tractor to John Deere globally. [[TractEasy]] is a supplier of autonomous towing solutions, particularly"
+  },
+  {
+   "post": "tracteasy-joins-john-deere-supply-base",
+   "field": "content",
+   "context": "[[TractEasy]] was awarded the contract after an initial proof of concept"
+  },
+  {
+   "post": "tracteasy-joins-john-deere-supply-base",
+   "field": "content",
+   "context": "leading the way with John Deere,” said Richard Reno, CEO of [[TractEasy]]."
+  },
+  {
+   "post": "tracteasy-joins-john-deere-supply-base",
+   "field": "content",
+   "context": "About [[TractEasy]]"
+  },
+  {
+   "post": "tracteasy-joins-john-deere-supply-base",
+   "field": "content",
+   "context": "[[TractEasy]] is a joint venture between two industry leaders: ground sup"
+  },
+  {
+   "post": "act-provides-chargers-for-tracteasy-eztow-deployments-in-the-us-and-france",
+   "field": "content",
+   "context": "“We are excited to support [[TractEasy]] and integrate our industry leading charging solution into t"
+  },
+  {
+   "post": "act-provides-chargers-for-tracteasy-eztow-deployments-in-the-us-and-france",
+   "field": "content",
+   "context": "[[TractEasy’s]] CEO, Rich Reno, expressed enthusiasm about the recent deplo"
+  },
+  {
+   "post": "act-provides-chargers-for-tracteasy-eztow-deployments-in-the-us-and-france",
+   "field": "content",
+   "context": "About [[TractEasy]]"
+  },
+  {
+   "post": "act-provides-chargers-for-tracteasy-eztow-deployments-in-the-us-and-france",
+   "field": "content",
+   "context": "[[TractEasy]] is a joint venture between two industry leaders: TLD and Ea"
+  },
+  {
+   "post": "act-provides-chargers-for-tracteasy-eztow-deployments-in-the-us-and-france",
+   "field": "content",
+   "context": "[[tracteasy]].com"
+  },
+  {
+   "post": "act-provides-chargers-for-tracteasy-eztow-deployments-in-the-us-and-france",
+   "field": "image alt",
+   "context": "ACT provides chargers for [[TractEasy]] EZTow deployments in the US and France"
+  },
+  {
+   "post": "autonomous-baggage-tractor-at-toulouse-blagnac-airport-goes-fully-driverless-and-extends-route",
+   "field": "content",
+   "context": "Richard Reno, CEO of [[TractEasy]]"
+  }
+ ],
+ "flagged": [
+  {
+   "post": "tld-robotics-launched-as-alvest-group-acquires-easymile-and-tracteasy",
+   "field": "title",
+   "text": "TractEasy",
+   "context": "TLD Robotics Launched as ALVEST Group Acquires EasyMile and [[TractEasy]]",
+   "reason": "Rebrand announcement post: historical mention"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "field": "title",
+   "text": "TractEasy",
+   "context": "[[TractEasy]] GmbH launches",
+   "reason": "Legal entity / brand-name reference"
+  },
+  {
+   "post": "tld-robotics-launched-as-alvest-group-acquires-easymile-and-tracteasy",
+   "field": "content",
+   "text": "TractEasy",
+   "context": "perations, today announced its launch. Comprising EasyMile, [[TractEasy]] and TLD’s driverless activities, the company marks a strate",
+   "reason": "Rebrand announcement post: historical mention"
+  },
+  {
+   "post": "tld-robotics-launched-as-alvest-group-acquires-easymile-and-tracteasy",
+   "field": "content",
+   "text": "TractEasy",
+   "context": "ss EasyMile and TLD, and were deployed commercially via the [[TractEasy]] joint venture.",
+   "reason": "Rebrand announcement post: historical mention"
+  },
+  {
+   "post": "tld-robotics-launched-as-alvest-group-acquires-easymile-and-tracteasy",
+   "field": "content",
+   "text": "TractEasy",
+   "context": "e turned that vision into a proven business. Since creating [[TractEasy]] three years ago, we have scaled tenfold. With TLD Robotics",
+   "reason": "Rebrand announcement post: historical mention"
+  },
+  {
+   "post": "tld-robotics-launched-as-alvest-group-acquires-easymile-and-tracteasy",
+   "field": "content",
+   "text": "TractEasy",
+   "context": "ss engagements and deployments previously attributed to the [[TractEasy]] name.",
+   "reason": "Rebrand announcement post: historical mention"
+  },
+  {
+   "post": "tracteasy-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing",
+   "field": "content",
+   "text": "tracteasy",
+   "context": "benieke.treverton@[[tracteasy]].com",
+   "reason": "Email address (pending confirmation of new addresses)"
+  },
+  {
+   "post": "tracteasy-reveals-serial-ready-ezdolly-at-international-gse-expo-2025-in-las-vegas",
+   "field": "content",
+   "text": "tracteasy",
+   "context": "benieke.treverton@[[tracteasy]].com",
+   "reason": "Email address (pending confirmation of new addresses)"
+  },
+  {
+   "post": "tracteasy-announces-first-level-4-autonomous-baggage-towing-in-japan",
+   "field": "content",
+   "text": "tracteasy",
+   "context": "benieke.treverton@[[tracteasy]].com",
+   "reason": "Email address (pending confirmation of new addresses)"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "field": "content",
+   "text": "TractEasy",
+   "context": "actEasy proudly announces the launch of its new subsidiary, [[TractEasy]] GmbH, headquartered in Berlin. This milestone reinforces th",
+   "reason": "Legal entity / brand-name reference"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "field": "content",
+   "text": "TractEasy",
+   "context": "[[TractEasy]] GmbH is currently focused particularly on the",
+   "reason": "Legal entity / brand-name reference"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "field": "content",
+   "text": "TractEasy",
+   "context": ". “The launch of [[TractEasy]] GmbH in Berlin allows us to better serve our German clients",
+   "reason": "Legal entity / brand-name reference"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "field": "content",
+   "text": "tracteasy",
+   "context": "benieke.treverton@[[tracteasy]].com",
+   "reason": "Email address (pending confirmation of new addresses)"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "field": "image alt",
+   "text": "TractEasy",
+   "context": "[[TractEasy]] GmbH launches",
+   "reason": "Legal entity / brand-name reference"
+  },
+  {
+   "post": "tracteasy-launches-autonomous-cargo-dolly",
+   "field": "content",
+   "text": "tracteasy",
+   "context": "benieke.treverton@[[tracteasy]].com",
+   "reason": "Email address (pending confirmation of new addresses)"
+  },
+  {
+   "post": "tracteasy-achieves-record-breaking-summer-with-major-orders-and-market-milestones",
+   "field": "content",
+   "text": "TractEasy",
+   "context": "Denver, CO, 16 September 2024 – [[TractEasy]] LLC is pleased to announce that the past months has seen it",
+   "reason": "Legal entity / brand-name reference"
+  },
+  {
+   "post": "tracteasy-achieves-record-breaking-summer-with-major-orders-and-market-milestones",
+   "field": "content",
+   "text": "TractEasy",
+   "context": "As [[TractEasy]] LLC continues to innovate and expand its product offerings,",
+   "reason": "Legal entity / brand-name reference"
+  },
+  {
+   "post": "tracteasy-achieves-record-breaking-summer-with-major-orders-and-market-milestones",
+   "field": "content",
+   "text": "tracteasy",
+   "context": "benieke.treverton@[[tracteasy]].com",
+   "reason": "Email address (pending confirmation of new addresses)"
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "field": "content",
+   "text": "tracteasy",
+   "context": "benieke.treverton@[[tracteasy]].com",
+   "reason": "Email address (pending confirmation of new addresses)"
+  },
+  {
+   "post": "act-provides-chargers-for-tracteasy-eztow-deployments-in-the-us-and-france",
+   "field": "content",
+   "text": "TractEasy",
+   "context": "[[TractEasy]] Inc.",
+   "reason": "Legal entity / brand-name reference"
+  }
+ ],
+ "links": [
+  {
+   "post": "tracteasy-supports-japan-airlines-milestone-level-4-autonomous-towing-narita-airport",
+   "old": "https://tracteasy.com/news/dnata-first-to-deploy-multiple-autonomous-vehicles-in-live-airport-baggage-operations/",
+   "new": "/news/dnata-first-to-deploy-multiple-autonomous-vehicles-in-live-airport-baggage-operations/",
+   "status": "Rewritten (news post)"
+  },
+  {
+   "post": "tracteasy-supports-japan-airlines-milestone-level-4-autonomous-towing-narita-airport",
+   "old": "https://tracteasy.com/news/tracteasy-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing/",
+   "new": "/news/tld-robotics-announces-partnership-with-munich-airport-to-advance-autonomous-cargo-towing/",
+   "status": "Rewritten (news post)"
+  },
+  {
+   "post": "tracteasy-reveals-serial-ready-ezdolly-at-international-gse-expo-2025-in-las-vegas",
+   "old": "http://www.tracteasy.com",
+   "new": "/",
+   "status": "Needs target on new site"
+  },
+  {
+   "post": "tracteasy-announces-first-level-4-autonomous-baggage-towing-in-japan",
+   "old": "http://tracteasy.com",
+   "new": "/",
+   "status": "Needs target on new site"
+  },
+  {
+   "post": "tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling",
+   "old": "http://www.tracteasy.com",
+   "new": "/",
+   "status": "Needs target on new site"
+  },
+  {
+   "post": "tracteasy-and-synaos-announce-partnership-to-advance-automated-material-handling",
+   "old": "https://www.linkedin.com/company/tracteasy",
+   "new": "https://www.linkedin.com/company/tracteasy",
+   "status": "External link mentions TractEasy: check"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "old": "https://tracteasy.com/product/",
+   "new": "/product/",
+   "status": "Needs target on new site"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "old": "https://tracteasy.com/news/news-1/",
+   "new": "/news/news-1/",
+   "status": "Rewritten (news post)"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "old": "https://easymile.com/news/new-pilot-project-tracteasy",
+   "new": "https://easymile.com/news/new-pilot-project-tracteasy",
+   "status": "External link mentions TractEasy: check"
+  },
+  {
+   "post": "tracteasy-gmbh-launches",
+   "old": "https://tracteasy.com/ezdolly/",
+   "new": "/ezdolly/",
+   "status": "Needs target on new site"
+  },
+  {
+   "post": "sustainability-through-efficiency-autonomous-vehicles-integration-with-airport-sustainability-goals",
+   "old": "https://tracteasy.com/product/",
+   "new": "/product/",
+   "status": "Needs target on new site"
+  },
+  {
+   "post": "tracteasy-achieves-record-breaking-summer-with-major-orders-and-market-milestones",
+   "old": "http://tracteasy.com",
+   "new": "/",
+   "status": "Needs target on new site"
+  },
+  {
+   "post": "eztow-autonomous-tow-tractor-deployed-at-greenville-spartanburg-international-airport",
+   "old": "https://www.tld-group.com/technologies/tracteasy/",
+   "new": "https://www.tld-group.com/technologies/tracteasy/",
+   "status": "External link mentions TractEasy: check"
+  },
+  {
+   "post": "eztow-autonomous-tow-tractor-deployed-at-greenville-spartanburg-international-airport",
+   "old": "http://tracteasy.com",
+   "new": "/",
+   "status": "Needs target on new site"
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "old": "https://tracteasy.com/use-cases/john-deere-adopts-driverless-eztow-for-efficient-logistics-and-tractor-parts-transport/",
+   "new": "/use-cases/john-deere-adopts-driverless-eztow-for-efficient-logistics-and-tractor-parts-transport/",
+   "status": "Needs target on new site"
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "old": "https://tracteasy.com/use-cases/bmw/",
+   "new": "/use-cases/bmw/",
+   "status": "Needs target on new site"
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "old": "https://tracteasy.com/use-cases/tracteasy-rolls-out-at-daimler-truck-ag-plant-in-germany/",
+   "new": "/use-cases/tracteasy-rolls-out-at-daimler-truck-ag-plant-in-germany/",
+   "status": "Needs target on new site"
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "old": "https://tracteasy.com/use-cases/narita-international-airport-enhances-efficiency-with-driverless-baggage-handling/",
+   "new": "/use-cases/narita-international-airport-enhances-efficiency-with-driverless-baggage-handling/",
+   "status": "Needs target on new site"
+  },
+  {
+   "post": "alvest-group-and-easymile-officially-launch-joint-venture",
+   "old": "https://tracteasy.com/",
+   "new": "/",
+   "status": "Needs target on new site"
+  },
+  {
+   "post": "airport-autonomous-tow-tractor-adoption-is-ready-for-take-off",
+   "old": "https://tracteasy.com/use-category/industrial/",
+   "new": "/use-category/industrial/",
+   "status": "Needs target on new site"
+  },
+  {
+   "post": "airport-autonomous-tow-tractor-adoption-is-ready-for-take-off",
+   "old": "https://tracteasy.com/use-category/airport/",
+   "new": "/use-category/airport/",
+   "status": "Needs target on new site"
+  },
+  {
+   "post": "airport-autonomous-tow-tractor-adoption-is-ready-for-take-off",
+   "old": "https://tracteasy.com/#section_colored_title",
+   "new": "/#section_colored_title",
+   "status": "Needs target on new site"
+  },
+  {
+   "post": "act-provides-chargers-for-tracteasy-eztow-deployments-in-the-us-and-france",
+   "old": "http://tracteasy.com",
+   "new": "/",
+   "status": "Needs target on new site"
+  }
+ ]
+}

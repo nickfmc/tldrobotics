@@ -16,11 +16,11 @@
   // Primary & secondary map to WP preset vars auto-generated from theme.json
   --focus-color:   var(--wp--preset--color--secondary);
   --alert-color:   var(--color-red);
-  --text-color:    #000;
+  --text-color:    var(--wp--preset--color--tld-black);
   --link-color:    var(--wp--preset--color--secondary);
   --link-hover:    var(--color-gray-dark);
   --border-color:  var(--color-gray-med);
-  --heading-color: var(--color-gray-dark);
+  --heading-color: var(--wp--preset--color--navy);
 
   // ++ LAYOUT +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
   // Fluid gutter — ~16px at 320px viewport, ~25px at 500px, max 48px.
@@ -36,7 +36,7 @@
   --wrapper-width-wide:   var(--wp--style--global--wide-size, 1400px);
   --wrapper-width-narrow: 760px;
 
-  --page-header-height:   100px;
+  --page-header-height:   clamp(80px, 5.5vw, 132px);
   --logo-size:            300px;
 
   // ++ TYPOGRAPHY ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

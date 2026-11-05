@@ -16,7 +16,7 @@
     height: auto;
     max-height: var(--page-header-height);
     @media (width >= $bp-medium) {
-      width: 250px;
+      width: clamp(180px, 11.9vw, 286px);
      } 
   }
 }

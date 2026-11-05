@@ -1,0 +1,788 @@
+/* ==========================================================================
+   HOMEPAGE
+   Design artboard is 2400px wide with a 140px gutter (2120px content). Sizes
+   scale with the viewport via fluid() and reach the design value at 2400px.
+   Patterns: patterns/home-*.php, assembled by patterns/page-home.php
+   ========================================================================== */
+@use "sass:math";
+@use "../_index" as *;
+
+// Fluid px value: $max at a 2400px viewport, never below $min.
+@function fluid($min, $max) {
+  @return clamp(#{$min}px, #{math.div($max, 24)}vw, #{$max}px);
+}
+
+.c-home {
+  // Re-point the named-line page grid (objects/_wrapper.scss) at the artboard.
+  --wrapper-width-base: 2120px;
+  --wrapper-width-wide: 2120px;
+  --grid-gutter: clamp(1rem, 5.833vw, 140px);
+
+  overflow-x: clip;
+
+  // Sections stack flush; spacing comes from each section's own padding.
+  // :where() keeps this reset weaker than the component margins below.
+  > *,
+  :where(.c-home-light) > *,
+  :where(.is-layout-flow) > * { margin-block: 0; }
+
+  p, h1, h2, h3, figure { margin: 0; }
+  img { display: block; height: auto; max-width: 100%; }
+
+  h1, h2, h3 { font-family: var(--font-secondary); font-weight: 500; }
+  h1 { font-size: fluid(40, 80); line-height: 1.04; }
+  h2 { font-size: fluid(28, 40); letter-spacing: -0.01em; line-height: 1.25; }
+  h3 { font-size: fluid(24, 32); letter-spacing: -0.01em; line-height: 1.375; }
+
+  p { font-size: fluid(16, 18); line-height: 1.556; }
+
+  .is-eyebrow {
+    color: var(--wp--preset--color--teal-2);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.75;
+    text-transform: uppercase;
+  }
+
+  .is-style-subhead { font-size: fluid(16, 20); line-height: 1.6; }
+  .is-style-display { font-size: fluid(36, 66); letter-spacing: 0; line-height: 1.06; }
+  .is-style-h2-lg   { font-size: fluid(32, 54); line-height: 1.22; }
+}
+
+// Shared dark section treatment
+.c-home-intro,
+.c-home-benefits,
+.c-home-products,
+.c-home-company,
+.c-home-news {
+  background-color: var(--wp--preset--color--tld-black);
+  color: var(--wp--preset--color--white);
+  isolation: isolate;
+  overflow: clip;
+
+  h2, h3 { color: var(--wp--preset--color--white); }
+
+  // Decorative glow, set per section
+  &::before {
+    background-repeat: no-repeat;
+    background-size: contain;
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+  }
+}
+
+// ── Hero ─────────────────────────────────────────────────────────────────────
+.c-home-hero.wp-block-cover {
+  align-items: flex-end;
+  // 917 / 2400 of the viewport, the artboard's hero ratio
+  min-height: clamp(26rem, 38.2vw, 917px);
+  padding: 0 var(--grid-gutter) fluid(48, 104);
+
+  // Washes from the left: dark corner (multiply), teal top-left, blue panel
+  &::before {
+    background:
+      linear-gradient(20deg, rgba(19, 30, 41, 0.7) 0%, rgba(0, 48, 87, 0.6) 30%, rgba(0, 48, 87, 0) 60%),
+      radial-gradient(ellipse 60% 110% at 0% 0%, rgba(0, 147, 157, 0.7) 0%, rgba(0, 147, 157, 0) 100%),
+      linear-gradient(90deg, rgba(1, 79, 154, 0.9) 0%, rgba(1, 79, 154, 0.9) 37.9%, rgba(1, 79, 154, 0) 64.3%);
+    content: "";
+    inset: 0;
+    position: absolute;
+    z-index: 1;
+  }
+
+  // Circuit graphic, top left (pre-rotated export of the Figma group)
+  &::after {
+    aspect-ratio: 1;
+    background: url("../img/home/deco-circuit-hero.svg") no-repeat center / contain;
+    content: "";
+    left: -14.67%;
+    min-height: 0;
+    mix-blend-mode: color-dodge;
+    pointer-events: none;
+    position: absolute;
+    top: -18.4vw;
+    width: 63%;
+    z-index: 1;
+  }
+
+  .wp-block-cover__inner-container {
+    color: var(--wp--preset--color--white);
+    margin-inline: auto;
+    max-width: 2120px;
+    position: relative;
+    width: 100%;
+    // !important: core's cover/style.css pins this to z-index 1 with a very high-specificity selector.
+    z-index: 2 !important;
+
+    h1 { color: inherit; margin: 0; max-width: 11.2em; } // 897px at the 80px design size
+
+    .is-eyebrow {
+      color: inherit;
+      font-size: fluid(16, 24);
+      line-height: 1.583;
+      margin-bottom: 16px;
+    }
+  }
+
+  .c-home-hero__intro {
+    color: inherit;
+    font-family: var(--font-secondary);
+    font-size: fluid(18, 22);
+    line-height: 1.545;
+    margin-top: 24px;
+    max-width: 40.8em; // 897px at the 22px design size
+  }
+}
+
+// ── Intro + stats ────────────────────────────────────────────────────────────
+.c-home-intro {
+  border-block: 1px solid var(--wp--preset--color--primary);
+  padding-block: fluid(48, 103);
+
+  &::before {
+    aspect-ratio: 1;
+    background-image: url("../img/home/deco-intro.svg");
+    left: 0;
+    top: 0;
+    width: fluid(220, 623);
+    transform: translate(-13.7%, -19.3%);
+  }
+}
+
+.c-home-intro__inner {
+  align-items: start;
+  display: grid;
+  gap: fluid(32, 80);
+  grid-template-columns: minmax(0, 686fr) minmax(0, 1340fr);
+}
+
+.c-home-intro__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .wp-block-buttons { margin-top: 8px; }
+}
+
+.c-home-intro__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: fluid(24, 80);
+  justify-content: space-between;
+}
+
+.c-home-stat {
+  border-left: 2px solid var(--wp--preset--color--primary);
+  display: flex;
+  flex-direction: column;
+  gap: fluid(10, 20);
+  justify-content: center;
+  min-height: fluid(112, 180);
+  padding-left: fluid(14, 24);
+}
+
+.c-home .c-home-stat__value {
+  font-family: var(--font-secondary);
+  font-size: fluid(36, 70);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.c-home .c-home-stat__label {
+  font-family: var(--font-secondary);
+  font-size: fluid(14, 26);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+// ── Benefits ─────────────────────────────────────────────────────────────────
+.c-home-benefits {
+  border-bottom: 1px solid var(--wp--preset--color--primary);
+  padding-block: fluid(56, 158);
+
+  &::before {
+    aspect-ratio: 1;
+    background-image: url("../img/home/deco-glow-benefits.svg");
+    right: 0;
+    top: 0;
+    transform: translate(3.5%, -2.2%) rotate(180deg);
+    width: fluid(420, 1128);
+  }
+}
+
+.c-home-benefits__inner {
+  align-items: start;
+  display: grid;
+  gap: fluid(32, 26);
+  grid-template-columns: minmax(0, 462fr) minmax(0, 1632fr);
+}
+
+.c-home-benefits__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.c-home-benefits__list {
+  display: grid;
+  gap: fluid(24, 35);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-top: fluid(0, 36);
+}
+
+.c-home .c-home-benefit__icon {
+  margin-bottom: fluid(10, 13);
+
+  img { width: fluid(56, 81); }
+}
+
+.c-home .c-home-benefit__title {
+  color: var(--wp--preset--color--teal-3);
+  font-size: fluid(22, 28);
+  line-height: 1.43;
+  margin-bottom: 20px;
+}
+
+// ── Products ─────────────────────────────────────────────────────────────────
+.c-home-products {
+  padding-block: fluid(56, 154) fluid(56, 180);
+
+  &::before {
+    aspect-ratio: 1;
+    background-image: url("../img/home/deco-glow-products.svg");
+    left: 0;
+    top: 0;
+    transform: translate(-6.8%, -5.4%) scaleY(-1);
+    width: fluid(320, 897);
+  }
+}
+
+.c-home-products__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: fluid(32, 50);
+  max-width: 1036px;
+}
+
+.c-home-products__grid {
+  display: grid;
+  gap: fluid(16, 34);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.c-home-product.wp-block-cover {
+  align-items: flex-end;
+  aspect-ratio: 683 / 740;
+  border: 2px solid var(--wp--preset--color--tld-black);
+  box-shadow: 0 1px 4px rgba(25, 33, 61, 0.08);
+  min-height: 0;
+  overflow: hidden;
+  padding: fluid(20, 40);
+  transition: padding 300ms ease;
+
+  // Blue fade behind the title (default state)
+  &::after {
+    background: linear-gradient(180deg, rgba(1, 79, 154, 0) 0%, var(--wp--preset--color--primary) 41.346%, var(--wp--preset--color--navy) 100%);
+    bottom: 0;
+    content: "";
+    height: 43.2%;
+    left: 0;
+    min-height: 0;
+    position: absolute;
+    right: 0;
+    z-index: 1;
+  }
+
+  // Gradient that covers the card when revealed
+  .wp-block-cover__background {
+    background: linear-gradient(180deg, var(--wp--preset--color--secondary) 0%, var(--wp--preset--color--primary) 63.552%);
+    opacity: 0;
+    transition: opacity 300ms ease;
+    z-index: 2;
+  }
+
+  .wp-block-cover__inner-container {
+    color: var(--wp--preset--color--white);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    width: 100%;
+    // !important: core's cover/style.css pins this to z-index 1 with a very high-specificity selector.
+    z-index: 3 !important;
+  }
+
+  h3 {
+    font-size: fluid(24, 40);
+    line-height: 1.25;
+    margin: 0;
+    transition: font-size 300ms ease;
+  }
+
+  // Collapsed copy and button: 0fr to 1fr animates to the content's own height
+  .c-home-product__more {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0; // not visibility: the button must stay tabbable so focus can reveal it
+    transition: grid-template-rows 300ms ease, opacity 300ms ease;
+  }
+
+  .c-home-product__more-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  // Revealed state: mouse hover, or keyboard focus on the card's button
+  &:hover,
+  &:focus-within {
+    padding: fluid(24, 60);
+
+    .wp-block-cover__background { opacity: 1; }
+    h3 { font-size: fluid(24, 32); line-height: 1.375; }
+
+    .c-home-product__more {
+      grid-template-rows: 1fr;
+      margin-top: 4px;
+      opacity: 1;
+    }
+
+    .c-home-product__more-inner { overflow: visible; }
+  }
+}
+
+// No hover on touch screens: keep the copy and button available.
+@media (hover: none) {
+  .c-home-product.wp-block-cover {
+    aspect-ratio: auto;
+    min-height: fluid(420, 740);
+
+    &::after {
+      background: linear-gradient(180deg, rgba(1, 79, 154, 0.35) 0%, var(--wp--preset--color--primary) 30%, var(--wp--preset--color--navy) 100%);
+      height: 100%;
+    }
+
+    .c-home-product__more {
+      grid-template-rows: 1fr;
+      margin-top: 4px;
+      opacity: 1;
+    }
+
+    .c-home-product__more-inner { overflow: visible; }
+  }
+}
+
+// ── Customer logos ───────────────────────────────────────────────────────────
+.c-home-logos {
+  background: var(--wp--preset--color--secondary);
+
+  // Blue fade sits on the page grid so it stops at the gutters
+  &__inner {
+    align-items: center;
+    background: linear-gradient(90deg, rgba(0, 147, 157, 0) 0%, rgba(1, 79, 154, 0.6) 15%, var(--wp--preset--color--primary) 50%, rgba(1, 79, 154, 0.6) 84.974%, rgba(0, 147, 157, 0) 100%);
+    display: flex;
+    gap: fluid(24, 74);
+    justify-content: center;
+    min-height: fluid(140, 240);
+    padding-block: 1.5rem;
+  }
+
+  &__list {
+    align-items: center;
+    border-left: 2px solid var(--wp--preset--color--white);
+    display: flex;
+    gap: fluid(20, 52);
+    padding-left: fluid(20, 54);
+
+    img { width: fluid(84, 172); }
+  }
+}
+
+.c-home .c-home-logos__title {
+  color: var(--wp--preset--color--white);
+  flex: 0 0 fluid(140, 182);
+  font-size: fluid(20, 32);
+  line-height: 1.375;
+}
+
+// ── Light run: applications, testimonials, contact module ────────────────────
+.c-home-light {
+  background: linear-gradient(180deg, #fff 0%, var(--wp--preset--color--mist) 40%, var(--wp--preset--color--mist) 58%, #fff 100%);
+}
+
+.c-home-applications {
+  padding-block: fluid(56, 180);
+  row-gap: fluid(24, 66);
+}
+
+.c-home-application {
+  background: rgba(255, 255, 255, 0.6);
+  display: grid;
+  gap: fluid(24, 36);
+  grid-template-columns: minmax(0, 930fr) minmax(0, 1033fr);
+  padding: fluid(24, 64) fluid(24, 60);
+
+  h2 { color: var(--wp--preset--color--navy); }
+  .is-eyebrow { color: var(--wp--preset--color--primary); }
+  p { color: var(--wp--preset--color--tld-black); }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    > p:not(.is-eyebrow) { margin-top: 12px; }
+    .wp-block-buttons { margin-top: 12px; }
+  }
+
+  &__media img {
+    aspect-ratio: 1033 / 600;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+}
+
+.c-home-usecase {
+  align-items: center;
+  background: linear-gradient(90.37deg, var(--wp--preset--color--primary) 74.212%, var(--wp--preset--color--secondary) 99.96%);
+  display: flex;
+  gap: fluid(20, 34);
+  justify-content: space-between;
+  margin-top: auto;
+  padding: fluid(20, 38) fluid(20, 48);
+
+  &__copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 605px;
+  }
+
+  &__logo {
+    flex: 0 0 auto;
+
+    img { width: fluid(100, 177); }
+  }
+}
+
+.c-home .c-home-usecase__label {
+  color: var(--wp--preset--color--white);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.07;
+  text-transform: uppercase;
+}
+
+.c-home .c-home-usecase__text {
+  color: var(--wp--preset--color--white);
+  font-family: var(--font-secondary);
+  font-size: fluid(18, 22);
+  line-height: 1.45;
+}
+
+.c-link-arrow a {
+  align-items: center;
+  color: var(--wp--preset--color--white);
+  display: inline-flex;
+  font-weight: 700;
+  gap: 6px;
+  text-decoration: none;
+
+  &::after {
+    background: url("../img/home/icon-arrow-white.svg") no-repeat center / contain;
+    content: "";
+    height: 11px;
+    width: 12px;
+  }
+
+  &:hover,
+  &:focus-visible { text-decoration: underline; }
+}
+
+// Testimonials
+.c-home-testimonials {
+  border-top: 1px solid var(--wp--preset--color--primary);
+  padding-block: fluid(56, 180);
+
+  h2 { color: var(--wp--preset--color--navy); }
+  .is-eyebrow { color: var(--wp--preset--color--primary); }
+
+  &__inner {
+    align-items: start;
+    display: grid;
+    gap: fluid(24, 32);
+    grid-template-columns: minmax(0, 1403fr) minmax(0, 684fr);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+.c-testimonials { margin-top: fluid(24, 40); }
+
+.c-testimonial {
+  border-left: 2px solid var(--wp--preset--color--secondary);
+  color: var(--wp--preset--color--navy);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-left: fluid(20, 40);
+
+  &[hidden] { display: none; }
+
+  p { color: inherit; }
+}
+
+.c-home .c-testimonial__name { font-weight: 700; }
+
+.c-testimonials__nav {
+  display: flex;
+  gap: 16px;
+  margin-top: fluid(24, 40);
+}
+
+.c-icon-btn {
+  align-items: center;
+  background: var(--wp--preset--color--white);
+  border: 1px solid var(--wp--preset--color--secondary);
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  height: 40px;
+  justify-content: center;
+  padding: 0;
+  transition: var(--transition-ease);
+  width: 40px;
+
+  &--solid { background: var(--wp--preset--color--secondary); }
+
+  &:hover { opacity: 0.8; }
+}
+
+// Contact module: straddles the light run and the dark company section
+.c-home-cta {
+  background: linear-gradient(180deg, transparent 56%, var(--wp--preset--color--tld-black) 56%);
+}
+
+.c-home-cta__panel {
+  align-items: center;
+  background: linear-gradient(90.76deg, var(--wp--preset--color--navy) 39.337%, var(--wp--preset--color--primary) 85.212%, var(--wp--preset--color--secondary) 99.96%);
+  display: grid;
+  gap: fluid(24, 63);
+  grid-template-columns: minmax(0, 685fr) minmax(0, 1372fr);
+  min-height: fluid(180, 220);
+  overflow: hidden;
+  position: relative;
+
+  // Circuit graphic, right side (pre-rotated export of the Figma group)
+  &::after {
+    aspect-ratio: 1;
+    background: url("../img/home/deco-circuit-cta.svg") no-repeat center / contain;
+    content: "";
+    left: 59.25%;
+    mix-blend-mode: color-dodge;
+    pointer-events: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60.3%;
+  }
+}
+
+.c-home-cta__media {
+  align-self: stretch;
+
+  img { height: 100%; object-fit: cover; width: 100%; }
+}
+
+.c-home-cta__body {
+  color: var(--wp--preset--color--white);
+  display: flex;
+  position: relative;
+  z-index: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 1.5rem;
+  padding-right: fluid(24, 240);
+
+  p { color: inherit; }
+}
+
+.c-home .c-home-cta__title {
+  color: var(--wp--preset--color--white);
+  font-family: var(--font-secondary);
+  font-size: fluid(20, 22);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.545;
+}
+
+.c-home-cta__row {
+  align-items: center;
+  display: flex;
+  gap: fluid(20, 60);
+
+  .wp-block-buttons { flex: 0 0 auto; gap: 24px; }
+}
+
+// ── Company ──────────────────────────────────────────────────────────────────
+.c-home-company {
+  border-bottom: 1px solid var(--wp--preset--color--primary);
+  padding-block: fluid(56, 160);
+
+  &::before {
+    aspect-ratio: 1398.9 / 815.02;
+    background-image: url("../img/home/deco-map.svg");
+    left: -20px;
+    top: -4vw; // starts behind the contact module
+    width: fluid(640, 1399);
+  }
+
+  // Second glow: right edge
+  &::after {
+    aspect-ratio: 919.946 / 877.457;
+    background: url("../img/home/deco-glow-company.svg") no-repeat center / contain;
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform: translate(6.8%, -11%) scaleX(-1);
+    width: fluid(380, 920);
+    z-index: -1;
+  }
+}
+
+.c-home-company__inner {
+  align-items: center;
+  display: grid;
+  gap: fluid(32, 74);
+  grid-template-columns: minmax(0, 1003fr) minmax(0, 1043fr);
+}
+
+.c-home-company__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  > p:not(.is-eyebrow) { margin-top: 16px; }
+  .wp-block-buttons { margin-top: 16px; }
+}
+
+.c-home-company__media {
+  display: grid;
+  gap: fluid(16, 32);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  img { aspect-ratio: 505 / 400; object-fit: cover; width: 100%; }
+}
+
+// ── News & Insights (dynamic) ────────────────────────────────────────────────
+.c-home-news {
+  padding-block: fluid(56, 143) fluid(56, 180);
+
+  &::before {
+    aspect-ratio: 1;
+    background-image: url("../img/home/deco-glow-news.svg");
+    left: 0;
+    top: 0;
+    transform: translate(-4%, -2.1%) scaleY(-1);
+    width: fluid(420, 1128);
+  }
+
+  &__head {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: fluid(16, 40);
+    margin-bottom: fluid(32, 58);
+  }
+
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .wp-block-post-template {
+    gap: fluid(16, 32);
+    margin: 0;
+  }
+}
+
+.c-home-news-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .wp-block-post-featured-image {
+    margin: 0 0 fluid(20, 40);
+
+    img { border-radius: 0; }
+  }
+
+  .wp-block-post-terms a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .wp-block-post-title a {
+    color: var(--wp--preset--color--white);
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+  }
+}
+
+// ── Small screens ────────────────────────────────────────────────────────────
+@media (width < $bp-large) {
+  .c-home-intro__inner,
+  .c-home-benefits__inner,
+  .c-home-application,
+  .c-home-testimonials__inner,
+  .c-home-cta__panel,
+  .c-home-company__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .c-home-benefits__list,
+  .c-home-products__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .c-home-logos__inner { flex-direction: column; padding-inline: 1rem; }
+
+  .c-home-logos__list {
+    border-left: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-left: 0;
+  }
+
+  .c-home-cta {
+    background: linear-gradient(180deg, transparent 30%, var(--wp--preset--color--tld-black) 30%);
+  }
+
+  .c-home-cta__body { padding-inline: 1.5rem; }
+  .c-home-cta__row { align-items: flex-start; flex-direction: column; }
+}
+
+@media (width < $bp-medium) {
+  .c-home-benefits__list,
+  .c-home-products__grid { grid-template-columns: minmax(0, 1fr); }
+
+  .c-home-usecase { align-items: flex-start; flex-direction: column; }
+}

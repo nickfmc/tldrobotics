@@ -4,6 +4,11 @@
     * Full-width layout model: one-element `.o-section` sections (named-line grid, no inner wrapper), `--section-space` rhythm, `.grid-narrow`, "Section" block style for Group + GB Element
     * Blank Canvas custom template (replaces pg-blank.php)
     * `section-split-bleed` pattern
+    * News CPT + News Category taxonomy (`inc/cpt-news.php`), archive / category / single templates, `cta-contact` and `promo-two-up` patterns (wireframe, unstyled)
+    * Homepage from Figma: `home-*` patterns assembled by `page-home`, `front-page.html`, `_home.scss`, testimonial slider, live News & Insights query
+    * Homepage now a WP page (Home, front page) built from `page-home`; `front-page.html` renders its post content
+    * TLD Robotics brand tokens in theme.json (palette, Google Sans / Space Grotesk), pill button styles, site footer pattern
+    * `tools/news-migration`: tracteasy.com news scraper, WP-CLI importer and 301 / brand-review workbook (`docs/news-migration/news-migration.xlsx`)
 1. [](#improved)
     * Root padding in theme.json drives all gutters; alignfull uses WP root-padding-aware alignment (removed 100vw / translateX breakout hacks)
     * Header and footer run edge to edge; header is a flex row (no absolute logo/nav)

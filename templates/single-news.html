@@ -1,0 +1,73 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"c-page-header"} /-->
+
+<!-- wp:group {"anchor":"main-content","tagName":"main","lock":{"remove":true},"layout":{"type":"constrained"}} -->
+<main id="main-content" class="wp-block-group">
+
+    <!-- wp:group {"tagName":"article","align":"full","className":"c-news-single","layout":{"type":"constrained"}} -->
+    <article class="wp-block-group alignfull c-news-single">
+
+        <!-- wp:columns {"verticalAlignment":"center","align":"wide","className":"c-news-hero c-news-hero--single","style":{"spacing":{"padding":{"top":"var:preset|spacing|12","bottom":"var:preset|spacing|12"}}}} -->
+        <div class="wp-block-columns alignwide are-vertically-aligned-center c-news-hero c-news-hero--single" style="padding-top:var(--wp--preset--spacing--12);padding-bottom:var(--wp--preset--spacing--12)">
+
+            <!-- wp:column {"verticalAlignment":"center","width":"50%","className":"c-news-hero__intro"} -->
+            <div class="wp-block-column is-vertically-aligned-center c-news-hero__intro" style="flex-basis:50%">
+                <!-- wp:group {"className":"c-news-hero__meta is-eyebrow","style":{"spacing":{"blockGap":"var:preset|spacing|2"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+                <div class="wp-block-group c-news-hero__meta is-eyebrow">
+                    <!-- wp:post-terms {"term":"news-category","className":"c-news-hero__category"} /-->
+                    <!-- wp:paragraph {"className":"c-news-hero__sep"} -->
+                    <p class="c-news-hero__sep">|</p>
+                    <!-- /wp:paragraph -->
+                    <!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"launchpad/news-read-time"}}},"className":"c-news-hero__read-time"} -->
+                    <p class="c-news-hero__read-time"></p>
+                    <!-- /wp:paragraph -->
+                </div>
+                <!-- /wp:group -->
+
+                <!-- wp:post-title {"level":1} /-->
+
+                <!-- wp:post-excerpt {"className":"c-news-hero__excerpt"} /-->
+
+                <!-- wp:post-date {"className":"c-news-hero__date"} /-->
+            </div>
+            <!-- /wp:column -->
+
+            <!-- wp:column {"verticalAlignment":"center","width":"50%","className":"c-news-hero__media"} -->
+            <div class="wp-block-column is-vertically-aligned-center c-news-hero__media" style="flex-basis:50%">
+                <!-- wp:post-featured-image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"large"} /-->
+            </div>
+            <!-- /wp:column -->
+
+        </div>
+        <!-- /wp:columns -->
+
+        <!-- wp:post-content {"align":"wide","className":"c-news-single__content","layout":{"type":"default"}} /-->
+
+    </article>
+    <!-- /wp:group -->
+
+    <!-- wp:group {"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|16","bottom":"var:preset|spacing|16"}}},"layout":{"type":"constrained"}} -->
+    <div class="wp-block-group alignwide" style="margin-top:var(--wp--preset--spacing--16);margin-bottom:var(--wp--preset--spacing--16)">
+        <!-- wp:pattern {"slug":"launchpad/cta-contact"} /-->
+    </div>
+    <!-- /wp:group -->
+
+    <!-- wp:group {"align":"full","className":"o-section c-news-related","layout":{"type":"constrained"}} -->
+    <div class="wp-block-group alignfull o-section c-news-related">
+        <!-- wp:heading {"level":2,"align":"wide"} -->
+        <h2 class="wp-block-heading alignwide">Continue Reading</h2>
+        <!-- /wp:heading -->
+
+        <!-- wp:query {"queryId":21,"query":{"perPage":3,"pages":1,"offset":0,"postType":"news","order":"desc","orderBy":"date","inherit":false,"newsRelated":true},"align":"wide"} -->
+        <div class="wp-block-query alignwide">
+            <!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+                <!-- wp:pattern {"slug":"launchpad/news-card"} /-->
+            <!-- /wp:post-template -->
+        </div>
+        <!-- /wp:query -->
+    </div>
+    <!-- /wp:group -->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"c-page-footer","lock":{"remove":true}} /-->

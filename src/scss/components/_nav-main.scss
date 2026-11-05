@@ -37,7 +37,7 @@
       right: -2px;
       top: 50%;
       margin-top: 2px;
-      color: var(--wp--preset--color--secondary);
+      color: var(--wp--preset--color--tld-black);
       transform: translateY(-50%);
       
       &[aria-expanded="true"] {
@@ -65,7 +65,8 @@
     white-space: nowrap;
   }
   .c-main-menu > li > a {
-    color: var(--wp--preset--color--secondary);
+    color: var(--wp--preset--color--tld-black);
+    font-family: var(--font-secondary);
     display: block;
     font-size: 1rem;
     margin: 0;

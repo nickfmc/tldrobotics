@@ -19,6 +19,7 @@ require_once get_template_directory() . '/inc/gdt-toolbelt.php';
 // Custom post types / taxonomies (enable as needed).
 // require_once get_template_directory() . '/inc/custom-post-type.php';
 // require_once get_template_directory() . '/inc/custom-taxonomy.php';
+require_once get_template_directory() . '/inc/cpt-news.php';
 
 // Admin customizations.
 require_once get_template_directory() . '/inc/admin.php';

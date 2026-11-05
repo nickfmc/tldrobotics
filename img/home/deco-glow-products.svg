@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="897.34" height="897.34" viewBox="0 0 897.34 897.34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1000006569">
+<path id="Rectangle 6359" d="M60.5917 193.967L763.996 848.672H60.5917V193.967Z" fill="url(#paint0_linear_2228_9286)"/>
+<g id="Ellipse 233" opacity="0.7" filter="url(#filter0_fg_2228_9286)">
+<circle cx="448.67" cy="448.67" r="328.689" fill="#131E29"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_fg_2228_9286" x="0" y="-3.16514e-06" width="897.34" height="897.34" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="59.9902" result="effect1_foregroundBlur_2228_9286"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.71428573131561279 0.71428573131561279" numOctaves="3" seed="7030" />
+<feDisplacementMap in="effect1_foregroundBlur_2228_9286" scale="188.60000610351562" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect2_texture_2228_9286">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+<linearGradient id="paint0_linear_2228_9286" x1="60.5917" y1="859.495" x2="412.294" y2="507.792" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00939D"/>
+<stop offset="0.853846" stop-color="#00939D" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
