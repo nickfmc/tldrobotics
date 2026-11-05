@@ -1,0 +1,227 @@
+/* ==========================================================================
+   ACCORDION + MEDIA ACCORDION BLOCKS
+   blocks/accordion, blocks/media-accordion — native <details>/<summary>.
+   Colours come from the surrounding section (currentColor), so both blocks
+   work on dark and light backgrounds; set the line colours per section via
+   --accordion-line / --media-accordion-line if needed.
+   ========================================================================== */
+@use "../_index" as *;
+
+// Shared summary reset
+.c-accordion__summary,
+.c-media-accordion__summary {
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker { display: none; }
+
+  &:focus-visible {
+    outline: 2px solid var(--wp--preset--color--secondary);
+    outline-offset: 4px;
+  }
+}
+
+@keyframes accordion-reveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes accordion-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+
+// ── Accordion (FAQ) ──────────────────────────────────────────────────────────
+.c-accordion {
+  --accordion-line: var(--wp--preset--color--secondary);
+
+  display: flex;
+  flex-direction: column;
+}
+
+.c-accordion__item {
+  border-bottom: 2px solid var(--accordion-line);
+  margin: 0;
+}
+
+.c-accordion__summary {
+  align-items: center;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.c-accordion .c-accordion__title {
+  color: inherit;
+  font-family: var(--font-secondary);
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.375rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  margin: 0;
+}
+
+// Same icon slot open or closed: plus-in-square closed, cross-in-circle open
+.c-accordion__icon {
+  background: currentColor;
+  flex: 0 0 20px;
+  height: 20px;
+  mask: url("../img/icons/accordion-open.svg") no-repeat center / contain;
+  width: 20px;
+
+  details[open] > summary > &,
+  &.is-open { mask-image: url("../img/icons/accordion-close.svg"); }
+}
+
+.c-accordion__content {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  opacity: 0.85;
+  padding: 0 0 24px;
+
+  > * { margin: 0 0 0.75em; }
+  > :last-child { margin-bottom: 0; }
+
+  details[open] > & { animation: accordion-reveal 0.3s ease; }
+}
+
+
+// ── Media Accordion ─────────────────────────────────────────────────────────
+.c-media-accordion {
+  --media-accordion-line: rgba(221, 229, 237, 0.45); // Mist
+
+  position: relative;
+}
+
+.c-media-accordion__list {
+  border-top: 1px solid var(--media-accordion-line);
+}
+
+.c-media-accordion__item {
+  border-bottom: 1px solid var(--media-accordion-line);
+  margin: 0;
+}
+
+.c-media-accordion__summary {
+  padding: 20px 0 20px 28px;
+  position: relative;
+
+  // Teal dot marks the open item
+  &::before {
+    background: var(--wp--preset--color--teal-2);
+    border-radius: 50%;
+    content: "";
+    height: 12px;
+    left: 2px;
+    opacity: 0;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%) scale(0.4);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    width: 12px;
+  }
+
+  details[open] > &::before {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+.c-media-accordion .c-media-accordion__title {
+  color: inherit;
+  font-family: var(--font-secondary);
+  font-size: clamp(1.125rem, 1rem + 0.35vw, 1.375rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  margin: 0;
+  transition: color 0.25s ease;
+
+  details[open] > summary > & { color: var(--wp--preset--color--teal-2); }
+}
+
+.c-media-accordion__summary:hover .c-media-accordion__title {
+  color: var(--wp--preset--color--teal-2);
+}
+
+.c-media-accordion__panel {
+  padding: 0 0 22px 28px;
+}
+
+.c-media-accordion__content {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  opacity: 0.85;
+
+  // Animate the text only: a transform on the panel would become the image's
+  // containing block mid-animation and pull it out of the right column.
+  details[open] & { animation: accordion-reveal 0.3s ease; }
+
+  > * { margin: 0 0 0.75em; }
+  > :last-child { margin-bottom: 0; }
+}
+
+// Small screens: the image travels inside its open item, above the text
+.c-media-accordion__media {
+  aspect-ratio: 4 / 3;
+  margin: 0 0 16px;
+  overflow: hidden;
+
+  img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+}
+
+// Desktop: list left, open item's image fills the right column
+@media (width >= $bp-large) {
+  .c-media-accordion:not(.is-editing) {
+    --media-accordion-gap: clamp(2rem, 4vw, 5rem);
+
+    column-gap: var(--media-accordion-gap);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    // Reserves the right column (square) so the block is never shorter than the image
+    &::after {
+      aspect-ratio: 1;
+      content: "";
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .c-media-accordion__list { align-self: center; grid-column: 1; grid-row: 1; }
+
+    .c-media-accordion__media {
+      animation: accordion-fade 0.4s ease;
+      aspect-ratio: auto;
+      bottom: 0;
+      margin: 0;
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: calc(50% - var(--media-accordion-gap) / 2);
+    }
+  }
+}
+
+
+// ── Editor: items always expanded so everything stays editable ──────────────
+.c-accordion__item.is-editing .c-accordion__summary,
+.c-media-accordion__item.is-editing .c-media-accordion__summary { cursor: text; }
+
+.c-media-accordion__item.is-editing .c-media-accordion__media { max-width: 420px; }
+
+
+// ── Pattern sections (patterns/faq-accordion.php, benefits-media-accordion.php)
+.c-benefits__intro {
+  margin-inline: auto;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  max-width: 900px;
+
+  p { opacity: 0.85; }
+}

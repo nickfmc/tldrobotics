@@ -18,5 +18,7 @@ module.exports = {
 		// Theme blocks
 		'search-trigger':  path.resolve( __dirname, 'blocks/search-trigger/index.js' ),
 		'eyebrow-heading': path.resolve( __dirname, 'blocks/eyebrow-heading/index.js' ),
+		'accordion':       path.resolve( __dirname, 'blocks/accordion/index.js' ),
+		'media-accordion': path.resolve( __dirname, 'blocks/media-accordion/index.js' ),
 	},
 };

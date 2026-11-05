@@ -80,5 +80,11 @@ function launchpad_asset_version( $script_path ) {
 function launchpad_register_blocks() {
 	register_block_type( get_stylesheet_directory() . '/blocks/search-trigger/block.json' );
 	register_block_type( get_stylesheet_directory() . '/blocks/eyebrow-heading/block.json' );
+
+	// Accordions: the parent's editor script registers both parent and item.
+	register_block_type( get_stylesheet_directory() . '/blocks/accordion/block.json' );
+	register_block_type( get_stylesheet_directory() . '/blocks/accordion/item/block.json' );
+	register_block_type( get_stylesheet_directory() . '/blocks/media-accordion/block.json' );
+	register_block_type( get_stylesheet_directory() . '/blocks/media-accordion/item/block.json' );
 }
 add_action( 'init', 'launchpad_register_blocks', 5 );

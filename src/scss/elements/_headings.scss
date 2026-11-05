@@ -199,6 +199,13 @@ span.is-eyebrow {
   text-transform: uppercase;
 }
 
+// Dark brand sections: white headings, Teal 2 eyebrows
+.has-tld-black-background-color,
+.has-navy-background-color {
+  --eyebrow-color: var(--wp--preset--color--teal-2);
+  --heading-color: var(--wp--preset--color--white);
+}
+
 // Eyebrow Heading block: one heading tag, eyebrow span stacked above the text.
 // The span keeps eyebrow typography rather than the heading's.
 .wp-block-launchpad-eyebrow-heading {

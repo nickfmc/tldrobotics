@@ -1,0 +1,45 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "launchpad/media-accordion-item",
+    "title": "Media Accordion Item",
+    "category": "myblocks",
+    "description": "One item: title, image and content.",
+    "parent": ["launchpad/media-accordion"],
+    "supports": {
+        "html": false,
+        "reusable": false
+    },
+    "attributes": {
+        "title": {
+            "type": "string",
+            "source": "html",
+            "selector": ".c-media-accordion__title"
+        },
+        "headingLevel": {
+            "type": "string",
+            "default": "h3"
+        },
+        "mediaId": {
+            "type": "number"
+        },
+        "mediaUrl": {
+            "type": "string",
+            "source": "attribute",
+            "selector": ".c-media-accordion__media img",
+            "attribute": "src"
+        },
+        "mediaAlt": {
+            "type": "string",
+            "source": "attribute",
+            "selector": ".c-media-accordion__media img",
+            "attribute": "alt",
+            "default": ""
+        },
+        "isOpen": {
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "textdomain": "launchpad"
+}

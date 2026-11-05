@@ -10,6 +10,7 @@ import { initMobileMenu }         from './modules/mobile-menu.js';
 import { initSearchPopup }        from './modules/search-popup.js';
 import { initDropdownMenu }       from './modules/dropdown-menu.js';
 import { initTestimonials }       from './modules/testimonials.js';
+import { initAccordions }         from './modules/accordion.js';
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	// Accessibility widget (floating panel)
@@ -30,4 +31,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 
 	// Homepage
 	initTestimonials();
+
+	// Accordion blocks
+	initAccordions();
 } );

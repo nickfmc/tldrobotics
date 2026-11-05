@@ -1,0 +1,24 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "launchpad/accordion",
+    "title": "Accordion",
+    "category": "myblocks",
+    "description": "A list of collapsible items (FAQ style). Use two inside Columns for a two-column layout.",
+    "keywords": ["accordion", "faq", "toggle", "collapse"],
+    "supports": {
+        "html": false,
+        "anchor": true,
+        "align": ["wide", "full"],
+        "color": { "text": true, "background": false },
+        "spacing": { "margin": true, "padding": true }
+    },
+    "attributes": {
+        "exclusive": {
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "textdomain": "launchpad",
+    "editorScript": "file:../../build/accordion.js"
+}
