@@ -15,12 +15,9 @@
 
         <!-- wp:group {"className":"c-home-benefits__intro","layout":{"type":"default"}} -->
         <div class="wp-block-group c-home-benefits__intro">
-            <!-- wp:paragraph {"className":"is-eyebrow"} -->
-            <p class="is-eyebrow">Eyebrow heading</p>
-            <!-- /wp:paragraph -->
-            <!-- wp:heading {"className":"is-style-display"} -->
-            <h2 class="wp-block-heading is-style-display">55 Benefits intro congue mollis risuse stease</h2>
-            <!-- /wp:heading -->
+            <!-- wp:launchpad/eyebrow-heading {"className":"is-style-display"} -->
+            <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-display"><span class="is-eyebrow">Eyebrow heading</span><span class="c-eyebrow-heading__text">55 Benefits intro congue mollis risuse stease</span></h2>
+            <!-- /wp:launchpad/eyebrow-heading -->
         </div>
         <!-- /wp:group -->
 

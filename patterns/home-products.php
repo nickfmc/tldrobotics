@@ -17,12 +17,9 @@ $products = array(
 
     <!-- wp:group {"className":"c-home-products__intro","layout":{"type":"default"}} -->
     <div class="wp-block-group c-home-products__intro">
-        <!-- wp:paragraph {"className":"is-eyebrow"} -->
-        <p class="is-eyebrow">Eyebrow heading</p>
-        <!-- /wp:paragraph -->
-        <!-- wp:heading {"className":"is-style-h2-lg"} -->
-        <h2 class="wp-block-heading is-style-h2-lg">80 Products Lorem ipsum dolor sit amet consect adipiscing elitete massa mialz</h2>
-        <!-- /wp:heading -->
+        <!-- wp:launchpad/eyebrow-heading {"className":"is-style-h2-lg"} -->
+        <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-h2-lg"><span class="is-eyebrow">Eyebrow heading</span><span class="c-eyebrow-heading__text">80 Products Lorem ipsum dolor sit amet consect adipiscing elitete massa mialz</span></h2>
+        <!-- /wp:launchpad/eyebrow-heading -->
     </div>
     <!-- /wp:group -->
 
@@ -32,12 +29,9 @@ $products = array(
         <?php foreach ( $products as $product ) : ?>
         <!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'img/home/' . $product[0] ) ); ?>","dimRatio":0,"contentPosition":"bottom left","className":"c-home-product"} -->
         <div class="wp-block-cover has-custom-content-position is-position-bottom-left c-home-product"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url( get_theme_file_uri( 'img/home/' . $product[0] ) ); ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container">
-            <!-- wp:paragraph {"className":"is-eyebrow"} -->
-            <p class="is-eyebrow"><?php echo esc_html( $product[1] ); ?></p>
-            <!-- /wp:paragraph -->
-            <!-- wp:heading {"level":3} -->
-            <h3 class="wp-block-heading"><?php echo esc_html( $product[2] ); ?></h3>
-            <!-- /wp:heading -->
+            <!-- wp:launchpad/eyebrow-heading {"tagName":"h3"} -->
+            <h3 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow"><?php echo esc_html( $product[1] ); ?></span><span class="c-eyebrow-heading__text"><?php echo esc_html( $product[2] ); ?></span></h3>
+            <!-- /wp:launchpad/eyebrow-heading -->
             <!-- wp:group {"className":"c-home-product__more","layout":{"type":"default"}} -->
             <div class="wp-block-group c-home-product__more">
                 <!-- wp:group {"className":"c-home-product__more-inner","layout":{"type":"default"}} -->

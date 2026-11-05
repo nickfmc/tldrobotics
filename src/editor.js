@@ -40,6 +40,9 @@ registerBlockStyle( 'core/columns', {
 	{ name: 'eyebrow',  label: 'Eyebrow Style' },
 ].forEach( ( style ) => registerBlockStyle( 'generateblocks/text', style ) );
 
+// Core paragraph — same eyebrow class, so the heading spacing rules treat it alike
+registerBlockStyle( 'core/paragraph', { name: 'eyebrow', label: 'Eyebrow Style' } );
+
 domReady( () => {
 	// Remove default button styles — theme registers 'standard' above.
 	unregisterBlockType( 'core/button', 'fill' );

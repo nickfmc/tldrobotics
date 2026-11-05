@@ -11,7 +11,7 @@
 
     <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","scale":"cover","sizeSlug":"large","className":"c-news-card__media"} /-->
 
-    <!-- wp:post-terms {"term":"news-category","className":"c-news-card__eyebrow is-eyebrow"} /-->
+    <!-- wp:post-terms {"term":"news-category","className":"c-news-card__eyebrow is-style-eyebrow"} /-->
 
     <!-- wp:post-title {"isLink":true,"level":3,"className":"c-news-card__title"} /-->
 

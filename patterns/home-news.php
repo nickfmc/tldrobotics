@@ -14,19 +14,16 @@
     <div class="wp-block-group c-home-news__head">
         <!-- wp:group {"className":"c-home-news__intro","layout":{"type":"default"}} -->
         <div class="wp-block-group c-home-news__intro">
-            <!-- wp:paragraph {"className":"is-eyebrow"} -->
-            <p class="is-eyebrow">Eyebrow heading</p>
-            <!-- /wp:paragraph -->
-            <!-- wp:heading -->
-            <h2 class="wp-block-heading">Latest TLD Robotics News &amp; Insights</h2>
-            <!-- /wp:heading -->
+            <!-- wp:launchpad/eyebrow-heading -->
+            <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">Eyebrow heading</span><span class="c-eyebrow-heading__text">Latest TLD Robotics News &amp; Insights</span></h2>
+            <!-- /wp:launchpad/eyebrow-heading -->
         </div>
         <!-- /wp:group -->
 
         <!-- wp:buttons -->
         <div class="wp-block-buttons">
-            <!-- wp:button {"className":"c-btn--teal"} -->
-            <div class="wp-block-button c-btn--teal"><a class="wp-block-button__link wp-element-button" href="/news/">View All News &amp; Insights</a></div>
+            <!-- wp:button {"className":"c-btn--white-blue"} -->
+            <div class="wp-block-button c-btn--white-blue"><a class="wp-block-button__link wp-element-button" href="/news/">View All News &amp; Insights</a></div>
             <!-- /wp:button -->
         </div>
         <!-- /wp:buttons -->
@@ -40,7 +37,7 @@
             <!-- wp:group {"tagName":"article","className":"c-home-news-card","layout":{"type":"default"}} -->
             <article class="wp-block-group c-home-news-card">
                 <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"685/360","scale":"cover","sizeSlug":"large"} /-->
-                <!-- wp:post-terms {"term":"news-category","className":"is-eyebrow"} /-->
+                <!-- wp:post-terms {"term":"news-category","className":"is-style-eyebrow"} /-->
                 <!-- wp:post-title {"isLink":true,"level":3} /-->
             </article>
             <!-- /wp:group -->

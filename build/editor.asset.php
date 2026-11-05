@@ -3,5 +3,5 @@
 		'wp-blocks',
 		'wp-dom-ready'
 	),
-	'version' => '3252457fe5107508e42a'
+	'version' => '9d5a8c296a6fcf7a8100'
 );

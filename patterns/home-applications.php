@@ -21,12 +21,9 @@ $applications = array(
 
         <!-- wp:group {"className":"c-home-application__body","layout":{"type":"default"}} -->
         <div class="wp-block-group c-home-application__body">
-            <!-- wp:paragraph {"className":"is-eyebrow"} -->
-            <p class="is-eyebrow">Eyebrow heading</p>
-            <!-- /wp:paragraph -->
-            <!-- wp:heading -->
-            <h2 class="wp-block-heading">70 Industry Applications <?php echo esc_html( $application[0] ); ?> lorem ipsum heading ligula consection</h2>
-            <!-- /wp:heading -->
+            <!-- wp:launchpad/eyebrow-heading -->
+            <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">Eyebrow heading</span><span class="c-eyebrow-heading__text">70 Industry Applications <?php echo esc_html( $application[0] ); ?> lorem ipsum heading ligula consection</span></h2>
+            <!-- /wp:launchpad/eyebrow-heading -->
             <!-- wp:paragraph -->
             <p>~430 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris. Maecenas vitae mattis tellus. Nullam quis imperdiet augue. Vestibulum auctor ornare leo, non suscipit magna interdum eu. Curabitur pellentesque nibh nibh, at maximus ante fermentum sit amet. Pellentesque commodo lacus at sodales sodales.</p>
             <!-- /wp:paragraph -->

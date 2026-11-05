@@ -18,12 +18,9 @@ $names = array( 'Brian Clark, VP of Marketing, XYZ Company', 'Name Surname, Job 
 
         <!-- wp:group {"className":"c-home-testimonials__body","layout":{"type":"default"}} -->
         <div class="wp-block-group c-home-testimonials__body">
-            <!-- wp:paragraph {"className":"is-eyebrow"} -->
-            <p class="is-eyebrow">Eyebrow heading</p>
-            <!-- /wp:paragraph -->
-            <!-- wp:heading -->
-            <h2 class="wp-block-heading">45 Testimonials lorem ipsum dolor sit ametes</h2>
-            <!-- /wp:heading -->
+            <!-- wp:launchpad/eyebrow-heading -->
+            <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">Eyebrow heading</span><span class="c-eyebrow-heading__text">45 Testimonials lorem ipsum dolor sit ametes</span></h2>
+            <!-- /wp:launchpad/eyebrow-heading -->
 
             <!-- wp:group {"className":"c-testimonials js-testimonials","layout":{"type":"default"}} -->
             <div class="wp-block-group c-testimonials js-testimonials">
@@ -42,8 +39,8 @@ $names = array( 'Brian Clark, VP of Marketing, XYZ Company', 'Name Surname, Job 
 
                 <!-- wp:html -->
                 <div class="c-testimonials__nav">
-                    <button type="button" class="c-icon-btn js-testimonials-prev" aria-label="Previous testimonial"><img src="<?php echo esc_url( get_theme_file_uri( 'img/home/icon-arrow-teal.svg' ) ); ?>" alt="" width="15" height="14" style="transform:rotate(180deg)"/></button>
-                    <button type="button" class="c-icon-btn c-icon-btn--solid js-testimonials-next" aria-label="Next testimonial"><img src="<?php echo esc_url( get_theme_file_uri( 'img/home/icon-arrow-white.svg' ) ); ?>" alt="" width="15" height="14"/></button>
+                    <button type="button" class="c-icon-btn c-icon-btn--prev js-testimonials-prev" aria-label="Previous testimonial"><span class="c-icon-btn__icon" aria-hidden="true"></span></button>
+                    <button type="button" class="c-icon-btn js-testimonials-next" aria-label="Next testimonial"><span class="c-icon-btn__icon" aria-hidden="true"></span></button>
                 </div>
                 <!-- /wp:html -->
             </div>

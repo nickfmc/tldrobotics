@@ -14,13 +14,9 @@
 
         <!-- wp:column {"width":"40%","className":"c-news-hero__intro"} -->
         <div class="wp-block-column c-news-hero__intro" style="flex-basis:40%">
-            <!-- wp:paragraph {"className":"is-eyebrow"} -->
-            <p class="is-eyebrow">Newsroom</p>
-            <!-- /wp:paragraph -->
-
-            <!-- wp:heading {"level":1} -->
-            <h1 class="wp-block-heading">News &amp; Insights</h1>
-            <!-- /wp:heading -->
+            <!-- wp:launchpad/eyebrow-heading {"tagName":"h1"} -->
+            <h1 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">Newsroom</span><span class="c-eyebrow-heading__text">News &amp; Insights</span></h1>
+            <!-- /wp:launchpad/eyebrow-heading -->
 
             <!-- wp:paragraph -->
             <p>The latest announcements, deployments and perspectives from TLD Robotics on autonomous ground operations for airports and industry.</p>
@@ -52,7 +48,7 @@
                         <!-- /wp:column -->
                         <!-- wp:column {"width":"45%"} -->
                         <div class="wp-block-column" style="flex-basis:45%">
-                            <!-- wp:post-terms {"term":"news-category","className":"is-eyebrow"} /-->
+                            <!-- wp:post-terms {"term":"news-category","className":"is-style-eyebrow"} /-->
                             <!-- wp:post-title {"isLink":true,"level":2,"fontSize":"lg"} /-->
                             <!-- wp:post-excerpt {"excerptLength":30} /-->
                             <!-- wp:read-more {"content":"Read More →"} /-->

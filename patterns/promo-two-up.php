@@ -14,12 +14,9 @@
 
         <!-- wp:column {"className":"c-promo-two-up__item"} -->
         <div class="wp-block-column c-promo-two-up__item">
-            <!-- wp:paragraph {"className":"is-eyebrow"} -->
-            <p class="is-eyebrow">Use Cases</p>
-            <!-- /wp:paragraph -->
-            <!-- wp:heading {"level":2} -->
-            <h2 class="wp-block-heading">See where TLD Robotics autonomous vehicles are working today</h2>
-            <!-- /wp:heading -->
+            <!-- wp:launchpad/eyebrow-heading -->
+            <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">Use Cases</span><span class="c-eyebrow-heading__text">See where TLD Robotics autonomous vehicles are working today</span></h2>
+            <!-- /wp:launchpad/eyebrow-heading -->
             <!-- wp:paragraph -->
             <p>Up to 160 lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla.</p>
             <!-- /wp:paragraph -->
@@ -38,12 +35,9 @@
 
         <!-- wp:column {"className":"c-promo-two-up__item"} -->
         <div class="wp-block-column c-promo-two-up__item">
-            <!-- wp:paragraph {"className":"is-eyebrow"} -->
-            <p class="is-eyebrow">About</p>
-            <!-- /wp:paragraph -->
-            <!-- wp:heading {"level":2} -->
-            <h2 class="wp-block-heading">About TLD Robotics</h2>
-            <!-- /wp:heading -->
+            <!-- wp:launchpad/eyebrow-heading -->
+            <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">About</span><span class="c-eyebrow-heading__text">About TLD Robotics</span></h2>
+            <!-- /wp:launchpad/eyebrow-heading -->
             <!-- wp:paragraph -->
             <p>Up to 160 lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla.</p>
             <!-- /wp:paragraph -->

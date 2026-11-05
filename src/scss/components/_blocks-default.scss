@@ -133,7 +133,8 @@ main > .wp-block-post-content > :last-child:not(.alignfull) {
 
 
 // ++ ul list block (with custom class added) +++++++++++++++++++++++++++++++++
-.wp-block-post-content ul {
+// Query loops (.wp-block-post-template) are lists too; leave them unstyled.
+.wp-block-post-content ul:not(.wp-block-post-template) {
   list-style-type: none;
   margin: 1rem 0 1rem 20px;
   padding: 0;
@@ -144,14 +145,14 @@ main > .wp-block-post-content > :last-child:not(.alignfull) {
   }
 }
 
-.wp-block-post-content ul li {
+.wp-block-post-content ul:not(.wp-block-post-template) > li {
   margin: 0;
   padding: 0 0 10px 12px;
   position: relative;
   font-size: clamped(16px, 18px);
 }
 
-.wp-block-post-content ul li::before {
+.wp-block-post-content ul:not(.wp-block-post-template) > li::before {
   display: block;
   background-color: currentColor;
   content: "";

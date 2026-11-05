@@ -15,19 +15,16 @@
 
         <!-- wp:group {"className":"c-home-company__body","layout":{"type":"default"}} -->
         <div class="wp-block-group c-home-company__body">
-            <!-- wp:paragraph {"className":"is-eyebrow"} -->
-            <p class="is-eyebrow">Eyebrow heading</p>
-            <!-- /wp:paragraph -->
-            <!-- wp:heading -->
-            <h2 class="wp-block-heading">55 Company congue mollis risuse steas heading lorest pellentesque</h2>
-            <!-- /wp:heading -->
+            <!-- wp:launchpad/eyebrow-heading -->
+            <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">Eyebrow heading</span><span class="c-eyebrow-heading__text">55 Company congue mollis risuse steas heading lorest pellentesque</span></h2>
+            <!-- /wp:launchpad/eyebrow-heading -->
             <!-- wp:paragraph -->
             <p>Up to ~560 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris. Maecenas vitae mattis tellus. Nullam quis imperdiet augue. Vestibulum auctor ornare leo, non suscipit magna interdum eu. Curabitur pellentesque nibh nibh, at maximus ante fermentum sit amet. Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat placerat. In iaculis arcu eros, eget tempus orci facilisis id.</p>
             <!-- /wp:paragraph -->
             <!-- wp:buttons -->
             <div class="wp-block-buttons">
-                <!-- wp:button {"className":"c-btn--teal"} -->
-                <div class="wp-block-button c-btn--teal"><a class="wp-block-button__link wp-element-button" href="/about-us/">Button CTA to About</a></div>
+                <!-- wp:button {"className":"c-btn--white-blue"} -->
+                <div class="wp-block-button c-btn--white-blue"><a class="wp-block-button__link wp-element-button" href="/about-us/">Button CTA to About</a></div>
                 <!-- /wp:button -->
             </div>
             <!-- /wp:buttons -->

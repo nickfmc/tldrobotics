@@ -187,17 +187,25 @@ h6.is-eyebrow,
 .h6-style.is-eyebrow,
 .is-style-eyebrow,
 span.is-eyebrow {
+  // Brand eyebrow (Figma "Eyebrow_16_B"). Sections set --eyebrow-color, so a
+  // paragraph eyebrow and the eyebrow-heading block's span look the same.
+  color: var(--eyebrow-color, inherit);
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.75;
+  margin-bottom: 12px;
   text-transform: uppercase;
-  font-size: 19px !important;
-  line-height: 1.2;
-  letter-spacing: 1.19px;
-  font-weight: 800;
-  margin-bottom: 5px;
 }
 
+// Eyebrow Heading block: one heading tag, eyebrow span stacked above the text.
+// The span keeps eyebrow typography rather than the heading's.
 .wp-block-launchpad-eyebrow-heading {
   display: inline-flex;
   flex-direction: column;
+
+  > .is-eyebrow { font-style: normal; }
 }
 
 

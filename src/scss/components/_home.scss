@@ -36,14 +36,8 @@
 
   p { font-size: fluid(16, 18); line-height: 1.556; }
 
-  .is-eyebrow {
-    color: var(--wp--preset--color--teal-2);
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    line-height: 1.75;
-    text-transform: uppercase;
-  }
+  // Eyebrow typography lives in elements/_headings.scss; sections set colour.
+  --eyebrow-color: var(--wp--preset--color--teal-2);
 
   .is-style-subhead { font-size: fluid(16, 20); line-height: 1.6; }
   .is-style-display { font-size: fluid(36, 66); letter-spacing: 0; line-height: 1.06; }
@@ -119,8 +113,10 @@
 
     h1 { color: inherit; margin: 0; max-width: 11.2em; } // 897px at the 80px design size
 
-    .is-eyebrow {
-      color: inherit;
+    --eyebrow-color: var(--wp--preset--color--white);
+
+    .is-eyebrow,
+    .is-style-eyebrow {
       font-size: fluid(16, 24);
       line-height: 1.583;
       margin-bottom: 16px;
@@ -142,13 +138,15 @@
   border-block: 1px solid var(--wp--preset--color--primary);
   padding-block: fluid(48, 103);
 
+  // Glow triangles sit flush on their straight edges; the translate removes
+  // the SVG's own padding around the triangle (measured from each file).
   &::before {
     aspect-ratio: 1;
     background-image: url("../img/home/deco-intro.svg");
+    bottom: 0;
     left: 0;
-    top: 0;
     width: fluid(220, 623);
-    transform: translate(-13.7%, -19.3%);
+    transform: translate(-13.71%, 12.59%);
   }
 }
 
@@ -211,7 +209,7 @@
     background-image: url("../img/home/deco-glow-benefits.svg");
     right: 0;
     top: 0;
-    transform: translate(3.5%, -2.2%) rotate(180deg);
+    transform: translate(3.52%, -2.09%) rotate(180deg);
     width: fluid(420, 1128);
   }
 }
@@ -258,7 +256,7 @@
     background-image: url("../img/home/deco-glow-products.svg");
     left: 0;
     top: 0;
-    transform: translate(-6.8%, -5.4%) scaleY(-1);
+    transform: translate(-6.75%, -5.42%) scaleY(-1);
     width: fluid(320, 897);
   }
 }
@@ -323,6 +321,8 @@
     font-size: fluid(24, 40);
     line-height: 1.25;
     margin: 0;
+
+    .is-eyebrow { margin-bottom: 8px; }
     transition: font-size 300ms ease;
   }
 
@@ -432,7 +432,7 @@
   padding: fluid(24, 64) fluid(24, 60);
 
   h2 { color: var(--wp--preset--color--navy); }
-  .is-eyebrow { color: var(--wp--preset--color--primary); }
+  --eyebrow-color: var(--wp--preset--color--primary);
   p { color: var(--wp--preset--color--tld-black); }
 
   &__body {
@@ -440,7 +440,7 @@
     flex-direction: column;
     gap: 12px;
 
-    > p:not(.is-eyebrow) { margin-top: 12px; }
+    > p:not(.is-style-eyebrow) { margin-top: 12px; }
     .wp-block-buttons { margin-top: 12px; }
   }
 
@@ -517,7 +517,7 @@
   padding-block: fluid(56, 180);
 
   h2 { color: var(--wp--preset--color--navy); }
-  .is-eyebrow { color: var(--wp--preset--color--primary); }
+  --eyebrow-color: var(--wp--preset--color--primary);
 
   &__inner {
     align-items: start;
@@ -561,6 +561,7 @@
   background: var(--wp--preset--color--white);
   border: 1px solid var(--wp--preset--color--secondary);
   border-radius: 8px;
+  color: var(--wp--preset--color--secondary);
   cursor: pointer;
   display: inline-flex;
   height: 40px;
@@ -569,9 +570,21 @@
   transition: var(--transition-ease);
   width: 40px;
 
-  &--solid { background: var(--wp--preset--color--secondary); }
+  &:hover,
+  &:focus-visible {
+    background: var(--wp--preset--color--secondary);
+    color: var(--wp--preset--color--white);
+  }
 
-  &:hover { opacity: 0.8; }
+  // Arrow drawn in currentColor so it flips teal -> white with the button.
+  &__icon {
+    background: currentColor;
+    height: 14px;
+    mask: url("../img/home/icon-arrow-white.svg") no-repeat center / contain;
+    width: 15px;
+  }
+
+  &--prev &__icon { transform: rotate(180deg); }
 }
 
 // Contact module: straddles the light run and the dark company section
@@ -653,16 +666,16 @@
     width: fluid(640, 1399);
   }
 
-  // Second glow: right edge
+  // Second glow: bottom-right corner
   &::after {
     aspect-ratio: 919.946 / 877.457;
     background: url("../img/home/deco-glow-company.svg") no-repeat center / contain;
+    bottom: 0;
     content: "";
     pointer-events: none;
     position: absolute;
     right: 0;
-    top: 0;
-    transform: translate(6.8%, -11%) scaleX(-1);
+    transform: translate(6.78%, 6.93%) scaleX(-1);
     width: fluid(380, 920);
     z-index: -1;
   }
@@ -680,7 +693,7 @@
   flex-direction: column;
   gap: 12px;
 
-  > p:not(.is-eyebrow) { margin-top: 16px; }
+  > p:not(.is-style-eyebrow) { margin-top: 16px; }
   .wp-block-buttons { margin-top: 16px; }
 }
 
@@ -701,7 +714,7 @@
     background-image: url("../img/home/deco-glow-news.svg");
     left: 0;
     top: 0;
-    transform: translate(-4%, -2.1%) scaleY(-1);
+    transform: translate(-3.52%, -2.09%) scaleY(-1);
     width: fluid(420, 1128);
   }
 
@@ -721,7 +734,9 @@
 
   .wp-block-post-template {
     gap: fluid(16, 32);
+    list-style: none;
     margin: 0;
+    padding: 0;
   }
 }
 
