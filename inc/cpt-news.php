@@ -140,25 +140,63 @@ add_action( 'init', 'gdt_news_register_binding_source' );
 
 
 /**
- * 9 posts per page on the news archive and category archives.
+ * News archive and category archives: 9 per page, and the newest post (shown
+ * in the hero's featured card) is skipped so it never repeats in the grid.
+ * `offset` disables WP's own paging maths, so it's rebuilt here and
+ * found_posts is reduced to match.
  */
+function gdt_news_is_archive_query( WP_Query $query ): bool {
+  return ! is_admin() && $query->is_main_query()
+    && ( $query->is_post_type_archive( 'news' ) || $query->is_tax( 'news-category' ) );
+}
+
 function gdt_news_archive_query( WP_Query $query ) {
-  if ( is_admin() || ! $query->is_main_query() ) {
+  if ( ! gdt_news_is_archive_query( $query ) ) {
     return;
   }
-  if ( $query->is_post_type_archive( 'news' ) || $query->is_tax( 'news-category' ) ) {
-    $query->set( 'posts_per_page', 9 );
-  }
+  $per_page = 9;
+  $paged    = max( 1, (int) $query->get( 'paged' ) );
+  $query->set( 'posts_per_page', $per_page );
+  $query->set( 'offset', 1 + ( $paged - 1 ) * $per_page );
 }
 add_action( 'pre_get_posts', 'gdt_news_archive_query' );
+
+function gdt_news_archive_found_posts( $found, WP_Query $query ) {
+  return gdt_news_is_archive_query( $query ) ? max( 0, $found - 1 ) : $found;
+}
+add_filter( 'found_posts', 'gdt_news_archive_found_posts', 10, 2 );
+
+
+/**
+ * Filter pills (core/categories with class c-news-filters__list): prepend an
+ * "All" pill that links to the archive and is current on /news/.
+ */
+function gdt_news_filters_all_pill( string $html, array $block ): string {
+  if ( false === strpos( $block['attrs']['className'] ?? '', 'c-news-filters__list' ) ) {
+    return $html;
+  }
+  $current = is_post_type_archive( 'news' ) ? ' current-cat' : '';
+  $all     = '<li class="cat-item cat-item-all' . $current . '"><a href="' . esc_url( get_post_type_archive_link( 'news' ) ) . '"' . ( $current ? ' aria-current="page"' : '' ) . '>All</a></li>';
+  return preg_replace( '/(<ul[^>]*>)/', '$1' . $all, $html, 1 );
+}
+add_filter( 'render_block_core/categories', 'gdt_news_filters_all_pill', 10, 2 );
 
 
 /**
  * Query loop tweaks keyed off a custom flag in the query block's "query" attribute
  * (the editor keeps unknown keys, and they reach post-template via context):
+ * - "newsFeatured": true → the newest news post, within the current category on
+ *   category archives (the archive grid skips this same post).
  * - "newsRelated": true → 3 news posts excluding the current one, same category first.
  */
 function gdt_news_query_loop_vars( array $query, WP_Block $block ): array {
+  if ( ! empty( $block->context['query']['newsFeatured'] ) ) {
+    if ( is_tax( 'news-category' ) ) {
+      $query['tax_query'] = array( array( 'taxonomy' => 'news-category', 'terms' => get_queried_object_id() ) );
+    }
+    return $query;
+  }
+
   if ( empty( $block->context['query']['newsRelated'] ) ) {
     return $query;
   }

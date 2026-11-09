@@ -12,7 +12,9 @@
   @return clamp(#{$min}px, #{math.div($max, 24)}vw, #{$max}px);
 }
 
-.c-home {
+// .c-brand: other pages that use the homepage system (e.g. the News archive).
+.c-home,
+.c-brand {
   // Re-point the named-line page grid (objects/_wrapper.scss) at the artboard.
   --wrapper-width-base: 2120px;
   --wrapper-width-wide: 2120px;
@@ -182,7 +184,7 @@
   padding-left: fluid(14, 24);
 }
 
-.c-home .c-home-stat__value {
+:is(.c-home, .c-brand) .c-home-stat__value {
   font-family: var(--font-secondary);
   font-size: fluid(36, 70);
   font-weight: 500;
@@ -190,7 +192,7 @@
   white-space: nowrap;
 }
 
-.c-home .c-home-stat__label {
+:is(.c-home, .c-brand) .c-home-stat__label {
   font-family: var(--font-secondary);
   font-size: fluid(14, 26);
   font-weight: 700;
@@ -234,13 +236,13 @@
   padding-top: fluid(0, 36);
 }
 
-.c-home .c-home-benefit__icon {
+:is(.c-home, .c-brand) .c-home-benefit__icon {
   margin-bottom: fluid(10, 13);
 
   img { width: fluid(56, 81); }
 }
 
-.c-home .c-home-benefit__title {
+:is(.c-home, .c-brand) .c-home-benefit__title {
   color: var(--wp--preset--color--teal-3);
   font-size: fluid(22, 28);
   line-height: 1.43;
@@ -407,7 +409,7 @@
   }
 }
 
-.c-home .c-home-logos__title {
+:is(.c-home, .c-brand) .c-home-logos__title {
   color: var(--wp--preset--color--white);
   flex: 0 0 fluid(140, 182);
   font-size: fluid(20, 32);
@@ -476,7 +478,7 @@
   }
 }
 
-.c-home .c-home-usecase__label {
+:is(.c-home, .c-brand) .c-home-usecase__label {
   color: var(--wp--preset--color--white);
   font-size: 0.875rem;
   font-weight: 500;
@@ -485,7 +487,7 @@
   text-transform: uppercase;
 }
 
-.c-home .c-home-usecase__text {
+:is(.c-home, .c-brand) .c-home-usecase__text {
   color: var(--wp--preset--color--white);
   font-family: var(--font-secondary);
   font-size: fluid(18, 22);
@@ -548,7 +550,7 @@
   p { color: inherit; }
 }
 
-.c-home .c-testimonial__name { font-weight: 700; }
+:is(.c-home, .c-brand) .c-testimonial__name { font-weight: 700; }
 
 .c-testimonials__nav {
   display: flex;
@@ -636,7 +638,7 @@
   p { color: inherit; }
 }
 
-.c-home .c-home-cta__title {
+:is(.c-home, .c-brand) .c-home-cta__title {
   color: var(--wp--preset--color--white);
   font-family: var(--font-secondary);
   font-size: fluid(20, 22);

@@ -3,97 +3,97 @@
  * Title: News — Archive layout
  * Slug: launchpad/news-archive
  * Inserter: no
- * Description: Shared body for the News archive and News Category templates: hero + filters + featured, 3-col grid, CTA, promos.
+ * Description: Shared body for the News archive and News Category templates: dark hero (intro, category filters, featured post), 3-column card grid with pagination, contact module and Use Cases / About promos.
  */
 ?>
-<!-- wp:group {"align":"full","className":"c-news-archive","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull c-news-archive">
+<!-- wp:group {"align":"full","className":"c-brand c-news-archive","layout":{"type":"default"}} -->
+<div class="wp-block-group alignfull c-brand c-news-archive">
 
-    <!-- wp:columns {"align":"wide","className":"c-news-hero","style":{"spacing":{"padding":{"top":"var:preset|spacing|16","bottom":"var:preset|spacing|12"}}}} -->
-    <div class="wp-block-columns alignwide c-news-hero" style="padding-top:var(--wp--preset--spacing--16);padding-bottom:var(--wp--preset--spacing--12)">
+    <!-- wp:group {"align":"full","className":"o-section c-news-hero","layout":{"type":"default"}} -->
+    <div class="wp-block-group alignfull o-section c-news-hero">
 
-        <!-- wp:column {"width":"40%","className":"c-news-hero__intro"} -->
-        <div class="wp-block-column c-news-hero__intro" style="flex-basis:40%">
-            <!-- wp:launchpad/eyebrow-heading {"tagName":"h1"} -->
-            <h1 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">Newsroom</span><span class="c-eyebrow-heading__text">News &amp; Insights</span></h1>
-            <!-- /wp:launchpad/eyebrow-heading -->
+        <!-- wp:group {"className":"c-news-hero__inner","layout":{"type":"default"}} -->
+        <div class="wp-block-group c-news-hero__inner">
 
-            <!-- wp:paragraph -->
-            <p>The latest announcements, deployments and perspectives from TLD Robotics on autonomous ground operations for airports and industry.</p>
-            <!-- /wp:paragraph -->
+            <!-- wp:group {"className":"c-news-hero__intro","layout":{"type":"default"}} -->
+            <div class="wp-block-group c-news-hero__intro">
+                <!-- wp:launchpad/eyebrow-heading {"tagName":"h1","className":"is-style-display"} -->
+                <h1 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-display"><span class="is-eyebrow">TLD Robotics Newsroom</span><span class="c-eyebrow-heading__text">News &amp; Insights</span></h1>
+                <!-- /wp:launchpad/eyebrow-heading -->
 
-            <!-- wp:group {"className":"c-news-filters","style":{"spacing":{"padding":{"top":"var:preset|spacing|5","right":"var:preset|spacing|5","bottom":"var:preset|spacing|5","left":"var:preset|spacing|5"}},"border":{"width":"1px"}},"layout":{"type":"flow"}} -->
-            <div class="wp-block-group c-news-filters" style="border-width:1px;padding-top:var(--wp--preset--spacing--5);padding-right:var(--wp--preset--spacing--5);padding-bottom:var(--wp--preset--spacing--5);padding-left:var(--wp--preset--spacing--5)">
-                <!-- wp:heading {"level":2,"className":"c-news-filters__title","fontSize":"base"} -->
-                <h2 class="wp-block-heading c-news-filters__title has-base-font-size">Filter Categories</h2>
-                <!-- /wp:heading -->
+                <!-- wp:paragraph {"className":"c-news-hero__lede"} -->
+                <p class="c-news-hero__lede">Announcements, deployments and perspectives from TLD Robotics on driverless towing and material handling for airports and industry.</p>
+                <!-- /wp:paragraph -->
 
-                <!-- wp:categories {"taxonomy":"news-category","showEmpty":true,"className":"c-news-filters__list c-pill-wrap"} /-->
+                <!-- wp:group {"className":"c-news-filters","layout":{"type":"default"}} -->
+                <div class="wp-block-group c-news-filters">
+                    <!-- wp:heading {"className":"c-news-filters__title"} -->
+                    <h2 class="wp-block-heading c-news-filters__title">Filter Categories</h2>
+                    <!-- /wp:heading -->
+                    <!-- wp:categories {"taxonomy":"news-category","showEmpty":true,"className":"c-news-filters__list"} /-->
+                </div>
+                <!-- /wp:group -->
             </div>
             <!-- /wp:group -->
-        </div>
-        <!-- /wp:column -->
 
-        <!-- wp:column {"width":"60%","className":"c-news-hero__featured"} -->
-        <div class="wp-block-column c-news-hero__featured" style="flex-basis:60%">
-            <!-- wp:query {"queryId":11,"query":{"perPage":1,"pages":1,"offset":0,"postType":"news","order":"desc","orderBy":"date","inherit":false},"className":"c-news-featured"} -->
+            <!-- wp:query {"queryId":11,"query":{"perPage":1,"pages":1,"offset":0,"postType":"news","order":"desc","orderBy":"date","inherit":false,"newsFeatured":true},"className":"c-news-featured"} -->
             <div class="wp-block-query c-news-featured">
                 <!-- wp:post-template -->
-                    <!-- wp:columns {"className":"c-news-featured__card"} -->
-                    <div class="wp-block-columns c-news-featured__card">
-                        <!-- wp:column {"width":"55%"} -->
-                        <div class="wp-block-column" style="flex-basis:55%">
-                            <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3","scale":"cover","sizeSlug":"large"} /-->
-                        </div>
-                        <!-- /wp:column -->
-                        <!-- wp:column {"width":"45%"} -->
-                        <div class="wp-block-column" style="flex-basis:45%">
+                    <!-- wp:group {"tagName":"article","className":"c-news-featured__card","layout":{"type":"default"}} -->
+                    <article class="wp-block-group c-news-featured__card">
+                        <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"725/480","scale":"cover","sizeSlug":"large","className":"c-news-featured__media"} /-->
+                        <!-- wp:group {"className":"c-news-featured__body","layout":{"type":"default"}} -->
+                        <div class="wp-block-group c-news-featured__body">
                             <!-- wp:post-terms {"term":"news-category","className":"is-style-eyebrow"} /-->
-                            <!-- wp:post-title {"isLink":true,"level":2,"fontSize":"lg"} /-->
-                            <!-- wp:post-excerpt {"excerptLength":30} /-->
-                            <!-- wp:read-more {"content":"Read More →"} /-->
+                            <!-- wp:post-title {"isLink":true,"level":2} /-->
+                            <!-- wp:post-excerpt {"excerptLength":32} /-->
+                            <!-- wp:read-more {"content":"Read More"} /-->
                         </div>
-                        <!-- /wp:column -->
-                    </div>
-                    <!-- /wp:columns -->
+                        <!-- /wp:group -->
+                    </article>
+                    <!-- /wp:group -->
                 <!-- /wp:post-template -->
             </div>
             <!-- /wp:query -->
+
         </div>
-        <!-- /wp:column -->
+        <!-- /wp:group -->
 
     </div>
-    <!-- /wp:columns -->
+    <!-- /wp:group -->
 
-    <!-- wp:query {"queryId":12,"query":{"perPage":9,"pages":0,"offset":0,"postType":"news","order":"desc","orderBy":"date","inherit":true},"align":"wide","className":"c-news-grid"} -->
-    <div class="wp-block-query alignwide c-news-grid">
+    <!-- wp:group {"align":"full","className":"o-section c-news-list","layout":{"type":"default"}} -->
+    <div class="wp-block-group alignfull o-section c-news-list">
+        <!-- wp:query {"queryId":12,"query":{"perPage":9,"pages":0,"offset":0,"postType":"news","order":"desc","orderBy":"date","inherit":true},"className":"c-news-grid"} -->
+        <div class="wp-block-query c-news-grid">
 
-        <!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
-            <!-- wp:pattern {"slug":"launchpad/news-card"} /-->
-        <!-- /wp:post-template -->
+            <!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+                <!-- wp:pattern {"slug":"launchpad/news-card"} /-->
+            <!-- /wp:post-template -->
 
-        <!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|12"}}}} -->
-            <!-- wp:query-pagination-previous /-->
-            <!-- wp:query-pagination-numbers /-->
-            <!-- wp:query-pagination-next /-->
-        <!-- /wp:query-pagination -->
+            <!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+                <!-- wp:query-pagination-previous {"label":"Previous"} /-->
+                <!-- wp:query-pagination-numbers /-->
+                <!-- wp:query-pagination-next {"label":"Next"} /-->
+            <!-- /wp:query-pagination -->
 
-        <!-- wp:query-no-results -->
-            <!-- wp:paragraph {"align":"center"} -->
-            <p class="has-text-align-center">No news found in this category yet.</p>
-            <!-- /wp:paragraph -->
-        <!-- /wp:query-no-results -->
+            <!-- wp:query-no-results -->
+                <!-- wp:paragraph -->
+                <p>No stories here yet. Try another category.</p>
+                <!-- /wp:paragraph -->
+            <!-- /wp:query-no-results -->
 
+        </div>
+        <!-- /wp:query -->
     </div>
-    <!-- /wp:query -->
+    <!-- /wp:group -->
 
-    <!-- wp:group {"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|16","bottom":"var:preset|spacing|16"}}},"layout":{"type":"constrained"}} -->
-    <div class="wp-block-group alignwide" style="margin-top:var(--wp--preset--spacing--16);margin-bottom:var(--wp--preset--spacing--16)">
-        <!-- wp:pattern {"slug":"launchpad/cta-contact"} /-->
+    <!-- wp:group {"align":"full","className":"c-home-light","layout":{"type":"default"}} -->
+    <div class="wp-block-group alignfull c-home-light">
+        <!-- wp:pattern {"slug":"launchpad/home-cta"} /-->
+        <!-- wp:pattern {"slug":"launchpad/promo-two-up"} /-->
     </div>
     <!-- /wp:group -->
 
 </div>
 <!-- /wp:group -->
-
-<!-- wp:pattern {"slug":"launchpad/promo-two-up"} /-->

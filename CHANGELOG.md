@@ -7,6 +7,7 @@
     * News CPT + News Category taxonomy (`inc/cpt-news.php`), archive / category / single templates, `cta-contact` and `promo-two-up` patterns (wireframe, unstyled)
     * Homepage from Figma: `home-*` patterns assembled by `page-home`, `front-page.html`, `_home.scss`, testimonial slider, live News & Insights query
     * Homepage now a WP page (Home, front page) built from `page-home`; `front-page.html` renders its post content
+    * News archive built from Figma "Wireframe_News" on the homepage system (`.c-brand`): filter pills with "All", featured post excluded from the grid
     * Accordion and Media Accordion blocks (native `<details>`), with FAQ and benefits patterns
     * Eyebrows use the theme's `is-style-eyebrow` / Eyebrow Heading block (colour via `--eyebrow-color`); mobile nav restyled to the brand system
     * TLD Robotics brand tokens in theme.json (palette, Google Sans / Space Grotesk), pill button styles, site footer pattern

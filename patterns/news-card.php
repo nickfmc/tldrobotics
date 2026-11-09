@@ -15,7 +15,7 @@
 
     <!-- wp:post-title {"isLink":true,"level":3,"className":"c-news-card__title"} /-->
 
-    <!-- wp:read-more {"content":"Read More →","className":"c-news-card__link"} /-->
+    <!-- wp:read-more {"content":"Read More","className":"c-news-card__link"} /-->
 
 </article>
 <!-- /wp:group -->
