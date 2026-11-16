@@ -5,10 +5,11 @@
 
 
 /**
- * Google Fonts stylesheet URL for the brand fonts.
+ * Theme-relative path of the self-hosted brand fonts stylesheet.
+ * The font files sit next to it in fonts/ and are referenced relatively.
  */
-function launchpad_fonts_url(): string {
-	return 'https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap';
+function launchpad_fonts_path(): string {
+	return 'fonts/fonts.css';
 }
 
 
@@ -23,7 +24,8 @@ function launchpad_scripts_and_styles() {
 		}
 
 		// Brand fonts (Google Sans body, Space Grotesk headings).
-		wp_enqueue_style( 'launchpad-fonts', launchpad_fonts_url(), array(), null );
+		$fonts_ver = filemtime( get_theme_file_path( launchpad_fonts_path() ) );
+		wp_enqueue_style( 'launchpad-fonts', get_theme_file_uri( launchpad_fonts_path() ), array(), $fonts_ver );
 
 		// Main stylesheet (compiled from src/site.scss via wp-scripts).
 		$css_ver = filemtime( get_stylesheet_directory() . '/build/site.css' );
@@ -44,6 +46,6 @@ add_action( 'wp_enqueue_scripts', 'launchpad_scripts_and_styles', 999 );
  * Load the brand fonts in the block editor too.
  */
 function launchpad_editor_fonts() {
-	add_editor_style( launchpad_fonts_url() );
+	add_editor_style( launchpad_fonts_path() );
 }
 add_action( 'after_setup_theme', 'launchpad_editor_fonts' );
