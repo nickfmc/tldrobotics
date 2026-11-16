@@ -10,23 +10,24 @@
 $quote = '“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.”';
 $names = array( 'Brian Clark, VP of Marketing, XYZ Company', 'Name Surname, Job Title, Company', 'Name Surname, Job Title, Company' );
 ?>
-<!-- wp:group {"align":"full","className":"o-section c-home-testimonials","layout":{"type":"default"}} -->
-<div class="wp-block-group alignfull o-section c-home-testimonials">
+<!-- wp:generateblocks/element {"uniqueId":"a0700100","tagName":"div","align":"full","className":"alignfull o-section pat-home-testimonials"} -->
+<div class="alignfull o-section pat-home-testimonials">
 
-    <!-- wp:group {"className":"c-home-testimonials__inner","layout":{"type":"default"}} -->
-    <div class="wp-block-group c-home-testimonials__inner">
+    <!-- wp:generateblocks/element {"uniqueId":"a0700200","tagName":"div","className":"pat-home-testimonials__inner","styles":{"display":"grid","gridTemplateColumns":"minmax(0,1403fr) minmax(0,684fr)","columnGap":"clamp(24px,1.333vw,32px)","rowGap":"clamp(24px,1.333vw,32px)","alignItems":"start","@media (max-width:991px)":{"gridTemplateColumns":"minmax(0,1fr)"}},"css":".gb-element-a0700200{align-items:start;column-gap:clamp(24px,1.333vw,32px);display:grid;grid-template-columns:minmax(0,1403fr) minmax(0,684fr);row-gap:clamp(24px,1.333vw,32px)}@media (max-width:991px){.gb-element-a0700200{grid-template-columns:minmax(0,1fr)}}"} -->
+    <div class="gb-element-a0700200 pat-home-testimonials__inner">
 
-        <!-- wp:group {"className":"c-home-testimonials__body","layout":{"type":"default"}} -->
-        <div class="wp-block-group c-home-testimonials__body">
+        <!-- wp:generateblocks/element {"uniqueId":"a0700300","tagName":"div","className":"pat-home-testimonials__body","styles":{"display":"flex","flexDirection":"column","rowGap":"12px"},"css":".gb-element-a0700300{display:flex;flex-direction:column;row-gap:12px}"} -->
+        <div class="gb-element-a0700300 pat-home-testimonials__body">
             <!-- wp:launchpad/eyebrow-heading -->
             <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">Eyebrow heading</span><span class="c-eyebrow-heading__text">45 Testimonials lorem ipsum dolor sit ametes</span></h2>
             <!-- /wp:launchpad/eyebrow-heading -->
 
-            <!-- wp:group {"className":"c-testimonials js-testimonials","layout":{"type":"default"}} -->
-            <div class="wp-block-group c-testimonials js-testimonials">
+            <!-- wp:generateblocks/element {"uniqueId":"a0700400","tagName":"div","className":"c-testimonials js-testimonials pat-home-testimonials__slider"} -->
+            <div class="c-testimonials js-testimonials pat-home-testimonials__slider">
                 <?php foreach ( $names as $name ) : ?>
-                <!-- wp:group {"className":"c-testimonial","layout":{"type":"default"}} -->
-                <div class="wp-block-group c-testimonial">
+                <?php $gb = sprintf( 'a07005%02x', $n5 = ( $n5 ?? 0 ) + 1 ); ?>
+                <!-- wp:generateblocks/element {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"div","className":"c-testimonial pat-home-testimonials__item"} -->
+                <div class="c-testimonial pat-home-testimonials__item">
                     <!-- wp:paragraph {"className":"c-testimonial__quote is-style-subhead"} -->
                     <p class="c-testimonial__quote is-style-subhead"><?php echo esc_html( $quote ); ?></p>
                     <!-- /wp:paragraph -->
@@ -34,7 +35,7 @@ $names = array( 'Brian Clark, VP of Marketing, XYZ Company', 'Name Surname, Job 
                     <p class="c-testimonial__name"><?php echo esc_html( $name ); ?></p>
                     <!-- /wp:paragraph -->
                 </div>
-                <!-- /wp:group -->
+                <!-- /wp:generateblocks/element -->
                 <?php endforeach; ?>
 
                 <!-- wp:html -->
@@ -44,16 +45,14 @@ $names = array( 'Brian Clark, VP of Marketing, XYZ Company', 'Name Surname, Job 
                 </div>
                 <!-- /wp:html -->
             </div>
-            <!-- /wp:group -->
+            <!-- /wp:generateblocks/element -->
         </div>
-        <!-- /wp:group -->
+        <!-- /wp:generateblocks/element -->
 
-        <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"c-home-testimonials__media"} -->
-        <figure class="wp-block-image size-full c-home-testimonials__media"><img src="<?php echo esc_url( get_theme_file_uri( 'img/home/testimonial.webp' ) ); ?>" alt=""/></figure>
-        <!-- /wp:image -->
+        <?php echo launchpad_pattern_image_block( 'testimonial.webp', array( 'class' => 'pat-home-testimonials__media' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
     </div>
-    <!-- /wp:group -->
+    <!-- /wp:generateblocks/element -->
 
 </div>
-<!-- /wp:group -->
+<!-- /wp:generateblocks/element -->

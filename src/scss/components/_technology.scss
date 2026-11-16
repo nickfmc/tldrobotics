@@ -1,0 +1,354 @@
+/* ==========================================================================
+   TECHNOLOGY PAGE (templates/page-technology.html)
+   Figma "Wireframe_TechnologyV2", 2400px artboard. Built on the homepage
+   system: .c-brand shares .c-home's base type, colours and page grid
+   (_home.scss); fluid() reaches the design value at a 2400px viewport.
+   Patterns: patterns/tech-*.php, assembled by patterns/page-technology.php.
+   Containers are GenerateBlocks elements: their grid/flex layout and its
+   breakpoints live in the block's styles; this file holds type, colour,
+   spacing and decoration, keyed on the pat- classes.
+   Reused as-is: home-testimonials, pat-home-cta, c-promo-two-up, accordions.
+   ========================================================================== */
+@use "../_index" as *;
+@use "home" as *;
+
+// ── Dark sections ────────────────────────────────────────────────────────────
+.pat-tech-hero,
+.pat-tech-features,
+.pat-tech-benefits,
+.pat-tech-specs,
+.pat-tech-how {
+  background-color: var(--wp--preset--color--tld-black);
+  color: var(--wp--preset--color--white);
+  isolation: isolate;
+  overflow: clip;
+  position: relative;
+
+  h1, h2, h3 { color: var(--wp--preset--color--white); }
+
+  // Decorative glow, set per section
+  &::before {
+    background-repeat: no-repeat;
+    background-size: contain;
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+  }
+}
+
+// ── Hero: copy / video, then image / EZFleet copy ────────────────────────────
+.pat-tech-hero {
+  // Left edge of the page's content column, also past the 2400px artboard
+  --tech-edge: max(var(--grid-gutter), calc((100vw - 2120px) / 2));
+
+  // Teal wash behind the intro copy, as on the homepage hero
+  &::before {
+    background: radial-gradient(ellipse 60% 110% at 0% 0%, rgba(0, 147, 157, 0.45) 0%, rgba(0, 147, 157, 0) 100%);
+    inset: 0 50% 40% 0;
+  }
+}
+
+.pat-tech-hero__copy {
+  padding-block: fluid(40, 72);
+
+  // Intro copy, left column
+  &--intro {
+    padding-inline: var(--tech-edge) fluid(24, 92);
+
+    --eyebrow-color: var(--wp--preset--color--white);
+  }
+
+  // EZFleet copy, right column
+  &:not(&--intro) { padding-inline: fluid(24, 100) var(--tech-edge); }
+}
+
+.c-brand .pat-tech-hero__lede {
+  font-family: var(--font-secondary);
+  font-size: fluid(18, 22);
+  line-height: 1.545;
+}
+
+.pat-tech-hero__media {
+  margin: 0;
+  position: relative;
+
+  a { display: block; height: 100%; }
+
+  img {
+    aspect-ratio: 1217 / 540;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  // Video poster with a play button
+  &--video {
+    img { aspect-ratio: 1184 / 671; }
+
+    a::before {
+      background: rgba(1, 79, 154, 0.35);
+      content: "";
+      inset: 0;
+      position: absolute;
+      transition: var(--transition-ease);
+    }
+
+    a::after {
+      background: url("../img/technology/icon-play.svg") no-repeat center / contain;
+      content: "";
+      height: fluid(48, 80);
+      left: 50%;
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      transition: var(--transition-ease);
+      width: fluid(48, 80);
+    }
+
+    a:hover::before,
+    a:focus-visible::before { background: rgba(1, 79, 154, 0.15); }
+
+    a:hover::after,
+    a:focus-visible::after { transform: translate(-50%, -50%) scale(1.08); }
+  }
+}
+
+// ── Feature band: three icon + statement items ───────────────────────────────
+.pat-tech-features {
+  border-block: 1px solid var(--wp--preset--color--primary);
+  padding-block: fluid(40, 89);
+}
+
+.pat-tech-icon {
+  flex: 0 0 auto;
+
+  img { width: fluid(56, 81); }
+}
+
+.c-brand .pat-tech-feature__text {
+  font-family: var(--font-secondary);
+  font-size: fluid(18, 28);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.43;
+}
+
+// ── Split section head: eyebrow heading left, intro copy right ───────────────
+.pat-tech-split-head {
+  margin-bottom: fluid(32, 71);
+}
+
+// Teal square above the intro copy
+.pat-tech-split-head__lede {
+  &::before {
+    background: var(--wp--preset--color--teal-2);
+    content: "";
+    display: block;
+    height: 16px;
+    margin-bottom: 32px;
+    width: 16px;
+  }
+}
+
+// ── Benefits: split head + media accordion ───────────────────────────────────
+.pat-tech-benefits {
+  padding-block: fluid(56, 180);
+
+  &::before {
+    aspect-ratio: 1;
+    background-image: url("../img/home/deco-glow-benefits.svg");
+    right: 0;
+    top: 0;
+    transform: translate(3.52%, -2.09%) rotate(180deg);
+    width: fluid(420, 1128);
+  }
+}
+
+// Section content sits inset from the page column (1772px of 2120px)
+.pat-tech-benefits > * {
+  margin-inline: auto;
+  max-width: 1772px;
+  width: 100%;
+}
+
+.pat-tech-benefits .c-media-accordion { --media-accordion-gap: #{fluid(24, 32)}; }
+
+// Accordion type follows the 2400px artboard on this page
+.c-tech .c-media-accordion .c-media-accordion__title,
+.c-tech .c-accordion .c-accordion__title {
+  font-size: fluid(18, 28);
+  line-height: 1.43;
+}
+
+.c-tech .c-accordion .c-accordion__title { font-size: fluid(17, 22); }
+
+.c-tech .c-media-accordion__summary { padding-block: fluid(20, 32); }
+
+.c-tech .c-media-accordion__content,
+.c-tech .c-accordion__content {
+  font-size: fluid(15, 18);
+  line-height: 1.556;
+
+  p { font-size: inherit; line-height: inherit; }
+}
+
+// ── System specifications: copy + stat card grid ─────────────────────────────
+.pat-tech-specs {
+  border-top: 1px solid var(--wp--preset--color--primary);
+  padding-block: fluid(56, 180);
+}
+
+.pat-tech-specs__copy {
+
+  .wp-block-buttons { margin-top: 4px; }
+}
+
+.pat-tech-spec {
+  border: 1.5px solid var(--wp--preset--color--primary);
+  box-shadow: 0 1.5px 6px rgba(25, 33, 61, 0.08);
+  padding: fluid(20, 36);
+
+  // Lead card: two rows tall, copy pinned to the bottom
+  &--feature {
+    background: linear-gradient(180deg, var(--wp--preset--color--secondary) 0%, var(--wp--preset--color--primary) 63.552%);
+    border-color: transparent;
+    display: flex;
+    flex-direction: column;
+    grid-row: span 2;
+    justify-content: flex-end;
+    padding-block: fluid(24, 48);
+  }
+}
+
+.c-brand .pat-tech-spec__title,
+.c-brand .pat-tech-spec__text {
+  font-family: var(--font-secondary);
+  font-size: fluid(16, 22);
+  line-height: 1.545;
+}
+
+.c-brand .pat-tech-spec__title {
+  color: var(--wp--preset--color--teal-3);
+  font-weight: 700;
+}
+
+.c-brand .pat-tech-spec--feature .pat-tech-spec__title {
+  color: var(--wp--preset--color--white);
+  font-size: fluid(20, 28);
+  letter-spacing: -0.01em;
+  line-height: 1.43;
+}
+
+// ── How it works: split head, image + four steps ─────────────────────────────
+.pat-tech-how {
+  border-top: 1px solid var(--wp--preset--color--primary);
+  padding-block: fluid(56, 180);
+
+  &::before {
+    aspect-ratio: 1;
+    background-image: url("../img/home/deco-glow-products.svg");
+    left: 0;
+    top: 0;
+    transform: translate(-6.75%, -5.42%) scaleY(-1);
+    width: fluid(320, 897);
+  }
+}
+
+.pat-tech-how__media {
+  align-self: stretch;
+
+  img {
+    aspect-ratio: 684 / 671;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+}
+
+.pat-tech-how__list {
+  padding-top: fluid(0, 27);
+}
+
+.pat-tech-how-item {
+  .pat-tech-icon { margin-bottom: fluid(16, 32); }
+}
+
+.c-brand .pat-tech-how-item__title {
+  color: var(--wp--preset--color--teal-3);
+  font-size: fluid(22, 28);
+  line-height: 1.43;
+  margin-bottom: fluid(12, 18);
+}
+
+// ── Light run: contact module, testimonials, products, news, FAQ ─────────────
+// The module straddles dark above / light below, as on the News archive.
+.c-tech .pat-home-cta {
+  background: linear-gradient(180deg, var(--wp--preset--color--tld-black) 52%, transparent 52%);
+}
+
+// The contact module already closes the dark run; no rule under it.
+.c-tech .pat-home-testimonials { border-top: 0; }
+
+.c-tech .c-promo-two-up { padding-block: fluid(40, 90) fluid(56, 175); }
+
+// News & Insights on a light background
+.pat-tech-news {
+  --eyebrow-color: var(--wp--preset--color--primary);
+
+  padding-block: fluid(40, 175) fluid(56, 180);
+
+  h2 { color: var(--wp--preset--color--navy); }
+
+  &__head {
+    margin-bottom: fluid(32, 64);
+  }
+
+  .wp-block-post-template {
+    gap: fluid(16, 32);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pat-home-news-card .wp-block-post-title a { color: var(--wp--preset--color--navy); }
+}
+
+// FAQ: intro panel + two accordions
+.pat-tech-faq {
+  border-top: 1px solid var(--wp--preset--color--primary);
+  color: var(--wp--preset--color--tld-black);
+  padding-block: fluid(56, 148) fluid(56, 180);
+}
+
+.pat-tech-faq__intro {
+  border: 2px solid var(--wp--preset--color--secondary);
+  padding: fluid(24, 45) fluid(20, 36);
+
+  .wp-block-buttons { margin-top: 16px; }
+}
+
+.c-brand .pat-tech-faq__title {
+  color: var(--wp--preset--color--navy);
+  font-size: fluid(22, 28);
+  line-height: 1.43;
+}
+
+.pat-tech-faq .c-accordion .c-accordion__title { color: var(--wp--preset--color--navy); }
+
+// ── Small screens ────────────────────────────────────────────────────────────
+// Grid and flex collapses live in each element's GenerateBlocks styles (patterns/tech-*.php).
+@media (width < $bp-xlarge) {
+  .pat-tech-faq__intro { grid-column: 1 / -1; }
+}
+
+@media (width < $bp-large) {
+  .pat-tech-hero__copy,
+  .pat-tech-hero__copy:not(.pat-tech-hero__copy--intro) { padding-inline: var(--grid-gutter); }
+
+  .pat-tech-how__media img { aspect-ratio: 16 / 9; }
+}
+
+@media (width < $bp-small) {
+  .pat-tech-spec--feature { grid-row: auto; }
+}

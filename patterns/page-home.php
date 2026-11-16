@@ -6,8 +6,8 @@
  * Description: Full homepage: every section below, in design order. Only the News & Insights cards are dynamic.
  */
 ?>
-<!-- wp:group {"align":"full","className":"c-home","layout":{"type":"default"}} -->
-<div class="wp-block-group alignfull c-home">
+<!-- wp:generateblocks/element {"uniqueId":"a0000100","tagName":"div","align":"full","className":"alignfull c-home pat-home"} -->
+<div class="alignfull c-home pat-home">
 
     <!-- wp:pattern {"slug":"launchpad/home-hero"} /-->
     <!-- wp:pattern {"slug":"launchpad/home-intro"} /-->
@@ -15,16 +15,16 @@
     <!-- wp:pattern {"slug":"launchpad/home-products"} /-->
     <!-- wp:pattern {"slug":"launchpad/home-logos"} /-->
 
-    <!-- wp:group {"align":"full","className":"c-home-light","layout":{"type":"default"}} -->
-    <div class="wp-block-group alignfull c-home-light">
+    <!-- wp:generateblocks/element {"uniqueId":"a0000200","tagName":"div","align":"full","className":"alignfull pat-home-light"} -->
+    <div class="alignfull pat-home-light">
         <!-- wp:pattern {"slug":"launchpad/home-applications"} /-->
         <!-- wp:pattern {"slug":"launchpad/home-testimonials"} /-->
         <!-- wp:pattern {"slug":"launchpad/home-cta"} /-->
     </div>
-    <!-- /wp:group -->
+    <!-- /wp:generateblocks/element -->
 
     <!-- wp:pattern {"slug":"launchpad/home-company"} /-->
     <!-- wp:pattern {"slug":"launchpad/home-news"} /-->
 
 </div>
-<!-- /wp:group -->
+<!-- /wp:generateblocks/element -->

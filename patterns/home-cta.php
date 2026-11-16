@@ -7,24 +7,22 @@
  * Description: Gradient contact module with image, heading, text and two buttons. Straddles the light and dark sections.
  */
 ?>
-<!-- wp:group {"align":"full","className":"o-section o-section--flush c-home-cta","layout":{"type":"default"}} -->
-<div class="wp-block-group alignfull o-section o-section--flush c-home-cta">
+<!-- wp:generateblocks/element {"uniqueId":"a0800100","tagName":"div","align":"full","className":"alignfull o-section o-section--flush pat-home-cta"} -->
+<div class="alignfull o-section o-section--flush pat-home-cta">
 
-    <!-- wp:group {"className":"c-home-cta__panel","layout":{"type":"default"}} -->
-    <div class="wp-block-group c-home-cta__panel">
+    <!-- wp:generateblocks/element {"uniqueId":"a0800200","tagName":"div","className":"pat-home-cta__panel","styles":{"display":"grid","gridTemplateColumns":"minmax(0,685fr) minmax(0,1372fr)","columnGap":"clamp(24px,2.625vw,63px)","rowGap":"clamp(24px,2.625vw,63px)","alignItems":"center","@media (max-width:991px)":{"gridTemplateColumns":"minmax(0,1fr)"}},"css":".gb-element-a0800200{align-items:center;column-gap:clamp(24px,2.625vw,63px);display:grid;grid-template-columns:minmax(0,685fr) minmax(0,1372fr);row-gap:clamp(24px,2.625vw,63px)}@media (max-width:991px){.gb-element-a0800200{grid-template-columns:minmax(0,1fr)}}"} -->
+    <div class="gb-element-a0800200 pat-home-cta__panel">
 
-        <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"c-home-cta__media"} -->
-        <figure class="wp-block-image size-full c-home-cta__media"><img src="<?php echo esc_url( get_theme_file_uri( 'img/home/cta-contact.webp' ) ); ?>" alt=""/></figure>
-        <!-- /wp:image -->
+        <?php echo launchpad_pattern_image_block( 'cta-contact.webp', array( 'class' => 'pat-home-cta__media' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
-        <!-- wp:group {"className":"c-home-cta__body","layout":{"type":"default"}} -->
-        <div class="wp-block-group c-home-cta__body">
-            <!-- wp:heading {"level":2,"className":"c-home-cta__title"} -->
-            <h2 class="wp-block-heading c-home-cta__title">Contact Module up to 40 heading lorem ipsum</h2>
+        <!-- wp:generateblocks/element {"uniqueId":"a0800300","tagName":"div","className":"pat-home-cta__body","styles":{"display":"flex","flexDirection":"column","rowGap":"12px"},"css":".gb-element-a0800300{display:flex;flex-direction:column;row-gap:12px}"} -->
+        <div class="gb-element-a0800300 pat-home-cta__body">
+            <!-- wp:heading {"level":2,"className":"pat-home-cta__title"} -->
+            <h2 class="wp-block-heading pat-home-cta__title">Contact Module up to 40 heading lorem ipsum</h2>
             <!-- /wp:heading -->
 
-            <!-- wp:group {"className":"c-home-cta__row","layout":{"type":"default"}} -->
-            <div class="wp-block-group c-home-cta__row">
+            <!-- wp:generateblocks/element {"uniqueId":"a0800400","tagName":"div","className":"pat-home-cta__row","styles":{"display":"flex","alignItems":"center","columnGap":"clamp(20px,2.5vw,60px)","rowGap":"clamp(20px,2.5vw,60px)","@media (max-width:991px)":{"alignItems":"flex-start","flexDirection":"column"}},"css":".gb-element-a0800400{align-items:center;column-gap:clamp(20px,2.5vw,60px);display:flex;row-gap:clamp(20px,2.5vw,60px)}@media (max-width:991px){.gb-element-a0800400{align-items:flex-start;flex-direction:column}}"} -->
+            <div class="gb-element-a0800400 pat-home-cta__row">
                 <!-- wp:paragraph -->
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit massa aliquam. Pellentesque sit amet sapien fringilla mattis ligula consecteture ultrices. Quisque sagittis orci ut diam condimentum.</p>
                 <!-- /wp:paragraph -->
@@ -39,12 +37,12 @@
                 </div>
                 <!-- /wp:buttons -->
             </div>
-            <!-- /wp:group -->
+            <!-- /wp:generateblocks/element -->
         </div>
-        <!-- /wp:group -->
+        <!-- /wp:generateblocks/element -->
 
     </div>
-    <!-- /wp:group -->
+    <!-- /wp:generateblocks/element -->
 
 </div>
-<!-- /wp:group -->
+<!-- /wp:generateblocks/element -->

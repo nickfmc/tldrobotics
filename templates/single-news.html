@@ -1,70 +1,93 @@
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"c-page-header"} /-->
 
-<!-- wp:group {"anchor":"main-content","tagName":"main","lock":{"remove":true},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"anchor":"main-content","tagName":"main","lock":{"remove":true},"layout":{"type":"default"}} -->
 <main id="main-content" class="wp-block-group">
 
-    <!-- wp:group {"tagName":"article","align":"full","className":"c-news-single","layout":{"type":"constrained"}} -->
-    <article class="wp-block-group alignfull c-news-single">
+    <!-- wp:group {"tagName":"article","align":"full","className":"c-brand c-news-single","layout":{"type":"default"}} -->
+    <article class="wp-block-group alignfull c-brand c-news-single">
 
-        <!-- wp:columns {"verticalAlignment":"center","align":"wide","className":"c-news-hero c-news-hero--single","style":{"spacing":{"padding":{"top":"var:preset|spacing|12","bottom":"var:preset|spacing|12"}}}} -->
-        <div class="wp-block-columns alignwide are-vertically-aligned-center c-news-hero c-news-hero--single" style="padding-top:var(--wp--preset--spacing--12);padding-bottom:var(--wp--preset--spacing--12)">
+        <!-- wp:group {"align":"full","className":"o-section c-news-post-hero","layout":{"type":"default"}} -->
+        <div class="wp-block-group alignfull o-section c-news-post-hero">
+            <!-- wp:group {"className":"c-news-post-hero__inner","layout":{"type":"default"}} -->
+            <div class="wp-block-group c-news-post-hero__inner">
 
-            <!-- wp:column {"verticalAlignment":"center","width":"50%","className":"c-news-hero__intro"} -->
-            <div class="wp-block-column is-vertically-aligned-center c-news-hero__intro" style="flex-basis:50%">
-                <!-- wp:group {"className":"c-news-hero__meta is-style-eyebrow","style":{"spacing":{"blockGap":"var:preset|spacing|2"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
-                <div class="wp-block-group c-news-hero__meta is-style-eyebrow">
-                    <!-- wp:post-terms {"term":"news-category","className":"c-news-hero__category"} /-->
-                    <!-- wp:paragraph {"className":"c-news-hero__sep"} -->
-                    <p class="c-news-hero__sep">|</p>
+                <!-- wp:group {"className":"c-news-post-hero__intro","layout":{"type":"default"}} -->
+                <div class="wp-block-group c-news-post-hero__intro">
+                    <!-- wp:paragraph {"className":"c-news-post-hero__back"} -->
+                    <p class="c-news-post-hero__back"><a href="/news/">News &amp; Insights</a></p>
                     <!-- /wp:paragraph -->
-                    <!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"launchpad/news-read-time"}}},"className":"c-news-hero__read-time"} -->
-                    <p class="c-news-hero__read-time"></p>
-                    <!-- /wp:paragraph -->
+
+                    <!-- wp:group {"className":"c-news-post-hero__meta is-style-eyebrow","layout":{"type":"default"}} -->
+                    <div class="wp-block-group c-news-post-hero__meta is-style-eyebrow">
+                        <!-- wp:post-terms {"term":"news-category","className":"c-news-post-hero__category"} /-->
+                        <!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"launchpad/news-read-time"}}},"className":"c-news-post-hero__read-time"} -->
+                        <p class="c-news-post-hero__read-time"></p>
+                        <!-- /wp:paragraph -->
+                    </div>
+                    <!-- /wp:group -->
+
+                    <!-- wp:post-title {"level":1,"className":"c-news-post-hero__title"} /-->
+
+                    <!-- wp:group {"className":"c-news-post-hero__dateline","layout":{"type":"default"}} -->
+                    <div class="wp-block-group c-news-post-hero__dateline">
+                        <!-- wp:post-date /-->
+                        <!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"news_location"}}}},"className":"c-news-post-hero__location"} -->
+                        <p class="c-news-post-hero__location"></p>
+                        <!-- /wp:paragraph -->
+                    </div>
+                    <!-- /wp:group -->
+
+                    <!-- wp:post-excerpt {"excerptLength":45,"className":"c-news-post-hero__excerpt"} /-->
                 </div>
                 <!-- /wp:group -->
 
-                <!-- wp:post-title {"level":1} /-->
+                <!-- wp:post-featured-image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"large","className":"c-news-post-hero__media"} /-->
 
-                <!-- wp:post-excerpt {"className":"c-news-hero__excerpt"} /-->
-
-                <!-- wp:post-date {"className":"c-news-hero__date"} /-->
             </div>
-            <!-- /wp:column -->
-
-            <!-- wp:column {"verticalAlignment":"center","width":"50%","className":"c-news-hero__media"} -->
-            <div class="wp-block-column is-vertically-aligned-center c-news-hero__media" style="flex-basis:50%">
-                <!-- wp:post-featured-image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"large"} /-->
-            </div>
-            <!-- /wp:column -->
-
+            <!-- /wp:group -->
         </div>
-        <!-- /wp:columns -->
+        <!-- /wp:group -->
 
-        <!-- wp:post-content {"align":"wide","className":"c-news-single__content","layout":{"type":"default"}} /-->
+        <!-- wp:group {"align":"full","className":"o-section c-news-post-body","layout":{"type":"default"}} -->
+        <div class="wp-block-group alignfull o-section c-news-post-body">
+            <!-- wp:post-content {"className":"c-news-post-body__content","layout":{"type":"default"}} /-->
+        </div>
+        <!-- /wp:group -->
+
+        <!-- wp:group {"align":"full","className":"pat-home-light c-news-post-footer","layout":{"type":"default"}} -->
+        <div class="wp-block-group alignfull pat-home-light c-news-post-footer">
+            <!-- wp:pattern {"slug":"launchpad/home-cta"} /-->
+
+            <!-- wp:group {"align":"full","className":"o-section c-news-related","layout":{"type":"default"}} -->
+            <div class="wp-block-group alignfull o-section c-news-related">
+                <!-- wp:group {"className":"c-news-related__head","layout":{"type":"default"}} -->
+                <div class="wp-block-group c-news-related__head">
+                    <!-- wp:heading -->
+                    <h2 class="wp-block-heading">Continue Reading</h2>
+                    <!-- /wp:heading -->
+                    <!-- wp:buttons -->
+                    <div class="wp-block-buttons">
+                        <!-- wp:button {"className":"c-btn--blue"} -->
+                        <div class="wp-block-button c-btn--blue"><a class="wp-block-button__link wp-element-button" href="/news/">All News &amp; Insights</a></div>
+                        <!-- /wp:button -->
+                    </div>
+                    <!-- /wp:buttons -->
+                </div>
+                <!-- /wp:group -->
+
+                <!-- wp:query {"queryId":21,"query":{"perPage":3,"pages":1,"offset":0,"postType":"news","order":"desc","orderBy":"date","inherit":false,"newsRelated":true},"className":"c-news-grid"} -->
+                <div class="wp-block-query c-news-grid">
+                    <!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+                        <!-- wp:pattern {"slug":"launchpad/news-card"} /-->
+                    <!-- /wp:post-template -->
+                </div>
+                <!-- /wp:query -->
+            </div>
+            <!-- /wp:group -->
+        </div>
+        <!-- /wp:group -->
 
     </article>
-    <!-- /wp:group -->
-
-    <!-- wp:group {"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|16","bottom":"var:preset|spacing|16"}}},"layout":{"type":"constrained"}} -->
-    <div class="wp-block-group alignwide" style="margin-top:var(--wp--preset--spacing--16);margin-bottom:var(--wp--preset--spacing--16)">
-        <!-- wp:pattern {"slug":"launchpad/cta-contact"} /-->
-    </div>
-    <!-- /wp:group -->
-
-    <!-- wp:group {"align":"full","className":"o-section c-news-related","layout":{"type":"constrained"}} -->
-    <div class="wp-block-group alignfull o-section c-news-related">
-        <!-- wp:heading {"level":2,"align":"wide"} -->
-        <h2 class="wp-block-heading alignwide">Continue Reading</h2>
-        <!-- /wp:heading -->
-
-        <!-- wp:query {"queryId":21,"query":{"perPage":3,"pages":1,"offset":0,"postType":"news","order":"desc","orderBy":"date","inherit":false,"newsRelated":true},"align":"wide"} -->
-        <div class="wp-block-query alignwide">
-            <!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
-                <!-- wp:pattern {"slug":"launchpad/news-card"} /-->
-            <!-- /wp:post-template -->
-        </div>
-        <!-- /wp:query -->
-    </div>
     <!-- /wp:group -->
 
 </main>

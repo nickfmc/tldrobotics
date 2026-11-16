@@ -88,3 +88,97 @@ function launchpad_register_blocks() {
 	register_block_type( get_stylesheet_directory() . '/blocks/media-accordion/item/block.json' );
 }
 add_action( 'init', 'launchpad_register_blocks', 5 );
+
+
+/**
+ * Resolve a pattern's content image to the Media Library.
+ *
+ * Patterns ship with stand-in photos in img/home/. Content images belong in the
+ * Media Library (responsive srcset, alt text, replaceable by editors), so this
+ * looks for an attachment with the same file name and falls back to the theme
+ * copy when none has been uploaded. Icons, logos and decoration stay theme files.
+ *
+ * @param string $file File name inside img/home/, e.g. 'hero-standin.webp'.
+ * @return array { id: int (0 when not in the library), url: string }
+ */
+function launchpad_pattern_image( $file ) {
+	static $resolved = array();
+
+	$file = basename( (string) $file );
+	if ( isset( $resolved[ $file ] ) ) {
+		return $resolved[ $file ];
+	}
+
+	$key = 'launchpad_pattern_image_' . md5( $file );
+	$id  = get_transient( $key );
+
+	if ( false === $id ) {
+		$found = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'orderby'        => 'ID',
+				'order'          => 'ASC',
+				'no_found_rows'  => true,
+				'meta_query'     => array(
+					'relation' => 'OR',
+					array( 'key' => '_wp_attached_file', 'value' => $file ),
+					array( 'key' => '_wp_attached_file', 'value' => '/' . $file, 'compare' => 'LIKE' ),
+				),
+			)
+		);
+		$id    = $found ? (int) $found[0] : 0;
+		set_transient( $key, $id, $id ? DAY_IN_SECONDS : 5 * MINUTE_IN_SECONDS );
+	}
+
+	$url = $id ? wp_get_attachment_url( $id ) : false;
+	if ( ! $url ) {
+		$id  = 0;
+		$url = get_theme_file_uri( 'img/home/' . $file );
+	}
+
+	$resolved[ $file ] = array( 'id' => (int) $id, 'url' => $url );
+	return $resolved[ $file ];
+}
+
+
+/**
+ * Core Image block markup for a pattern's content image (see launchpad_pattern_image()).
+ *
+ * @param string $file File name inside img/home/.
+ * @param array  $args { class: string, alt: string, href: string (wraps the image in a link) }
+ * @return string Serialized block markup.
+ */
+function launchpad_pattern_image_block( $file, $args = array() ) {
+	$args  = wp_parse_args( $args, array( 'class' => '', 'alt' => '', 'href' => '' ) );
+	$image = launchpad_pattern_image( $file );
+
+	$attrs = array();
+	if ( $image['id'] ) {
+		$attrs['id'] = $image['id'];
+	}
+	$attrs['sizeSlug']        = 'full';
+	$attrs['linkDestination'] = $args['href'] ? 'custom' : 'none';
+	if ( $args['class'] ) {
+		$attrs['className'] = $args['class'];
+	}
+
+	$img = sprintf(
+		'<img src="%s" alt="%s"%s/>',
+		esc_url( $image['url'] ),
+		esc_attr( $args['alt'] ),
+		$image['id'] ? ' class="wp-image-' . $image['id'] . '"' : ''
+	);
+	if ( $args['href'] ) {
+		$img = '<a href="' . esc_url( $args['href'] ) . '">' . $img . '</a>';
+	}
+
+	return sprintf(
+		"<!-- wp:image %s -->\n<figure class=\"%s\">%s</figure>\n<!-- /wp:image -->",
+		wp_json_encode( $attrs, JSON_UNESCAPED_SLASHES ),
+		esc_attr( trim( 'wp-block-image size-full ' . $args['class'] ) ),
+		$img
+	);
+}

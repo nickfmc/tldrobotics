@@ -1,7 +1,7 @@
 # WordPress Block Pattern Authoring Guide
 
-> This document captures everything learned building the MPSF homepage patterns.
-> Follow these rules on every project using **GenerateBlocks Pro v2 (Blocks 2.0)** + a classic/hybrid WordPress theme.
+> How block patterns are authored in the TLD Robotics theme (`patterns/*.php`).
+> The theme is a block theme and uses **GenerateBlocks Pro v2 (Blocks 2.0)** for every layout container.
 
 ---
 
@@ -128,11 +128,11 @@ GB Pro v2 stores layout CSS in two parallel attributes:
 
 ```json
 "styles": {
-  "backgroundColor": "#8c3641",
+  "backgroundColor": "#131e29",
   "paddingTop": "120px",
   "paddingBottom": "60px"
 }
-"css": ".gb-element-XXXXXXXX{background-color:#8c3641;padding-bottom:60px;padding-top:120px}"
+"css": ".gb-element-XXXXXXXX{background-color:#131e29;padding-bottom:60px;padding-top:120px}"
 ```
 
 HTML output: `<div class="alignfull pat-section-name gb-element-XXXXXXXX">`
@@ -160,7 +160,9 @@ HTML output: `<div class="alignfull pat-section-name gb-element-XXXXXXXX">`
 | No | No | `<div>` |
 | No | Yes (`alignfull`) | `<div class="alignfull">` |
 | Yes | No | `<div class="gb-element-ID">` |
-| Yes | Yes (`alignfull pat-hero`) | `<div class="alignfull pat-hero gb-element-ID">` |
+| Yes | Yes (`alignfull pat-hero`) | `<div class="gb-element-ID alignfull pat-hero">` |
+
+GenerateBlocks writes its own `gb-element-ID` class first, then the custom classes. Block validation ignores class order, but matching it means a re-save in the editor produces no diff.
 
 ---
 
@@ -235,7 +237,7 @@ gridTemplateColumns: "repeat(3, minmax(0, 1fr))"
 
 ```json
 "styles": {
-  "backgroundColor": "#8c3641",
+  "backgroundColor": "#131e29",
   "borderRadius": "8px",
   "display": "flex",
   "justifyContent": "space-between",
@@ -276,10 +278,10 @@ HTML: `<div class="alignfull o-section pat-hero gb-element-a0100001">`
 For elements with **no styles** (plain structural divs):
 
 ```json
-{"uniqueId":"a0300004","tagName":"div","className":"pat-who-we-are__col-image"}
+{"uniqueId":"a0300004","tagName":"div","className":"pat-home-company__col-image"}
 ```
 
-HTML: `<div class="pat-who-we-are__col-image">`
+HTML: `<div class="pat-home-company__col-image">`
 
 **The `pat-` prefix guarantees no collision** with WP core classes (`wp-block-*`), GB classes (`gb-element-*`), or theme utility classes.
 
@@ -292,24 +294,24 @@ Content inside `generateblocks/element` containers uses standard core WP blocks.
 ### Heading with custom colour and size
 
 ```html
-<!-- wp:heading {"level":2,"style":{"typography":{"fontSize":"60px","lineHeight":"1.3"},"color":{"text":"#fffef7"}}} -->
-<h2 class="wp-block-heading has-text-color" style="color:#fffef7;font-size:60px;line-height:1.3">Section Title</h2>
+<!-- wp:heading {"level":2,"style":{"typography":{"fontSize":"60px","lineHeight":"1.3"},"color":{"text":"#ffffff"}}} -->
+<h2 class="wp-block-heading has-text-color" style="color:#ffffff;font-size:60px;line-height:1.3">Section Title</h2>
 <!-- /wp:heading -->
 ```
 
 ### Paragraph with colour
 
 ```html
-<!-- wp:paragraph {"style":{"color":{"text":"#fffef7"},"typography":{"fontSize":"16px","lineHeight":"1.5"}}} -->
-<p class="has-text-color" style="color:#fffef7;font-size:16px;line-height:1.5">Body text here.</p>
+<!-- wp:paragraph {"style":{"color":{"text":"#ffffff"},"typography":{"fontSize":"16px","lineHeight":"1.5"}}} -->
+<p class="has-text-color" style="color:#ffffff;font-size:16px;line-height:1.5">Body text here.</p>
 <!-- /wp:paragraph -->
 ```
 
 ### Filled button (primary)
 
 ```html
-<!-- wp:button {"style":{"color":{"background":"#8c3641","text":"#ffffff"},"border":{"radius":"5px"},"spacing":{"padding":{"top":"14px","bottom":"14px","left":"20px","right":"20px"}},"typography":{"fontSize":"16px"}}} -->
-<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" style="background-color:#8c3641;border-radius:5px;color:#ffffff;font-size:16px;padding-bottom:14px;padding-left:20px;padding-right:20px;padding-top:14px">Button Label</a></div>
+<!-- wp:button {"style":{"color":{"background":"#014f9a","text":"#ffffff"},"border":{"radius":"5px"},"spacing":{"padding":{"top":"14px","bottom":"14px","left":"20px","right":"20px"}},"typography":{"fontSize":"16px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" style="background-color:#014f9a;border-radius:5px;color:#ffffff;font-size:16px;padding-bottom:14px;padding-left:20px;padding-right:20px;padding-top:14px">Button Label</a></div>
 <!-- /wp:button -->
 ```
 
@@ -318,10 +320,20 @@ Content inside `generateblocks/element` containers uses standard core WP blocks.
 Used for subtle "Learn More →" style links in body copy — add `is-style-text-link` class and let the theme CSS handle the decorative underline.
 
 ```html
-<!-- wp:paragraph {"className":"is-style-text-link","style":{"color":{"text":"#fffef7"},"typography":{"fontSize":"16px","fontWeight":"500"}}} -->
-<p class="has-text-color is-style-text-link" style="color:#fffef7;font-size:16px;font-weight:500"><a href="#" style="color:inherit">Link Label</a></p>
+<!-- wp:paragraph {"className":"is-style-text-link","style":{"color":{"text":"#ffffff"},"typography":{"fontSize":"16px","fontWeight":"500"}}} -->
+<p class="has-text-color is-style-text-link" style="color:#ffffff;font-size:16px;font-weight:500"><a href="#" style="color:inherit">Link Label</a></p>
 <!-- /wp:paragraph -->
 ```
+
+### Content images come from the Media Library
+
+Photos and other content images must be Media Library attachments, so they get a responsive `srcset`, editable alt text and can be swapped by editors. A pattern cannot hard-code an attachment ID, so use the helpers in `inc/gdt-gutenberg.php`: they look up an attachment with the same file name as the stand-in in `img/home/` and fall back to the theme copy when it has not been uploaded.
+
+```php
+<?php echo launchpad_pattern_image_block( 'company-1.webp', array( 'class' => 'pat-home-company__photo' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+```
+
+For a Cover or a custom block, call `launchpad_pattern_image( 'hero-standin.webp' )` and write its `id` and `url` into the block attributes and the `wp-image-{id}` class (see `patterns/home-hero.php`). Icons, logos and decorative graphics stay theme files (`get_theme_file_uri()`).
 
 ### Image with rounded corners
 
@@ -354,11 +366,11 @@ Use the **Figma Dev Mode MCP** to pull exact values before writing patterns.
 3. Call `get_metadata` on the frame to get the layer tree and node IDs.
 4. Call `get_design_context` on each key section node ID.
 5. Read the generated React/Tailwind output and **convert** to WP block markup:
-   - Tailwind `bg-[#8c3641]` → `backgroundColor: "#8c3641"` in GB `styles`
+   - Tailwind `bg-[#131e29]` → `backgroundColor: "#131e29"` in GB `styles`
    - Tailwind `gap-[54px]` → `columnGap: "54px"`
    - Tailwind `rounded-[8px]` → `border-radius:8px` on core image/group
    - Tailwind `text-[60px]` → `fontSize: "60px"` in WP heading style
-   - Tailwind `font-['Playfair_Display']` → set font via theme.json or inline (font-family not needed if theme handles it via `--wp--preset--font-family--*`)
+   - Tailwind `font-['Space_Grotesk']` → set font via theme.json or inline (font-family not needed if theme handles it via `--wp--preset--font-family--*`)
 
 ### Key things to extract from Figma
 
@@ -368,31 +380,40 @@ Use the **Figma Dev Mode MCP** to pull exact values before writing patterns.
 | Gap between stacked items (`gap-[88px]`) | `gap` on a flex/grid child of the section (sections themselves stack flush) |
 | Column gap (`gap-[54px]`) | `columnGap` on grid element |
 | Fixed column width (`w-[344px]`) | `gridTemplateColumns: "344px 1fr"` |
-| Background colour (`bg-[#8c3641]`) | `backgroundColor` on outer wrapper |
+| Background colour (`bg-[#131e29]`) | `backgroundColor` on outer wrapper |
 | Border radius (`rounded-[8px]`) | `borderRadius` on card/image element |
-| Text colour (`text-[#fffef7]`) | `color.text` in WP block style |
+| Text colour (`text-[#ffffff]`) | `color.text` in WP block style |
 | Font size (`text-[60px]`) | `typography.fontSize` in WP block style |
 | Line height (`leading-[1.3]`) | `typography.lineHeight` in WP block style |
 
 ---
 
-## 9. Design Token Reference (MPSF)
+## 9. Design Token Reference (TLD Robotics)
+
+Colours and fonts are registered in `theme.json`; use the preset slug
+(`var(--wp--preset--color--{slug})`) rather than a raw hex wherever a block
+supports it. Type sizes are the 2400px-artboard values, which `fluid()` in
+`src/scss/components/_home.scss` scales down with the viewport.
 
 | Token | Value | Usage |
 |---|---|---|
-| Bordeaux | `#59262c` | Body text on light backgrounds |
-| Burnt-Rose | `#8c3641` | Dark section backgrounds, primary button |
-| Wine | `#722f37` | Stat numbers and accent lines |
-| Coral | `#d56e68` | Secondary/CTA button, card button |
-| Ivory | `#fffef7` | Text on dark backgrounds |
-| Pure-White | `#ffffff` | Button text |
-| Display (H0) | Playfair Display Regular, 72px, lh 1.1 | Hero headline |
-| H1 | Playfair Display Regular, 60px, lh 1.3 | Section heading on dark bg |
-| H2 | Playfair Display Regular, 48px, lh 1.2 | CTA / quote heading |
-| Body Large | DM Sans Regular, 18px, lh 1.4, ls 0.18px | Hero sub-text, CTA body |
-| Body | DM Sans Regular, 16px, lh 1.5, ls 0.16px | Section body copy |
-| Body Light | DM Sans Light 300, 18px | Attribution / captions |
-| Body Medium | DM Sans Medium 500, 16px | Inline text links, button labels |
+| TLD Blue (`primary`) | `#014f9a` | Primary buttons, section rules and borders, eyebrows on light |
+| Robotics Teal (`secondary`) | `#00939d` | Links, focus rings, accent lines, logo band |
+| TLD Black (`tld-black`) | `#131e29` | Dark section backgrounds, body text on light |
+| Navy (`navy`) | `#003057` | Headings on light backgrounds |
+| Teal 2 (`teal-2`) | `#9cdbd9` | Eyebrows and markers on dark backgrounds |
+| Teal 3 (`teal-3`) | `#d3f2f1` | Card and item titles on dark backgrounds |
+| Mist (`mist`) | `#dde5ed` | Light section wash |
+| White (`white`) | `#ffffff` | Text on dark backgrounds, light buttons |
+| H1 | Space Grotesk Medium, 80px, lh 1.04 | Homepage hero headline |
+| Display (`is-style-display`) | Space Grotesk Medium, 66px, lh 1.06 | Page hero and large intro headings |
+| H2 large (`is-style-h2-lg`) | Space Grotesk Medium, 54px, lh 1.22 | Major section headings |
+| H2 | Space Grotesk Medium, 40px, lh 1.25 | Section headings |
+| H3 | Space Grotesk Medium, 32px, lh 1.375 | Card and item headings |
+| Subhead (`is-style-subhead`) | Google Sans Regular, 20px, lh 1.6 | Intro copy, quotes |
+| Body | Google Sans Regular, 18px, lh 1.556 | Section body copy |
+| Eyebrow (`is-eyebrow`) | Google Sans Bold, 16px, uppercase, ls 0.12em | Label above a heading |
+| Button | Google Sans Medium, 16px, 30px radius pill | `c-btn--*` button classes |
 
 ---
 

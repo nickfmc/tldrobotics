@@ -1,10 +1,9 @@
 # Native WordPress Block Authoring Guide
 
-> This document captures the pattern established while building and fixing the
-> Accordion Section and Impact Slider blocks. Follow these rules for every
-> **native custom block** (`blocks/{name}/`) in this theme — i.e. anything
+> The conventions for native custom blocks in the TLD Robotics theme. Follow
+> these rules for every **native custom block** (`blocks/{name}/`) in this theme — i.e. anything
 > registered via `block.json` + `register_block_type()`, as opposed to
-> GenerateBlocks patterns (see `PATTERNS.md`).
+> GenerateBlocks patterns (see `patterns.md`).
 >
 > Use a native block instead of a GB pattern when the section needs: repeatable
 > structured content authored by editors (cards, slides, accordion items),
@@ -61,23 +60,23 @@ folder. Check both before saying a new block is "done."
 {
     "$schema": "https://schemas.wp.org/trunk/block.json",
     "apiVersion": 3,
-    "name": "mpsf/your-block",
+    "name": "launchpad/your-block",
     "title": "Human Title",
     "category": "myblocks",
     "description": "One sentence describing what it does and its structure.",
     "keywords": [ "relevant", "search", "terms" ],
     "supports": { "html": false, "align": [ "full", "wide" ] },
     "attributes": { /* see below */ },
-    "textdomain": "mpsf",
+    "textdomain": "launchpad",
     "editorScript": "file:../../build/{block-name}.js",
     "render": "file:./render.php"
 }
 ```
 
-- **Namespace** is always `mpsf/`. **Category** is always `myblocks` (registered in `inc/gdt-gutenberg.php`).
+- **Namespace** is always `launchpad/`. **Category** is always `myblocks` (registered in `inc/gdt-gutenberg.php`).
 - **`apiVersion: 3`** always — required for `render` to work the way these blocks use it.
 - **`supports.html: false`** always, unless the block genuinely needs the "Edit as HTML" escape hatch (it doesn't, for any block here).
-- **Child blocks** (e.g. `impact-slide`, `accordion-item`) declare `"parent": [ "mpsf/parent-block" ]` and `"supports": { "inserter": true }` so they can't be added standalone but can still be reordered/duplicated inside the parent.
+- **Child blocks** (e.g. `accordion-item`, `media-accordion-item`) declare `"parent": [ "launchpad/parent-block" ]` and `"supports": { "inserter": true }` so they can't be added standalone but can still be reordered/duplicated inside the parent.
 - **Attribute types must match how they're sanitized in render.php** (see §6). Don't declare `"type": "string"` for something that's really a numeric ID — use `"type": "number"`.
 - Array attributes (e.g. `selectedPosts`) declare `"items": { "type": "number" }`.
 - Every attribute needs a sensible `"default"` — render.php should never have to guess.
@@ -110,7 +109,7 @@ folder. Check both before saying a new block is "done."
 ## 5. Dynamic-Data Blocks: Use `ServerSideRender`, Not a Parallel JS Preview
 
 If a block's content comes from a **query** rather than manual authoring
-(e.g. Impact Slider's "Show Posts" mode pulling the latest/selected posts),
+(e.g. a slider with a "Show Posts" mode pulling the latest/selected posts),
 do **not** hand-build a second JS preview that reimplements the WP_Query
 logic and card markup. It will drift from render.php the first time either
 one changes.
@@ -130,7 +129,7 @@ isPostsMode ? (
 This calls render.php live inside the editor, so the preview is always
 pixel-accurate. Don't wrap it in a `blockProps` that re-applies the same
 top-level class render.php's wrapper already outputs — you'll double up
-backgrounds/padding (see Impact Slider's posts-mode wrapper for the fix).
+backgrounds/padding.
 
 This only replaces *manual editing* when there's nothing to manually edit
 (querying posts has no per-item RichText fields). If the block mixes manual
@@ -214,23 +213,21 @@ if ( $image_id ) {
 }
 ```
 
-**Reading child block data from the parent** (e.g. Accordion Section building
-its image panel from each `accordion-item` child): use `$block->inner_blocks`
+**Reading child block data from the parent** (e.g. a parent accordion building
+its image panel from each item child): use `$block->inner_blocks`
 and `$child->attributes` — don't try to re-parse `$content` with regex unless
-there's truly no structured-data path (the legacy-content unwrap regex in
-Impact Slider's render.php is a one-off migration shim, not something to
-copy into new blocks).
+there's truly no structured-data path.
 
 ### Shared markup → a PHP helper, not copy-paste
 
-When two blocks need to render the *same* sub-markup (e.g. Impact Slider's
-posts mode and Impact Slide's manual mode both render a `.swiper-slide` card),
+When two blocks need to render the *same* sub-markup (e.g. a slider's
+posts mode and its manual slide block both render the same card),
 extract a helper function into `inc/gdt-content.php` (or a topically-named
 `inc/` file) rather than duplicating the HTML block across two `render.php`
 files:
 
 ```php
-function mpsf_render_impact_slide_markup( $args ) { /* ... */ }
+function launchpad_render_slide_markup( $args ) { /* ... */ }
 ```
 
 **Important:** never define a function directly inside `render.php`. WordPress
@@ -253,11 +250,10 @@ means **the block editor iframe loads `editor-styles.css` and *only*
 `editor-styles.css`** — never `site.css`. If you write
 `className="c-your-block"` in `edit()` and the matching CSS only exists in
 `src/scss/components/_your-block.scss` (which compiles into `site.css`),
-**the editor will render that markup completely unstyled.** This is exactly
-what happened to Accordion Section and Impact Slider — the editor JSX was
-correct, the front-end partial had real `--editor` rules already written,
-and none of it ever loaded in `wp-admin` because nothing imported that
-partial into `editor-styles.scss`.
+**the editor will render that markup completely unstyled.** This is an
+easy bug to ship: the editor JSX is correct, the front-end partial even has
+`--editor` rules written, and none of it loads in `wp-admin` because nothing
+brings that CSS into `editor-styles.scss`.
 
 ### The rule
 
@@ -283,8 +279,8 @@ partial into `editor-styles.scss`.
    *only* those specific properties under `&--editor` — don't recreate the
    rule from scratch.
 3. **Write the CSS in `src/editor-styles.scss`**, in its own clearly
-   commented block (see the existing Flip Card / Accordion Section / Impact
-   Slider sections there for the format). Do **not** add an `@import` of the
+   commented block (see the existing sections there for
+   the format). Do **not** add an `@import` of the
    component partial as a shortcut — front-end partials assume `site.scss`'s
    full settings/media-query context and frequently contain rules (full-bleed,
    sticky, JS-dependent state classes) that are wrong or risky inside the
@@ -293,7 +289,7 @@ partial into `editor-styles.scss`.
    from JS (accordion open/closed, active carousel slide), replicate a
    *simplified* version of that state in `edit()` with local React state
    (`useState`) so authors see something closer to the real behaviour — e.g.
-   Accordion Item's open/close toggle, or Accordion Section's image panel
+   an accordion item's open/close toggle, or a media panel
    that follows whichever child is currently selected (via
    `useSelect( 'core/block-editor' )`). This is a nice-to-have for clarity,
    not a requirement for every block — use judgment based on how confusing a
@@ -325,15 +321,15 @@ partial into `editor-styles.scss`.
   own "section heading" is usually an `<h2>`; card/item titles inside it are
   `<h3>`) — don't pick a heading level just because it matches a Figma font
   size; use CSS for sizing and reserve the tag for structure.
-- Interactive elements need `:focus-visible` styles (see `.c-accordion-item__trigger:focus-visible` for the pattern: visible outline, no removal of focus rings).
+- Interactive elements need `:focus-visible` styles (see `.c-accordion__summary:focus-visible` in `_accordion.scss` for the pattern: visible outline, no removal of focus rings).
 
 ---
 
 ## 9. Naming Conventions
 
-- Block name: `mpsf/kebab-case-name`.
+- Block name: `launchpad/kebab-case-name`.
 - CSS root class: `.c-{kebab-case-name}` (BEM `c-` prefix = "component").
-- BEM descendant: `__` (`.c-accordion-item__title`).
+- BEM descendant: `__` (`.c-accordion__title`).
 - BEM modifier / state: `--` for context variants (`--editor`, `--image-right`), `is-` for transient state (`is-active`, `is-collapsed`, `is-open`).
 - Don't invent a second prefix system for a new block — follow this exactly so QA/devtools selectors stay predictable theme-wide.
 
@@ -343,7 +339,7 @@ partial into `editor-styles.scss`.
 
 Copy this into your task list when starting a new block:
 
-- [ ] `blocks/{name}/block.json` — `apiVersion: 3`, `mpsf/` namespace, `myblocks` category, accurate attribute types/defaults, `render: file:./render.php`.
+- [ ] `blocks/{name}/block.json` — `apiVersion: 3`, `launchpad/` namespace, `myblocks` category, accurate attribute types/defaults, `render: file:./render.php`.
 - [ ] `blocks/{name}/index.js` — `edit()` builds an honest preview using `useBlockProps`, `InspectorControls`, `RichText`/`MediaUpload` as needed; `save()` returns `InnerBlocks.Content` or `null` only.
 - [ ] `blocks/{name}/render.php` — sanitizes every attribute per §6's table, uses `get_block_wrapper_attributes()`, prefers attachment-ID images, no functions defined inline (helpers go in `inc/`).
 - [ ] `webpack.config.js` — entry added.

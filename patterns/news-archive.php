@@ -88,8 +88,8 @@
     </div>
     <!-- /wp:group -->
 
-    <!-- wp:group {"align":"full","className":"c-home-light","layout":{"type":"default"}} -->
-    <div class="wp-block-group alignfull c-home-light">
+    <!-- wp:group {"align":"full","className":"pat-home-light","layout":{"type":"default"}} -->
+    <div class="wp-block-group alignfull pat-home-light">
         <!-- wp:pattern {"slug":"launchpad/home-cta"} /-->
         <!-- wp:pattern {"slug":"launchpad/promo-two-up"} /-->
     </div>

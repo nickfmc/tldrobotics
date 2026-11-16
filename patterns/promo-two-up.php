@@ -32,9 +32,7 @@ $promos = array(
                 <!-- /wp:button -->
             </div>
             <!-- /wp:buttons -->
-            <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"c-promo-two-up__media"} -->
-            <figure class="wp-block-image size-full c-promo-two-up__media"><img src="<?php echo esc_url( get_theme_file_uri( 'img/home/' . $promo[4] ) ); ?>" alt=""/></figure>
-            <!-- /wp:image -->
+            <?php echo launchpad_pattern_image_block( $promo[4], array( 'class' => 'c-promo-two-up__media' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
         </div>
         <!-- /wp:group -->
         <?php endforeach; ?>

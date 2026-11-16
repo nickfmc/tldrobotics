@@ -262,7 +262,7 @@
 
 // ── Contact module + promos (light run) ─────────────────────────────────────
 // The module straddles the other way round here: dark above, light below.
-.c-news-archive .c-home-cta {
+.c-news-archive .pat-home-cta {
   background: linear-gradient(180deg, var(--wp--preset--color--tld-black) 52%, transparent 52%);
 }
 
@@ -313,4 +313,276 @@
 
 @media (width < $bp-medium) {
   .c-news-grid .wp-block-post-template.is-layout-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* ==========================================================================
+   NEWS SINGLE (single-news.html) — best guess pending the approved design.
+   Same system as the archive: dark hero + body, contact module straddling
+   into the light run, related cards on light.
+   ========================================================================== */
+
+// ── Hero ─────────────────────────────────────────────────────────────────────
+.c-news-post-hero,
+.c-news-post-body {
+  background-color: var(--wp--preset--color--tld-black);
+  color: var(--wp--preset--color--white);
+  isolation: isolate;
+  overflow: clip;
+
+  h1, h2, h3, h4 { color: var(--wp--preset--color--white); }
+}
+
+.c-news-post-hero {
+  padding-block: fluid(48, 133) fluid(40, 120);
+
+  // Teal glow, top right (as on the archive)
+  &::before {
+    aspect-ratio: 1;
+    background: url("../img/home/deco-glow-benefits.svg") no-repeat center / contain;
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform: translate(3.52%, -2.09%) rotate(180deg);
+    width: fluid(420, 1128);
+    z-index: -1;
+  }
+}
+
+.c-news-post-hero__inner {
+  align-items: center;
+  display: grid;
+  gap: fluid(32, 80);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.c-news-post-hero__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// No featured image: the intro takes the full row at a readable width
+.c-news-post-hero__inner:not(:has(.c-news-post-hero__media)) {
+  grid-template-columns: minmax(0, 1fr);
+
+  .c-news-post-hero__intro { max-width: 1036px; }
+}
+
+// "← News & Insights"
+.c-brand .c-news-post-hero__back {
+  font-size: 1rem;
+  margin-bottom: fluid(8, 24);
+
+  a {
+    align-items: center;
+    color: var(--wp--preset--color--teal-3);
+    display: inline-flex;
+    font-weight: 500;
+    gap: 8px;
+    text-decoration: none;
+
+    &::before {
+      background: currentColor;
+      content: "";
+      height: 11px;
+      mask: url("../img/home/icon-arrow-white.svg") no-repeat center / contain;
+      transform: rotate(180deg);
+      transition: transform 0.2s ease;
+      width: 12px;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--wp--preset--color--teal-2);
+
+      &::before { transform: rotate(180deg) translateX(3px); }
+    }
+  }
+}
+
+// CATEGORY | 5 MIN READ
+.c-news-post-hero__meta {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin: 0;
+
+  > * { margin: 0; }
+
+  .c-news-post-hero__read-time {
+    align-items: center;
+    display: inline-flex;
+    font-size: inherit;
+    gap: 14px;
+    line-height: inherit;
+
+    &::before {
+      background: currentColor;
+      content: "";
+      height: 1em;
+      opacity: 0.6;
+      width: 1px;
+    }
+  }
+}
+
+.c-brand .c-news-post-hero__title {
+  font-size: fluid(32, 54);
+  line-height: 1.22;
+  margin: 0;
+}
+
+// 3 June 2026 · Toulouse, France
+.c-news-post-hero__dateline {
+  align-items: center;
+  color: var(--wp--preset--color--teal-3);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 1rem;
+  gap: 0 10px;
+
+  > * { margin: 0; }
+
+  .wp-block-post-date { color: inherit; font-size: inherit; }
+
+  .c-news-post-hero__location:not(:empty)::before {
+    content: "·";
+    margin-right: 10px;
+  }
+
+  .c-news-post-hero__location:empty { display: none; }
+}
+
+.c-brand .c-news-post-hero__excerpt {
+  color: inherit;
+  margin: 8px 0 0;
+
+  p {
+    font-family: var(--font-secondary);
+    font-size: fluid(18, 22);
+    line-height: 1.545;
+    opacity: 0.9;
+  }
+
+  .wp-block-post-excerpt__more-text { display: none; }
+}
+
+.c-news-post-hero__media {
+  margin: 0;
+
+  img { border-radius: 0; }
+}
+
+
+// ── Article body ────────────────────────────────────────────────────────────
+// Imported posts are mostly two-column sections (.c-news-section) that run the
+// full content width; standalone text is held to a readable measure.
+.c-news-post-body {
+  border-top: 1px solid var(--wp--preset--color--primary);
+  padding-block: fluid(48, 120) fluid(64, 160);
+}
+
+.c-news-post-body__content {
+  --news-measure: 1036px;
+
+  font-size: fluid(16, 18);
+  line-height: 1.6;
+
+  > :not(.wp-block-columns):not(.wp-block-embed):not(.wp-block-image) { max-width: var(--news-measure); }
+
+  .wp-block-columns {
+    gap: fluid(32, 80);
+    margin-block: 0 fluid(32, 64);
+  }
+
+  .wp-block-column > :first-child { margin-top: 0; }
+}
+
+.c-brand .c-news-post-body__content {
+  p {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0 0 1.1em;
+  }
+
+  h2 {
+    font-size: fluid(24, 36);
+    line-height: 1.25;
+    margin: 1.6em 0 0.6em;
+  }
+
+  h3 {
+    font-size: fluid(20, 28);
+    line-height: 1.35;
+    margin: 1.4em 0 0.5em;
+  }
+
+  h2:first-child,
+  h3:first-child { margin-top: 0; }
+
+  strong { color: var(--wp--preset--color--white); }
+
+  a {
+    color: var(--wp--preset--color--teal-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover { color: var(--wp--preset--color--white); }
+  }
+
+  ul,
+  ol {
+    color: rgba(255, 255, 255, 0.86);
+    margin: 0 0 1.4em;
+  }
+
+  ul li::before { background-color: var(--wp--preset--color--secondary); }
+
+  .wp-block-image,
+  .wp-block-embed {
+    margin: 0 0 fluid(24, 48);
+
+    img { border-radius: 0; display: block; height: auto; width: 100%; }
+  }
+
+  .wp-block-embed { max-width: 1400px; }
+}
+
+
+// ── Contact module + Continue Reading (light run) ───────────────────────────
+.c-news-single .pat-home-cta {
+  background: linear-gradient(180deg, var(--wp--preset--color--tld-black) 52%, transparent 52%);
+}
+
+.c-news-related {
+  --eyebrow-color: var(--wp--preset--color--primary);
+
+  color: var(--wp--preset--color--tld-black);
+  padding-block: fluid(56, 160) fluid(56, 128);
+
+  h2, h3 { color: var(--wp--preset--color--navy); }
+
+  .wp-block-read-more { color: var(--wp--preset--color--navy); }
+  .wp-block-read-more:hover { color: var(--wp--preset--color--primary); }
+}
+
+.c-news-related__head {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  justify-content: space-between;
+  margin-bottom: fluid(32, 58);
+}
+
+
+// ── Small screens ────────────────────────────────────────────────────────────
+@media (width < $bp-large) {
+  .c-news-post-hero__inner { grid-template-columns: minmax(0, 1fr); }
+  .c-news-post-hero__media { order: -1; }
 }

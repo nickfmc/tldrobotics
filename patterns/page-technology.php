@@ -1,0 +1,28 @@
+<?php
+/**
+ * Title: Page — Technology
+ * Slug: launchpad/page-technology
+ * Categories: featured
+ * Description: Full Technology (Autonomous Driving System) page: every section below, in design order. Only the News & Insights cards are dynamic.
+ */
+?>
+<!-- wp:generateblocks/element {"uniqueId":"b0000100","tagName":"div","align":"full","className":"alignfull c-brand c-tech pat-tech"} -->
+<div class="alignfull c-brand c-tech pat-tech">
+
+    <!-- wp:pattern {"slug":"launchpad/tech-hero"} /-->
+    <!-- wp:pattern {"slug":"launchpad/tech-benefits"} /-->
+    <!-- wp:pattern {"slug":"launchpad/tech-specs"} /-->
+    <!-- wp:pattern {"slug":"launchpad/tech-how"} /-->
+
+    <!-- wp:generateblocks/element {"uniqueId":"b0000200","tagName":"div","align":"full","className":"alignfull pat-home-light pat-tech__light"} -->
+    <div class="alignfull pat-home-light pat-tech__light">
+        <!-- wp:pattern {"slug":"launchpad/tech-cta"} /-->
+        <!-- wp:pattern {"slug":"launchpad/home-testimonials"} /-->
+        <!-- wp:pattern {"slug":"launchpad/tech-products"} /-->
+        <!-- wp:pattern {"slug":"launchpad/tech-news"} /-->
+        <!-- wp:pattern {"slug":"launchpad/tech-faq"} /-->
+    </div>
+    <!-- /wp:generateblocks/element -->
+
+</div>
+<!-- /wp:generateblocks/element -->

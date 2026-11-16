@@ -33,8 +33,12 @@ $placeholder = 'Up to 200 Lorem ipsum dolor sit amet, consectetur adipiscing eli
     <!-- wp:launchpad/media-accordion {"align":"wide"} -->
     <div class="wp-block-launchpad-media-accordion alignwide c-media-accordion"><div class="c-media-accordion__list">
         <?php foreach ( $items as $i => $item ) : ?>
-        <!-- wp:launchpad/media-accordion-item<?php echo 2 === $i ? ' {"isOpen":true}' : ''; ?> -->
-        <details class="wp-block-launchpad-media-accordion-item c-media-accordion__item"<?php echo 2 === $i ? ' open' : ''; ?>><summary class="c-media-accordion__summary"><h3 class="c-media-accordion__title"><?php echo esc_html( $item[0] ); ?></h3></summary><div class="c-media-accordion__panel"><figure class="c-media-accordion__media"><img src="<?php echo esc_url( get_theme_file_uri( 'img/home/' . $item[1] ) ); ?>" alt=""/></figure><div class="c-media-accordion__content">
+        <?php
+        $image = launchpad_pattern_image( $item[1] );
+        $attrs = array_filter( array( 'mediaId' => $image['id'], 'isOpen' => 2 === $i ) );
+        ?>
+        <!-- wp:launchpad/media-accordion-item<?php echo $attrs ? ' ' . wp_json_encode( $attrs ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> -->
+        <details class="wp-block-launchpad-media-accordion-item c-media-accordion__item"<?php echo 2 === $i ? ' open' : ''; ?>><summary class="c-media-accordion__summary"><h3 class="c-media-accordion__title"><?php echo esc_html( $item[0] ); ?></h3></summary><div class="c-media-accordion__panel"><figure class="c-media-accordion__media"><img src="<?php echo esc_url( $image['url'] ); ?>" alt=""<?php echo $image['id'] ? ' class="wp-image-' . (int) $image['id'] . '"' : ''; ?>/></figure><div class="c-media-accordion__content">
             <!-- wp:paragraph -->
             <p><?php echo esc_html( $item[2] ?? $placeholder ); ?></p>
             <!-- /wp:paragraph -->

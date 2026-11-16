@@ -2,7 +2,10 @@
    HOMEPAGE
    Design artboard is 2400px wide with a 140px gutter (2120px content). Sizes
    scale with the viewport via fluid() and reach the design value at 2400px.
-   Patterns: patterns/home-*.php, assembled by patterns/page-home.php
+   Patterns: patterns/home-*.php, assembled by patterns/page-home.php.
+   Containers are GenerateBlocks elements: their grid/flex layout and its
+   breakpoints live in the block's styles; this file holds type, colour,
+   spacing and decoration, keyed on the pat- classes.
    ========================================================================== */
 @use "sass:math";
 @use "../_index" as *;
@@ -25,7 +28,7 @@
   // Sections stack flush; spacing comes from each section's own padding.
   // :where() keeps this reset weaker than the component margins below.
   > *,
-  :where(.c-home-light) > *,
+  :where(.pat-home-light) > *,
   :where(.is-layout-flow) > * { margin-block: 0; }
 
   p, h1, h2, h3, figure { margin: 0; }
@@ -47,11 +50,11 @@
 }
 
 // Shared dark section treatment
-.c-home-intro,
-.c-home-benefits,
-.c-home-products,
-.c-home-company,
-.c-home-news {
+.pat-home-intro,
+.pat-home-benefits,
+.pat-home-products,
+.pat-home-company,
+.pat-home-news {
   background-color: var(--wp--preset--color--tld-black);
   color: var(--wp--preset--color--white);
   isolation: isolate;
@@ -71,7 +74,7 @@
 }
 
 // ── Hero ─────────────────────────────────────────────────────────────────────
-.c-home-hero.wp-block-cover {
+.pat-home-hero.wp-block-cover {
   align-items: flex-end;
   // 917 / 2400 of the viewport, the artboard's hero ratio
   min-height: clamp(26rem, 38.2vw, 917px);
@@ -125,7 +128,7 @@
     }
   }
 
-  .c-home-hero__intro {
+  .pat-home-hero__intro {
     color: inherit;
     font-family: var(--font-secondary);
     font-size: fluid(18, 22);
@@ -136,7 +139,7 @@
 }
 
 // ── Intro + stats ────────────────────────────────────────────────────────────
-.c-home-intro {
+.pat-home-intro {
   border-block: 1px solid var(--wp--preset--color--primary);
   padding-block: fluid(48, 103);
 
@@ -152,29 +155,12 @@
   }
 }
 
-.c-home-intro__inner {
-  align-items: start;
-  display: grid;
-  gap: fluid(32, 80);
-  grid-template-columns: minmax(0, 686fr) minmax(0, 1340fr);
-}
-
-.c-home-intro__copy {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.pat-home-intro__copy {
 
   .wp-block-buttons { margin-top: 8px; }
 }
 
-.c-home-intro__stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: fluid(24, 80);
-  justify-content: space-between;
-}
-
-.c-home-stat {
+.pat-home-stat {
   border-left: 2px solid var(--wp--preset--color--primary);
   display: flex;
   flex-direction: column;
@@ -184,7 +170,7 @@
   padding-left: fluid(14, 24);
 }
 
-:is(.c-home, .c-brand) .c-home-stat__value {
+:is(.c-home, .c-brand) .pat-home-stat__value {
   font-family: var(--font-secondary);
   font-size: fluid(36, 70);
   font-weight: 500;
@@ -192,7 +178,7 @@
   white-space: nowrap;
 }
 
-:is(.c-home, .c-brand) .c-home-stat__label {
+:is(.c-home, .c-brand) .pat-home-stat__label {
   font-family: var(--font-secondary);
   font-size: fluid(14, 26);
   font-weight: 700;
@@ -202,7 +188,7 @@
 }
 
 // ── Benefits ─────────────────────────────────────────────────────────────────
-.c-home-benefits {
+.pat-home-benefits {
   border-bottom: 1px solid var(--wp--preset--color--primary);
   padding-block: fluid(56, 158);
 
@@ -216,33 +202,17 @@
   }
 }
 
-.c-home-benefits__inner {
-  align-items: start;
-  display: grid;
-  gap: fluid(32, 26);
-  grid-template-columns: minmax(0, 462fr) minmax(0, 1632fr);
-}
-
-.c-home-benefits__intro {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.c-home-benefits__list {
-  display: grid;
-  gap: fluid(24, 35);
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.pat-home-benefits__list {
   padding-top: fluid(0, 36);
 }
 
-:is(.c-home, .c-brand) .c-home-benefit__icon {
+:is(.c-home, .c-brand) .pat-home-benefit__icon {
   margin-bottom: fluid(10, 13);
 
   img { width: fluid(56, 81); }
 }
 
-:is(.c-home, .c-brand) .c-home-benefit__title {
+:is(.c-home, .c-brand) .pat-home-benefit__title {
   color: var(--wp--preset--color--teal-3);
   font-size: fluid(22, 28);
   line-height: 1.43;
@@ -250,7 +220,7 @@
 }
 
 // ── Products ─────────────────────────────────────────────────────────────────
-.c-home-products {
+.pat-home-products {
   padding-block: fluid(56, 154) fluid(56, 180);
 
   &::before {
@@ -263,21 +233,12 @@
   }
 }
 
-.c-home-products__intro {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.pat-home-products__intro {
   margin-bottom: fluid(32, 50);
   max-width: 1036px;
 }
 
-.c-home-products__grid {
-  display: grid;
-  gap: fluid(16, 34);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.c-home-product.wp-block-cover {
+.pat-home-product.wp-block-cover {
   align-items: flex-end;
   aspect-ratio: 683 / 740;
   border: 2px solid var(--wp--preset--color--tld-black);
@@ -329,14 +290,14 @@
   }
 
   // Collapsed copy and button: 0fr to 1fr animates to the content's own height
-  .c-home-product__more {
+  .pat-home-product__more {
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0; // not visibility: the button must stay tabbable so focus can reveal it
     transition: grid-template-rows 300ms ease, opacity 300ms ease;
   }
 
-  .c-home-product__more-inner {
+  .pat-home-product__more-inner {
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -352,19 +313,19 @@
     .wp-block-cover__background { opacity: 1; }
     h3 { font-size: fluid(24, 32); line-height: 1.375; }
 
-    .c-home-product__more {
+    .pat-home-product__more {
       grid-template-rows: 1fr;
       margin-top: 4px;
       opacity: 1;
     }
 
-    .c-home-product__more-inner { overflow: visible; }
+    .pat-home-product__more-inner { overflow: visible; }
   }
 }
 
 // No hover on touch screens: keep the copy and button available.
 @media (hover: none) {
-  .c-home-product.wp-block-cover {
+  .pat-home-product.wp-block-cover {
     aspect-ratio: auto;
     min-height: fluid(420, 740);
 
@@ -373,43 +334,36 @@
       height: 100%;
     }
 
-    .c-home-product__more {
+    .pat-home-product__more {
       grid-template-rows: 1fr;
       margin-top: 4px;
       opacity: 1;
     }
 
-    .c-home-product__more-inner { overflow: visible; }
+    .pat-home-product__more-inner { overflow: visible; }
   }
 }
 
 // ── Customer logos ───────────────────────────────────────────────────────────
-.c-home-logos {
+.pat-home-logos {
   background: var(--wp--preset--color--secondary);
 
   // Blue fade sits on the page grid so it stops at the gutters
   &__inner {
-    align-items: center;
     background: linear-gradient(90deg, rgba(0, 147, 157, 0) 0%, rgba(1, 79, 154, 0.6) 15%, var(--wp--preset--color--primary) 50%, rgba(1, 79, 154, 0.6) 84.974%, rgba(0, 147, 157, 0) 100%);
-    display: flex;
-    gap: fluid(24, 74);
-    justify-content: center;
     min-height: fluid(140, 240);
     padding-block: 1.5rem;
   }
 
   &__list {
-    align-items: center;
     border-left: 2px solid var(--wp--preset--color--white);
-    display: flex;
-    gap: fluid(20, 52);
     padding-left: fluid(20, 54);
 
     img { width: fluid(84, 172); }
   }
 }
 
-:is(.c-home, .c-brand) .c-home-logos__title {
+:is(.c-home, .c-brand) .pat-home-logos__title {
   color: var(--wp--preset--color--white);
   flex: 0 0 fluid(140, 182);
   font-size: fluid(20, 32);
@@ -417,20 +371,17 @@
 }
 
 // ── Light run: applications, testimonials, contact module ────────────────────
-.c-home-light {
+.pat-home-light {
   background: linear-gradient(180deg, #fff 0%, var(--wp--preset--color--mist) 40%, var(--wp--preset--color--mist) 58%, #fff 100%);
 }
 
-.c-home-applications {
+.pat-home-applications {
   padding-block: fluid(56, 180);
   row-gap: fluid(24, 66);
 }
 
-.c-home-application {
+.pat-home-application {
   background: rgba(255, 255, 255, 0.6);
-  display: grid;
-  gap: fluid(24, 36);
-  grid-template-columns: minmax(0, 930fr) minmax(0, 1033fr);
   padding: fluid(24, 64) fluid(24, 60);
 
   h2 { color: var(--wp--preset--color--navy); }
@@ -438,9 +389,6 @@
   p { color: var(--wp--preset--color--tld-black); }
 
   &__body {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
 
     > p:not(.is-style-eyebrow) { margin-top: 12px; }
     .wp-block-buttons { margin-top: 12px; }
@@ -454,20 +402,13 @@
   }
 }
 
-.c-home-usecase {
-  align-items: center;
+.pat-home-usecase {
   background: linear-gradient(90.37deg, var(--wp--preset--color--primary) 74.212%, var(--wp--preset--color--secondary) 99.96%);
-  display: flex;
-  gap: fluid(20, 34);
-  justify-content: space-between;
   margin-top: auto;
   padding: fluid(20, 38) fluid(20, 48);
 
   &__copy {
-    display: flex;
     flex: 1 1 auto;
-    flex-direction: column;
-    gap: 12px;
     max-width: 605px;
   }
 
@@ -478,7 +419,7 @@
   }
 }
 
-:is(.c-home, .c-brand) .c-home-usecase__label {
+:is(.c-home, .c-brand) .pat-home-usecase__label {
   color: var(--wp--preset--color--white);
   font-size: 0.875rem;
   font-weight: 500;
@@ -487,7 +428,7 @@
   text-transform: uppercase;
 }
 
-:is(.c-home, .c-brand) .c-home-usecase__text {
+:is(.c-home, .c-brand) .pat-home-usecase__text {
   color: var(--wp--preset--color--white);
   font-family: var(--font-secondary);
   font-size: fluid(18, 22);
@@ -514,25 +455,13 @@
 }
 
 // Testimonials
-.c-home-testimonials {
+.pat-home-testimonials {
   border-top: 1px solid var(--wp--preset--color--primary);
   padding-block: fluid(56, 180);
 
   h2 { color: var(--wp--preset--color--navy); }
   --eyebrow-color: var(--wp--preset--color--primary);
 
-  &__inner {
-    align-items: start;
-    display: grid;
-    gap: fluid(24, 32);
-    grid-template-columns: minmax(0, 1403fr) minmax(0, 684fr);
-  }
-
-  &__body {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
 }
 
 .c-testimonials { margin-top: fluid(24, 40); }
@@ -590,16 +519,12 @@
 }
 
 // Contact module: straddles the light run and the dark company section
-.c-home-cta {
+.pat-home-cta {
   background: linear-gradient(180deg, transparent 56%, var(--wp--preset--color--tld-black) 56%);
 }
 
-.c-home-cta__panel {
-  align-items: center;
+.pat-home-cta__panel {
   background: linear-gradient(90.76deg, var(--wp--preset--color--navy) 39.337%, var(--wp--preset--color--primary) 85.212%, var(--wp--preset--color--secondary) 99.96%);
-  display: grid;
-  gap: fluid(24, 63);
-  grid-template-columns: minmax(0, 685fr) minmax(0, 1372fr);
   min-height: fluid(180, 220);
   overflow: hidden;
   position: relative;
@@ -619,26 +544,23 @@
   }
 }
 
-.c-home-cta__media {
+.pat-home-cta__media {
   align-self: stretch;
 
   img { height: 100%; object-fit: cover; width: 100%; }
 }
 
-.c-home-cta__body {
+.pat-home-cta__body {
   color: var(--wp--preset--color--white);
-  display: flex;
   position: relative;
   z-index: 1;
-  flex-direction: column;
-  gap: 12px;
   padding-block: 1.5rem;
   padding-right: fluid(24, 240);
 
   p { color: inherit; }
 }
 
-:is(.c-home, .c-brand) .c-home-cta__title {
+:is(.c-home, .c-brand) .pat-home-cta__title {
   color: var(--wp--preset--color--white);
   font-family: var(--font-secondary);
   font-size: fluid(20, 22);
@@ -647,16 +569,13 @@
   line-height: 1.545;
 }
 
-.c-home-cta__row {
-  align-items: center;
-  display: flex;
-  gap: fluid(20, 60);
+.pat-home-cta__row {
 
   .wp-block-buttons { flex: 0 0 auto; gap: 24px; }
 }
 
 // ── Company ──────────────────────────────────────────────────────────────────
-.c-home-company {
+.pat-home-company {
   border-bottom: 1px solid var(--wp--preset--color--primary);
   padding-block: fluid(56, 160);
 
@@ -683,32 +602,19 @@
   }
 }
 
-.c-home-company__inner {
-  align-items: center;
-  display: grid;
-  gap: fluid(32, 74);
-  grid-template-columns: minmax(0, 1003fr) minmax(0, 1043fr);
-}
-
-.c-home-company__body {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.pat-home-company__body {
 
   > p:not(.is-style-eyebrow) { margin-top: 16px; }
   .wp-block-buttons { margin-top: 16px; }
 }
 
-.c-home-company__media {
-  display: grid;
-  gap: fluid(16, 32);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.pat-home-company__media {
 
   img { aspect-ratio: 505 / 400; object-fit: cover; width: 100%; }
 }
 
 // ── News & Insights (dynamic) ────────────────────────────────────────────────
-.c-home-news {
+.pat-home-news {
   padding-block: fluid(56, 143) fluid(56, 180);
 
   &::before {
@@ -721,17 +627,7 @@
   }
 
   &__head {
-    align-items: flex-end;
-    display: flex;
-    flex-wrap: wrap;
-    gap: fluid(16, 40);
     margin-bottom: fluid(32, 58);
-  }
-
-  &__intro {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
   }
 
   .wp-block-post-template {
@@ -742,10 +638,7 @@
   }
 }
 
-.c-home-news-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.pat-home-news-card {
 
   .wp-block-post-featured-image {
     margin: 0 0 fluid(20, 40);
@@ -767,39 +660,18 @@
 }
 
 // ── Small screens ────────────────────────────────────────────────────────────
+// Grid and flex collapses live in each element's GenerateBlocks styles (patterns/home-*.php).
 @media (width < $bp-large) {
-  .c-home-intro__inner,
-  .c-home-benefits__inner,
-  .c-home-application,
-  .c-home-testimonials__inner,
-  .c-home-cta__panel,
-  .c-home-company__inner {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .pat-home-logos__inner { padding-inline: 1rem; }
 
-  .c-home-benefits__list,
-  .c-home-products__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-  .c-home-logos__inner { flex-direction: column; padding-inline: 1rem; }
-
-  .c-home-logos__list {
+  .pat-home-logos__list {
     border-left: 0;
-    flex-wrap: wrap;
-    justify-content: center;
     padding-left: 0;
   }
 
-  .c-home-cta {
+  .pat-home-cta {
     background: linear-gradient(180deg, transparent 30%, var(--wp--preset--color--tld-black) 30%);
   }
 
-  .c-home-cta__body { padding-inline: 1.5rem; }
-  .c-home-cta__row { align-items: flex-start; flex-direction: column; }
-}
-
-@media (width < $bp-medium) {
-  .c-home-benefits__list,
-  .c-home-products__grid { grid-template-columns: minmax(0, 1fr); }
-
-  .c-home-usecase { align-items: flex-start; flex-direction: column; }
+  .pat-home-cta__body { padding-inline: 1.5rem; }
 }
