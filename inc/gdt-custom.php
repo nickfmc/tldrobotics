@@ -23,19 +23,27 @@ add_action( 'after_setup_theme', 'launchpad_content_width', 0 );
  * of the FSE "header" template part (parts/header.html), while leaving every
  * other block-theme template/part untouched.
  *
- * parts/header.html still exists and is editable in the Site Editor, but its
- * output is swapped out here on render — this slot is no longer block-editable.
+ * parts/header.html still exists and is editable in the Site Editor, but it is
+ * never rendered on the front end — this slot is no longer block-editable.
+ *
+ * Hooked on pre_render_block so the part's blocks never run. Swapping the
+ * output after render left the core Navigation block's script module enqueued,
+ * which made core print an inline importmap (blocked by the client's CSP).
+ *
+ * @param string|null $pre_render Null to render normally, or the replacement markup.
+ * @param array       $block      Parsed block.
+ * @return string|null
  */
-function launchpad_override_header_template_part( string $block_content, array $block ): string {
-	if ( ( $block['attrs']['slug'] ?? '' ) !== 'header' ) {
-		return $block_content;
+function launchpad_override_header_template_part( $pre_render, array $block ) {
+	if ( 'core/template-part' !== ( $block['blockName'] ?? '' ) || ( $block['attrs']['slug'] ?? '' ) !== 'header' ) {
+		return $pre_render;
 	}
 
 	ob_start();
 	get_template_part( 'template-part/header/site-header' );
 	return ob_get_clean();
 }
-add_filter( 'render_block_core/template-part', 'launchpad_override_header_template_part', 10, 2 );
+add_filter( 'pre_render_block', 'launchpad_override_header_template_part', 10, 2 );
 
 // Example: ACF icon picker path override
 // add_filter( 'acf_icon_path_suffix', function( $path_suffix ) {
