@@ -72,6 +72,10 @@ function launchpad_disable_emojicons() {
 add_action( 'init', 'launchpad_disable_emojicons' );
 add_filter( 'emoji_svg_url', '__return_false' );
 
+// Core prints speculation rules as an inline <script>, which the client's
+// strict CSP blocks. Returning null turns the feature off.
+add_filter( 'wp_speculation_rules_configuration', '__return_null' );
+
 
 /**
  * Remove WP version from RSS.
