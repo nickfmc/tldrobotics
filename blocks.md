@@ -349,3 +349,21 @@ Copy this into your task list when starting a new block:
 - [ ] Shared markup between blocks lives in an `inc/` helper, not copy-pasted `render.php` HTML.
 - [ ] `npx wp-scripts build` runs clean (no new errors — pre-existing Sass deprecation warnings are fine).
 - [ ] Opened the block in the real wp-admin post editor and it looks like the design, not a bare list.
+
+---
+
+## 11. Blocks in This Theme
+
+Prefer a native block over a pattern-only build when editors need to swap an image, add or remove repeating items, or the section has front-end behaviour. Layout around the block stays GenerateBlocks (see `patterns.md`).
+
+| Block | Folder | What editors get |
+|---|---|---|
+| `launchpad/image-card` | `blocks/image-card` | Photo card: Replace image in the toolbar, alt text and title tag in the sidebar, eyebrow and title inline, and free inner blocks for the revealed text and button. Dynamic (`render.php`); the image is served from the Media Library with `srcset`. Styles: `_image-card.scss`. |
+| `launchpad/logo-carousel` | `blocks/logo-carousel` | Endless logo loop: one core Image block per logo (add, replace, reorder, remove), all visible and wrapping while editing; a Speed control in the sidebar. Dynamic; `src/js/modules/logo-carousel.js` copies the logos and runs the loop, which pauses on hover or focus and does not run under reduced motion. Styles: `_logo-carousel.scss` (`--logo-carousel-width`, `--logo-carousel-gap`). |
+| `launchpad/testimonials` + `launchpad/testimonial` | `blocks/testimonials` | Quote slider: one Testimonial per quote, all visible while editing. Dynamic; `render.php` adds the previous / next buttons, `src/js/modules/testimonials.js` runs the slider. Styles: `_testimonials.scss`. |
+| `launchpad/accordion`, `launchpad/media-accordion` (+ items) | `blocks/accordion`, `blocks/media-accordion` | FAQ and image-swapping accordions. These two save static markup. |
+| `launchpad/eyebrow-heading` | `blocks/eyebrow-heading` | A heading with its eyebrow inside the same tag. |
+| `launchpad/search-trigger` | `blocks/search-trigger` | Header search popup. |
+
+In a pattern, write a dynamic block's attributes with `serialize_block_attributes()` so quotes and dashes are escaped the way the editor would save them (see `patterns/home-products.php`).
+

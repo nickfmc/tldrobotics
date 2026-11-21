@@ -11,6 +11,8 @@
  *       get_template_part( 'template-part/a11y-widget' );
  *   } );
  */
+
+defined( 'ABSPATH' ) || exit;
 ?>
 <!-- Accessibility Widget -->
 <button class="a11y-widget" id="a11y-widget" aria-label="Accessibility options" aria-expanded="false" aria-controls="a11y-popup">

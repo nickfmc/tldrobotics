@@ -5,6 +5,8 @@
  * Categories: featured
  * Description: Full homepage: every section below, in design order. Only the News & Insights cards are dynamic.
  */
+
+defined( 'ABSPATH' ) || exit;
 ?>
 <!-- wp:generateblocks/element {"uniqueId":"a0000100","tagName":"div","align":"full","className":"alignfull c-home pat-home"} -->
 <div class="alignfull c-home pat-home">

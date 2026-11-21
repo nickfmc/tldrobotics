@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TECHNOLOGY PAGE (templates/page-technology.html)
+   TECHNOLOGY / EZFLEET PAGE (templates/page-autonomous-driving-system.html)
    Figma "Wireframe_TechnologyV2", 2400px artboard. Built on the homepage
    system: .c-brand shares .c-home's base type, colours and page grid
    (_home.scss); fluid() reaches the design value at a 2400px viewport.
@@ -135,8 +135,10 @@
 }
 
 // ── Split section head: eyebrow heading left, intro copy right ───────────────
+// Spacing between containers is padding, not margin: margins on these
+// containers did not show in the block editor canvas, padding does.
 .pat-tech-split-head {
-  margin-bottom: fluid(32, 71);
+  padding-bottom: fluid(32, 71);
 }
 
 // Teal square above the intro copy
@@ -181,7 +183,8 @@
   line-height: 1.43;
 }
 
-.c-tech .c-accordion .c-accordion__title { font-size: fluid(17, 22); }
+// Style guide: FAQ questions are Google Sans Bold 20/32
+.c-tech .c-accordion .c-accordion__title { font-family: var(--font-primary); font-size: fluid(17, 20); font-weight: 700; letter-spacing: 0; line-height: 1.6; }
 
 .c-tech .c-media-accordion__summary { padding-block: fluid(20, 32); }
 
@@ -201,7 +204,7 @@
 
 .pat-tech-specs__copy {
 
-  .wp-block-buttons { margin-top: 4px; }
+  .c-buttons { padding-top: 4px; }
 }
 
 .pat-tech-spec {
@@ -301,15 +304,9 @@
   h2 { color: var(--wp--preset--color--navy); }
 
   &__head {
-    margin-bottom: fluid(32, 64);
+    padding-bottom: fluid(32, 64);
   }
 
-  .wp-block-post-template {
-    gap: fluid(16, 32);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
 
   .pat-home-news-card .wp-block-post-title a { color: var(--wp--preset--color--navy); }
 }
@@ -325,7 +322,7 @@
   border: 2px solid var(--wp--preset--color--secondary);
   padding: fluid(24, 45) fluid(20, 36);
 
-  .wp-block-buttons { margin-top: 16px; }
+  .c-buttons { padding-top: 16px; }
 }
 
 .c-brand .pat-tech-faq__title {

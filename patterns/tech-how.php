@@ -7,6 +7,8 @@
  * Description: Split section head (heading left, wide intro right) above an image and four icon + title + text steps.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $steps = array(
 	array( 'Localization: Pinpoint the Vehicle’s Position', 'The vehicle continuously checks its location using detailed maps, combined sensor data, and measurements of its own movement, with satellite positioning when available. Centimeter-level accuracy helps it stay on course through indoor and outdoor routes.' ),
 	array( 'Path Planning: Determine a Safe, Efficient Route', 'The automated driving system evaluates the vehicle’s surroundings and determines a safe, efficient path forward. Certified safety logic governs those decisions to connect what the vehicle detects with how it moves.' ),

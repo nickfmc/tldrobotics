@@ -1,0 +1,22 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "launchpad/logo-carousel",
+    "title": "Logo Carousel",
+    "category": "myblocks",
+    "description": "A row of logos that scrolls sideways in an endless loop. Add one Image block per logo.",
+    "keywords": ["logos", "carousel", "marquee", "customers", "slider"],
+    "supports": {
+        "html": false,
+        "anchor": true
+    },
+    "attributes": {
+        "speed": {
+            "type": "number",
+            "default": 40
+        }
+    },
+    "textdomain": "launchpad",
+    "editorScript": "file:../../build/logo-carousel.js",
+    "render": "file:./render.php"
+}

@@ -1,6 +1,7 @@
 /* ==========================================================================
    LINK BUTTON STYLES
    ========================================================================== */
+@use "sass:list";
 
 .c-btn-primary {
   display: block;
@@ -34,47 +35,163 @@
 }
 
 
-// Brand pill buttons: add the class to a core Button block.
-.wp-block-button[class*="c-btn--"] .wp-block-button__link {
+// ── Brand pill buttons ───────────────────────────────────────────────────────
+// Figma style guide "03 · Buttons & links". Buttons are GenerateBlocks buttons
+// (the Text block as an <a>). Two ways to get one:
+//   - in the editor: pick a "Button: …" style in the block's Styles panel
+//     (adds `is-style-btn-{variant}`);
+//   - in patterns: add `c-btn` plus one variant class, e.g. `c-btn c-btn--blue`.
+// Rows of buttons are a GenerateBlocks container with the class `c-buttons`.
+//
+//   Primary      blue           TLD Blue fill, White label        36px  light surfaces
+//   Reversed     white          White fill, Navy label            36px  dark surfaces
+//   Outline      outline-light  2px White stroke, White label     36px  dark surfaces
+//   Soft accent  teal-2         Teal 2 fill, TLD Black label      36px
+// Not in the style guide, kept for existing sections: outline (blue stroke).
+.c-btn,
+[class*="is-style-btn-"] {
   align-items: center;
   background: transparent;
   border: 2px solid transparent;
   border-radius: 30px;
+  box-sizing: border-box;
+  cursor: pointer;
   display: inline-flex;
-  font-size: 1rem;
+  font-family: var(--font-primary);
+  font-size: 1rem;       // Button_M_16: 16/20, Medium
   font-weight: 500;
+  gap: 10px;             // label + icon
   justify-content: center;
+  letter-spacing: 0;
   line-height: 1.25;
-  min-height: 40px;
+  min-height: 36px;
   padding: 5px 24px;
+  position: relative;
   text-decoration: none;
-  transition: var(--transition-ease);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease;
   white-space: nowrap;
 
-  &:hover { opacity: 0.85; }
+  // The pill may be 36px tall; the tap target is never under 44px.
+  &::before {
+    content: "";
+    height: 100%;
+    left: 0;
+    min-height: 44px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+  }
+
+  &:hover { text-decoration: none; }
+
+  // 2px ring with a 2px gap; each variant sets the ring colour for its surface.
+  &:focus-visible {
+    outline: 2px solid var(--wp--preset--color--primary) !important;
+    outline-offset: 2px;
+  }
 }
 
-.wp-block-button.c-btn--teal .wp-block-button__link {
-  background: var(--wp--preset--color--secondary);
-  color: var(--wp--preset--color--tld-black);
+// Doubled class: outranks link colours set by the surrounding section.
+// States follow the Figma style guide "04 · Interaction states"; size never
+// changes between states. Each state is a (background, label, border) list.
+@mixin btn-variant($name, $default, $hover, $active, $height: 36px, $ring: var(--wp--preset--color--primary)) {
+  $sel: ".c-btn.c-btn--#{$name}, .is-style-btn-#{$name}.is-style-btn-#{$name}";
+
+  #{$sel} {
+    background: list.nth($default, 1);
+    border-color: list.nth($default, 3);
+    color: list.nth($default, 2);
+    min-height: $height;
+
+    &:hover {
+      background: list.nth($hover, 1);
+      border-color: list.nth($hover, 3);
+      color: list.nth($hover, 2);
+    }
+
+    &:active {
+      background: list.nth($active, 1);
+      border-color: list.nth($active, 3);
+      color: list.nth($active, 2);
+    }
+
+    &:focus-visible { outline-color: $ring !important; }
+  }
 }
 
-.wp-block-button.c-btn--blue .wp-block-button__link {
-  background: var(--wp--preset--color--primary);
-  color: var(--wp--preset--color--white);
+$blue:   var(--wp--preset--color--primary);
+$navy:   var(--wp--preset--color--navy);
+$black:  var(--wp--preset--color--tld-black);
+$white:  var(--wp--preset--color--white);
+$teal-2: var(--wp--preset--color--teal-2);
+$teal-3: var(--wp--preset--color--teal-3);
+
+// Primary: Blue, hover Navy, pressed TLD Black. Blue ring on light surfaces.
+@include btn-variant(blue, ($blue, $white, transparent), ($navy, $white, transparent), ($black, $white, transparent));
+
+// Reversed: White / Navy, hover Teal 3, pressed Teal 2. White ring on dark.
+@include btn-variant(white, ($white, $navy, transparent), ($teal-3, $navy, transparent), ($teal-2, $navy, transparent), 36px, $white);
+
+// Outline on dark: hover fills White / Navy, pressed Teal 2 / Navy.
+@include btn-variant(outline-light, (transparent, $white, $white), ($white, $navy, $white), ($teal-2, $navy, $teal-2), 36px, $white);
+
+// Soft accent: the style guide gives no states; hover Teal 3 and pressed White
+// follow the reversed button. Sits on light and dark, so the ring is two-tone.
+@include btn-variant(teal-2, ($teal-2, $black, transparent), ($teal-3, $black, transparent), ($white, $black, transparent), 36px, $white);
+
+.c-btn.c-btn--teal-2:focus-visible,
+.is-style-btn-teal-2.is-style-btn-teal-2:focus-visible { box-shadow: 0 0 0 6px $blue; }
+
+// Not in the style guide, kept for existing light sections: blue stroke.
+@include btn-variant(outline, (transparent, $blue, $blue), ($blue, $white, $blue), ($navy, $white, $navy));
+
+// Disabled: 40% opacity and no activation. Also set `aria-disabled="true"` on
+// a link (or `disabled` on a <button>) so it is not opacity alone.
+.c-btn,
+[class*="is-style-btn-"] {
+  &:disabled,
+  &[aria-disabled="true"],
+  &.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+    pointer-events: none;
+  }
 }
 
-.wp-block-button.c-btn--white .wp-block-button__link {
-  background: var(--wp--preset--color--white);
-  color: var(--wp--preset--color--navy);
+// Row of buttons. Patterns set this in the container's GenerateBlocks styles;
+// the class alone is enough when a block template adds the row.
+.c-buttons {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wp--style--block-gap, 0.5em);
 }
 
-.wp-block-button.c-btn--white-blue .wp-block-button__link {
-  background: var(--wp--preset--color--white);
-  color: var(--wp--preset--color--primary);
-}
+// ── Text CTA ─────────────────────────────────────────────────────────────────
+// Figma "SecondaryCTA_B_16": Google Sans Bold 16/20 with an arrow, for cards
+// and other places where a second pill would be too heavy. Takes the colour of
+// its surroundings. Editor: "Text Link" style on the GenerateBlocks Text block.
+.c-link-cta,
+.is-style-link-cta {
+  align-items: center;
+  color: inherit;
+  display: inline-flex;
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  gap: 6px;
+  line-height: 1.25;
+  text-decoration: none;
 
-.wp-block-button.c-btn--outline-light .wp-block-button__link {
-  border-color: var(--wp--preset--color--white);
-  color: var(--wp--preset--color--white);
+  &::after {
+    background: currentColor;
+    content: "";
+    height: 11px;
+    mask: url("../img/home/icon-arrow-white.svg") no-repeat center / contain;
+    width: 12px;
+  }
+
+  &:hover,
+  &:focus-visible { color: inherit; text-decoration: underline; }
 }

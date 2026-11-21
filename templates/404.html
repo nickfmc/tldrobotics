@@ -1,16 +1,16 @@
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"c-page-header"} /-->
 
-<!-- wp:group {"anchor":"main-content","tagName":"main","lock":{"remove":true},"className":"c-404-main","style":{"spacing":{"padding":{"top":"var:preset|spacing|20","bottom":"var:preset|spacing|20"}}},"layout":{"type":"constrained"}} -->
-<main id="main-content" class="wp-block-group c-404-main is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--20)">
+<!-- wp:generateblocks/element {"uniqueId":"d1200100","tagName":"main","htmlAttributes":{"id":"main-content"},"className":"c-404-main o-page-grid pat-404-main","styles":{"paddingTop":"var(--wp--preset--spacing--20)","paddingBottom":"var(--wp--preset--spacing--20)"},"css":".gb-element-d1200100{padding-bottom:var(--wp--preset--spacing--20);padding-top:var(--wp--preset--spacing--20)}","lock":{"remove":true}} -->
+<main id="main-content" class="gb-element-d1200100 c-404-main o-page-grid pat-404-main">
 
-    <!-- wp:group {"className":"c-404-container","layout":{"type":"constrained","contentSize":"1200px"}} -->
-    <div class="wp-block-group c-404-container">
+    <!-- wp:generateblocks/element {"uniqueId":"d1200200","tagName":"div","className":"c-404-container pat-404-container","styles":{"maxWidth":"1200px","marginLeft":"auto","marginRight":"auto"},"css":".gb-element-d1200200{margin-left:auto;margin-right:auto;max-width:1200px}"} -->
+    <div class="gb-element-d1200200 c-404-container pat-404-container">
 
-        <!-- wp:columns {"verticalAlignment":"center","className":"c-404-layout"} -->
-        <div class="wp-block-columns are-vertically-aligned-center c-404-layout">
+        <!-- wp:generateblocks/element {"uniqueId":"d1200300","tagName":"div","className":"c-404-layout pat-404-layout","styles":{"display":"grid","gridTemplateColumns":"minmax(0,55fr) minmax(0,45fr)","columnGap":"var(--wp--style--block-gap,1.5rem)","rowGap":"var(--wp--style--block-gap,1.5rem)","alignItems":"center","@media (max-width:781px)":{"gridTemplateColumns":"minmax(0,1fr)"}},"css":".gb-element-d1200300{align-items:center;column-gap:var(--wp--style--block-gap,1.5rem);display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);row-gap:var(--wp--style--block-gap,1.5rem)}@media (max-width:781px){.gb-element-d1200300{grid-template-columns:minmax(0,1fr)}}"} -->
+        <div class="gb-element-d1200300 c-404-layout pat-404-layout">
 
-            <!-- wp:column {"verticalAlignment":"center","width":"55%"} -->
-            <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:55%">
+            <!-- wp:generateblocks/element {"uniqueId":"d1200400","tagName":"div","className":"pat-404__col","styles":{"alignSelf":"center"},"css":".gb-element-d1200400{align-self:center}"} -->
+            <div class="gb-element-d1200400 pat-404__col">
 
                 <!-- wp:paragraph {"className":"c-404-eyebrow","style":{"typography":{"fontSize":"0.875rem","fontWeight":"700","textTransform":"uppercase","letterSpacing":"0.1em"},"color":{"text":"#818CF8"}}} -->
                 <p class="c-404-eyebrow" style="color:#818CF8;font-size:0.875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em">⚠ Error 404</p>
@@ -26,16 +26,16 @@
 
                 <!-- wp:search {"label":"Search","showLabel":false,"placeholder":"Search for content...","buttonText":"Search","buttonPosition":"button-inside","style":{"border":{"radius":"0.75rem"}},"className":"c-404-search"} /-->
 
-                <!-- wp:spacer {"height":"2rem"} -->
-                <div style="height:2rem" aria-hidden="true" class="wp-block-spacer"></div>
-                <!-- /wp:spacer -->
+                <!-- wp:generateblocks/element {"uniqueId":"d1200500","tagName":"div","htmlAttributes":{"aria-hidden":"true"},"className":"pat-404__spacer","styles":{"height":"2rem"},"css":".gb-element-d1200500{height:2rem}"} -->
+                <div aria-hidden="true" class="gb-element-d1200500 pat-404__spacer"></div>
+                <!-- /wp:generateblocks/element -->
 
                 <!-- wp:paragraph {"style":{"typography":{"fontSize":"0.875rem","fontWeight":"600"},"color":{"text":"#1F2937"},"spacing":{"margin":{"bottom":"var:preset|spacing|4"}}}} -->
                 <p style="color:#1F2937;margin-bottom:var(--wp--preset--spacing--4);font-size:0.875rem;font-weight:600">Quick Links:</p>
                 <!-- /wp:paragraph -->
 
-                <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|4"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
-                <div class="wp-block-group">
+                <!-- wp:generateblocks/element {"uniqueId":"d1200600","tagName":"div","className":"pat-404__row","styles":{"display":"flex","flexWrap":"wrap","alignItems":"center","columnGap":"var(--wp--preset--spacing--4)","rowGap":"var(--wp--preset--spacing--4)"},"css":".gb-element-d1200600{align-items:center;column-gap:var(--wp--preset--spacing--4);display:flex;flex-wrap:wrap;row-gap:var(--wp--preset--spacing--4)}"} -->
+                <div class="gb-element-d1200600 pat-404__row">
                     <!-- wp:home-link {"label":"🏠 Home","style":{"elements":{"link":{"color":{"text":"#4F46E5"}}}},"className":"c-404-link"} /-->
                     
                     <!-- wp:html -->
@@ -43,16 +43,16 @@
                     <!-- /wp:html -->
                     
                     <!-- wp:html -->
-                    <a href="/contact" class="c-404-link">💬 Contact</a>
+                    <a href="/contact/" class="c-404-link">💬 Contact</a>
                     <!-- /wp:html -->
                 </div>
-                <!-- /wp:group -->
+                <!-- /wp:generateblocks/element -->
 
             </div>
-            <!-- /wp:column -->
+            <!-- /wp:generateblocks/element -->
 
-            <!-- wp:column {"verticalAlignment":"center","width":"45%","className":"c-404-visual-col"} -->
-            <div class="wp-block-column is-vertically-aligned-center c-404-visual-col" style="flex-basis:45%">
+            <!-- wp:generateblocks/element {"uniqueId":"d1200700","tagName":"div","className":"c-404-visual-col pat-404-visual-col","styles":{"alignSelf":"center"},"css":".gb-element-d1200700{align-self:center}"} -->
+            <div class="gb-element-d1200700 c-404-visual-col pat-404-visual-col">
                 <!-- wp:html -->
                 <div class="c-404-visual">
                     <svg width="514" height="164" viewBox="0 0 514 164" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="c-404-svg">
@@ -95,15 +95,15 @@
                 </div>
                 <!-- /wp:html -->
             </div>
-            <!-- /wp:column -->
+            <!-- /wp:generateblocks/element -->
 
         </div>
-        <!-- /wp:columns -->
+        <!-- /wp:generateblocks/element -->
 
     </div>
-    <!-- /wp:group -->
+    <!-- /wp:generateblocks/element -->
 
 </main>
-<!-- /wp:group -->
+<!-- /wp:generateblocks/element -->
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer","className":"c-page-footer","lock":{"remove":true}} /-->

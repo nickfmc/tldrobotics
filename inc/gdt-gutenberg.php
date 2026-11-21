@@ -3,6 +3,8 @@
  * Block editor theme support and customizations.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 
 /**
  * Enqueue block editor customization script.
@@ -86,6 +88,13 @@ function launchpad_register_blocks() {
 	register_block_type( get_stylesheet_directory() . '/blocks/accordion/item/block.json' );
 	register_block_type( get_stylesheet_directory() . '/blocks/media-accordion/block.json' );
 	register_block_type( get_stylesheet_directory() . '/blocks/media-accordion/item/block.json' );
+
+	// Testimonials: the parent's editor script registers both parent and item.
+	register_block_type( get_stylesheet_directory() . '/blocks/testimonials/block.json' );
+	register_block_type( get_stylesheet_directory() . '/blocks/testimonials/item/block.json' );
+
+	register_block_type( get_stylesheet_directory() . '/blocks/image-card/block.json' );
+	register_block_type( get_stylesheet_directory() . '/blocks/logo-carousel/block.json' );
 }
 add_action( 'init', 'launchpad_register_blocks', 5 );
 
@@ -98,13 +107,16 @@ add_action( 'init', 'launchpad_register_blocks', 5 );
  * looks for an attachment with the same file name and falls back to the theme
  * copy when none has been uploaded. Icons, logos and decoration stay theme files.
  *
- * @param string $file File name inside img/home/, e.g. 'hero-standin.webp'.
+ * @param string $file File name inside img/home/, e.g. 'hero-standin.webp', or with another
+ *                     img/ folder in front, e.g. 'about/about-hero.webp'.
  * @return array { id: int (0 when not in the library), url: string }
  */
 function launchpad_pattern_image( $file ) {
 	static $resolved = array();
 
-	$file = basename( (string) $file );
+	$path = wp_normalize_path( (string) $file );
+	$dir  = false !== strpos( $path, '/' ) ? sanitize_key( dirname( $path ) ) : 'home';
+	$file = basename( $path );
 	if ( isset( $resolved[ $file ] ) ) {
 		return $resolved[ $file ];
 	}
@@ -136,7 +148,7 @@ function launchpad_pattern_image( $file ) {
 	$url = $id ? wp_get_attachment_url( $id ) : false;
 	if ( ! $url ) {
 		$id  = 0;
-		$url = get_theme_file_uri( 'img/home/' . $file );
+		$url = get_theme_file_uri( 'img/' . ( $dir ? $dir : 'home' ) . '/' . $file );
 	}
 
 	$resolved[ $file ] = array( 'id' => (int) $id, 'url' => $url );
@@ -182,3 +194,115 @@ function launchpad_pattern_image_block( $file, $args = array() ) {
 		$img
 	);
 }
+
+
+/**
+ * GenerateBlocks Media block markup for a pattern image that fills its container
+ * (the background of a hero or card). See launchpad_pattern_image().
+ *
+ * @param string $file      File name inside img/home/, or 'folder/file' for another img/ folder.
+ * @param string $unique_id The block's 8-character hex uniqueId.
+ * @param string $class     The block's pat- class.
+ * @param string $alt       Alt text; empty for a decorative background.
+ * @return string Serialized block markup.
+ */
+function launchpad_pattern_media_block( $file, $unique_id, $class, $alt = '' ) {
+	$image = launchpad_pattern_image( $file );
+	$id    = preg_replace( '/[^a-f0-9]/', '', (string) $unique_id );
+	$class = trim( $class . ( $image['id'] ? ' wp-image-' . $image['id'] : '' ) );
+
+	$attrs = array(
+		'uniqueId'       => $id,
+		'mediaId'        => $image['id'],
+		'tagName'        => 'img',
+		'htmlAttributes' => array(
+			'src' => esc_url( $image['url'] ),
+			'alt' => $alt,
+		),
+		'className'      => $class,
+		'styles'         => array(
+			'height'    => '100%',
+			'left'      => '0',
+			'objectFit' => 'cover',
+			'position'  => 'absolute',
+			'top'       => '0',
+			'width'     => '100%',
+		),
+		'css'            => ".gb-media-{$id}{height:100%;left:0;object-fit:cover;position:absolute;top:0;width:100%}",
+	);
+
+	return sprintf(
+		"<!-- wp:generateblocks/media %s -->\n<img class=\"%s\" src=\"%s\" alt=\"%s\"/>\n<!-- /wp:generateblocks/media -->",
+		wp_json_encode( $attrs, JSON_UNESCAPED_SLASHES ),
+		esc_attr( "gb-media-{$id} {$class}" ),
+		esc_url( $image['url'] ),
+		esc_attr( $alt )
+	);
+}
+
+
+/**
+ * GenerateBlocks Page Numbers prints numbers only. Add the class `has-prev-next`
+ * to the block to get Previous / Next links as well. Main-query loops only
+ * (a Query block with "Inherit query from template" on): it re-runs
+ * paginate_links() for the global query.
+ *
+ * @param string $html  Rendered block.
+ * @param array  $block Parsed block.
+ * @return string
+ */
+function launchpad_gb_page_numbers_prev_next( $html, $block ) {
+	if ( '' === trim( (string) $html ) || false === strpos( $block['attrs']['className'] ?? '', 'has-prev-next' ) ) {
+		return $html;
+	}
+
+	$links = paginate_links(
+		array(
+			'prev_text' => __( 'Previous', 'launchpad' ),
+			'next_text' => __( 'Next', 'launchpad' ),
+		)
+	);
+	if ( ! $links ) {
+		return $html;
+	}
+
+	return preg_replace_callback(
+		'#(<(nav|div|section)\b[^>]*>).*(</\2>)\s*$#s',
+		function ( $m ) use ( $links ) {
+			return $m[1] . $links . $m[3];
+		},
+		$html,
+		1
+	);
+}
+add_filter( 'render_block_generateblocks/query-page-numbers', 'launchpad_gb_page_numbers_prev_next', 10, 2 );
+
+/**
+ * Hero background video: whatever the editor's Video settings say, a video in
+ * a hero plays silently on a loop with no controls, and uses the hero's
+ * background image as its poster.
+ *
+ * @param string $html  Rendered block.
+ * @param array  $block Parsed block.
+ */
+function launchpad_hero_video_attributes( $html, $block ) {
+	if ( ! preg_match( '/pat-(home|about)-hero__video/', $block['attrs']['className'] ?? '' ) ) {
+		return $html;
+	}
+
+	$tags = new WP_HTML_Tag_Processor( $html );
+	if ( $tags->next_tag( 'video' ) ) {
+		$tags->remove_attribute( 'controls' );
+		$tags->set_attribute( 'autoplay', true );
+		$tags->set_attribute( 'loop', true );
+		$tags->set_attribute( 'muted', true );
+		$tags->set_attribute( 'playsinline', true );
+		$tags->set_attribute( 'preload', 'metadata' );
+		$tags->set_attribute( 'aria-hidden', 'true' );
+		$tags->set_attribute( 'tabindex', '-1' );
+		$tags->add_class( 'js-hero-video' );
+	}
+
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/video', 'launchpad_hero_video_attributes', 10, 2 );

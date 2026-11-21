@@ -3,6 +3,8 @@
  * Miscellaneous helper functions for working with pages and post hierarchies.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 
 /**
  * Determine if the current page is within a given page tree.

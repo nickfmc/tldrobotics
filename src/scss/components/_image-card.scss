@@ -1,0 +1,182 @@
+/* ==========================================================================
+   IMAGE CARD BLOCK (blocks/image-card)
+   Two faces in one grid cell:
+     - photo face: photo, eyebrow and a large title over a blue fade;
+     - reveal face: teal-to-blue gradient, cut-out image, eyebrow, title, text
+       and button. It fades in on hover or keyboard focus.
+   The faces cross-fade; nothing resizes or moves. The card is as tall as its
+   683:740 shape or the reveal face's content, whichever is taller.
+   Used for the homepage product cards (patterns/home-products.php).
+   ========================================================================== */
+@use "../_index" as *;
+@use "home" as *; // fluid()
+
+.c-image-card {
+  border: 2px solid var(--wp--preset--color--tld-black);
+  box-shadow: 0 1px 4px rgba(25, 33, 61, 0.08);
+  box-sizing: border-box;
+  color: var(--wp--preset--color--white);
+  display: grid;
+  overflow: hidden;
+  position: relative;
+
+  p { color: inherit; }
+
+  // Spacer in the faces' grid cell: the card is never shorter than 683:740,
+  // and both faces stretch to the card's full height when it grows.
+  &::before {
+    content: "";
+    grid-area: 1 / 1;
+    padding-top: 108.346%; // 740 / 683
+    pointer-events: none;
+  }
+}
+
+// Doubled class: outranks the section's generic `img { height: auto }`
+.c-image-card .c-image-card__bg {
+  height: 100%;
+  inset: 0;
+  max-width: none;
+  object-fit: cover;
+  position: absolute;
+  width: 100%;
+}
+
+// ── Photo face (default) ─────────────────────────────────────────────────────
+.c-image-card__face,
+.c-image-card__reveal {
+  grid-area: 1 / 1;
+  min-width: 0;
+  position: relative;
+  transition: opacity 300ms ease;
+  z-index: 1;
+}
+
+// Fills the card; its text sits at the foot
+.c-image-card__face {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+// Eyebrow and title each take their own line (in the editor too, where
+// RichText spans are inline by default).
+.c-image-card .c-image-card__face-title,
+.c-image-card .c-image-card__title {
+  color: var(--wp--preset--color--white);
+  display: block;
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
+
+  > .is-eyebrow,
+  > .c-eyebrow-heading__text { display: block; }
+
+  > .is-eyebrow { margin-bottom: 8px; }
+}
+
+// Heading3_B_40. The blue fade is the title's own background, so it always
+// reaches above the text however many lines the title runs to.
+.c-image-card .c-image-card__face-title {
+  background: linear-gradient(180deg, rgba(1, 79, 154, 0) 0%, var(--wp--preset--color--primary) 41.346%, var(--wp--preset--color--navy) 100%);
+  font-size: fluid(24, 40);
+  line-height: 1.25;
+  padding: fluid(70, 140) fluid(20, 40) fluid(20, 40);
+}
+
+// ── Reveal face (hover / focus) ──────────────────────────────────────────────
+.c-image-card__reveal {
+  background: linear-gradient(180deg, var(--wp--preset--color--secondary) 0%, var(--wp--preset--color--primary) 63.552%);
+  display: flex;
+  flex-direction: column;
+  gap: fluid(20, 32);
+  opacity: 0; // not visibility: the button stays tabbable so focus can reveal it
+  padding: fluid(24, 60);
+  z-index: 2;
+}
+
+// Product cut-out, top left, sitting on a soft shadow
+.c-image-card .c-image-card__cutout {
+  // A 73% x 252px box; each cut-out fits inside it, anchored bottom left
+  // (Figma: 412x212, 290x252 and 236x268 in a 563px column).
+  filter: drop-shadow(0 4px 8px rgba(0, 48, 87, 0.5));
+  flex: 0 0 auto;
+  height: fluid(130, 252);
+  max-width: none;
+  object-fit: contain;
+  object-position: left bottom;
+  width: 73%;
+}
+
+.c-image-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto; // text sits at the foot of the card
+}
+
+// Heading4_M_28, Teal 2 eyebrow
+.c-image-card .c-image-card__title {
+  --eyebrow-color: var(--wp--preset--color--teal-2);
+
+  font-size: fluid(22, 28);
+  line-height: 1.43;
+
+  > .is-eyebrow { margin-bottom: 12px; }
+}
+
+.c-image-card__more-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  > * { margin-block: 0; }
+}
+
+// Revealed: mouse hover, or keyboard focus on the card's button
+.c-image-card.has-reveal:hover,
+.c-image-card.has-reveal:focus-within {
+  .c-image-card__face { opacity: 0; }
+  .c-image-card__reveal { opacity: 1; }
+}
+
+// No hover on touch screens: show the reveal face from the start
+@media (hover: none) {
+  .c-image-card.has-reveal {
+    .c-image-card__face { opacity: 0; }
+    .c-image-card__reveal { opacity: 1; }
+  }
+}
+
+
+// ── Editor: the reveal face, always visible and editable ────────────────────
+// The photo shows through the gradient so both images can be seen and replaced.
+.c-image-card--editor {
+  min-height: fluid(420, 740);
+
+  &::before { content: none; }
+
+  .c-image-card__reveal {
+    background: linear-gradient(180deg, rgba(0, 147, 157, 0.75) 0%, rgba(1, 79, 154, 0.85) 63.552%);
+    opacity: 1;
+  }
+
+  // Empty photo: the upload placeholder fills the card behind the text
+  .c-image-card__placeholder {
+    inset: 0;
+    position: absolute;
+  }
+
+  // Empty cut-out: a dashed box with an upload button
+  .c-image-card__cutout-empty {
+    align-items: center;
+    align-self: flex-start;
+    border: 1px dashed rgba(255, 255, 255, 0.7);
+    display: flex;
+    min-height: fluid(90, 160);
+    padding: 16px 24px;
+
+    .components-button { color: var(--wp--preset--color--white); }
+  }
+}

@@ -1,0 +1,374 @@
+/* ==========================================================================
+   ABOUT PAGE (templates/page-about-us.html)
+   Figma "Wireframe_AboutV2", 2400px artboard. Built on the homepage system:
+   .c-brand shares .c-home's base type, colours and page grid (_home.scss);
+   fluid() reaches the design value at a 2400px viewport.
+   Patterns: patterns/about-*.php, assembled by patterns/page-about.php.
+   Containers are GenerateBlocks elements: their grid/flex layout and its
+   breakpoints live in the block's styles; this file holds type, colour,
+   spacing and decoration, keyed on the pat- classes.
+   Reused as-is: the Technology hero, feature band, split head and light News
+   (pat-tech-*), the contact module (pat-home-cta) and the Accordion block.
+   ========================================================================== */
+@use "../_index" as *;
+@use "home" as *;
+
+// ── Dark sections ────────────────────────────────────────────────────────────
+.pat-about-difference,
+.pat-about-team,
+.pat-about-faq {
+  background-color: var(--wp--preset--color--tld-black);
+  color: var(--wp--preset--color--white);
+  isolation: isolate;
+  overflow: clip;
+  position: relative;
+
+  h2, h3 { color: var(--wp--preset--color--white); }
+
+  // Decorative glow, set per section
+  &::before {
+    background-repeat: no-repeat;
+    background-size: contain;
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+  }
+}
+
+
+// ── Hero: headline / art panel, then photo / company intro ───────────────────
+// Layout and copy styles come from .pat-tech-hero (_technology.scss).
+.pat-about-hero .pat-tech-hero__copy--intro h1 { max-width: 13.7em; } // 899px at the 66px design size
+
+// Panel beside the headline: an autoplay video (core Video block) under two
+// overlays, the teal-to-blue wash (::before) and the circuit graphic (::after).
+// With no video set, the overlays sit on the dark section background.
+.pat-about-hero__art {
+  aspect-ratio: 1184 / 671;
+  overflow: hidden;
+  position: relative;
+
+  &::before {
+    background:
+      radial-gradient(ellipse 70% 90% at 100% 100%, rgba(1, 79, 154, 0.55) 0%, rgba(1, 79, 154, 0) 100%),
+      linear-gradient(90deg, rgba(0, 147, 157, 0.28) 0%, rgba(0, 48, 87, 0.5) 60%, rgba(19, 30, 41, 0.2) 100%);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+  }
+
+  &::after {
+    z-index: 2;
+    aspect-ratio: 1;
+    background: url("../img/home/deco-circuit-hero.svg") no-repeat center / contain;
+    content: "";
+    mix-blend-mode: color-dodge;
+    pointer-events: none;
+    position: absolute;
+    right: -18%;
+    top: -52%;
+    width: 100%;
+  }
+}
+
+.pat-about-hero__video:has(video) {
+  inset: 0;
+  margin: 0;
+  position: absolute;
+
+  video {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+}
+
+// No video yet: nothing to show on the front end
+.pat-about-hero__video:empty { display: none; }
+
+
+// ── What makes us different: split head, value cards, photo strip ────────────
+.pat-about-difference {
+  border-bottom: 1px solid var(--wp--preset--color--primary);
+  padding-block: fluid(56, 180);
+
+  &::before {
+    aspect-ratio: 1;
+    background-image: url("../img/home/deco-glow-benefits.svg");
+    right: 0;
+    top: 0;
+    transform: translate(3.52%, -2.09%) rotate(180deg);
+    width: fluid(420, 1128);
+  }
+}
+
+// Spacing between containers is padding, not margin: margins on these
+// containers did not show in the block editor canvas, padding does.
+.pat-about-difference .pat-about-difference__head { margin-bottom: 0; padding-bottom: fluid(32, 50); }
+
+.pat-about-value {
+  border: 2px solid var(--wp--preset--color--secondary);
+  box-shadow: 0 1px 4px rgba(25, 33, 61, 0.08);
+  padding: fluid(20, 40);
+}
+
+.pat-about-values__stack > .pat-about-value { flex: 1 1 auto; }
+
+.pat-about-value__icon {
+  flex: 0 0 auto;
+
+  img { width: fluid(64, 108); }
+}
+
+.c-brand .pat-about-value__title {
+  font-size: fluid(20, 22);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.545;
+}
+
+// Values list: uppercase words divided by teal rules
+.c-brand .pat-about-value__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 0;
+  list-style: none;
+  margin: fluid(12, 30) 0 0;
+  padding: 0;
+
+  // Doubled class: outranks the theme's content-list bullet and indent
+  &.pat-about-value__tags > li {
+    border-left: 2px solid var(--wp--preset--color--teal-2);
+    font-size: fluid(16, 20);
+    font-weight: 700;
+    line-height: 1.6;
+    margin: 0;
+    padding: 6px fluid(14, 28);
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    &::before { content: none; }
+  }
+}
+
+.pat-about-strip { padding-top: fluid(32, 76); }
+
+.pat-about-strip__photo img {
+  aspect-ratio: 685 / 392;
+  object-fit: cover;
+  width: 100%;
+}
+
+
+// ── Team ─────────────────────────────────────────────────────────────────────
+.pat-about-team {
+  padding-block: fluid(56, 160) fluid(56, 162);
+
+  &::before {
+    aspect-ratio: 1;
+    background-image: url("../img/home/deco-glow-products.svg");
+    left: 0;
+    top: 0;
+    transform: translate(-6.75%, -5.42%) scaleY(-1);
+    width: fluid(320, 897);
+  }
+
+  // World map, turned a quarter and set in the lower-left corner behind the
+  // intro column. Figma: 906 x 1418 box, 115px past the left edge.
+  &::after {
+    aspect-ratio: 1418.58 / 906.19;
+    background: url("../img/about/deco-map.svg") no-repeat center / 100% 100%;
+    bottom: 0;
+    content: "";
+    left: calc(#{fluid(40, 115)} * -1);
+    pointer-events: none;
+    position: absolute;
+    transform: translateY(100%) rotate(-90deg);
+    transform-origin: top left;
+    width: fluid(600, 1418);
+    z-index: -1;
+  }
+}
+
+.pat-about-team__intro .c-buttons { padding-top: 12px; }
+
+// Flip card. Front: portrait with name and role on a blue fade. Back: name,
+// LinkedIn link, role and bio on a teal-to-blue gradient. The card turns on
+// hover, on keyboard focus inside it, and on tap (.is-flipped, set by
+// src/js/modules/team-cards.js). A bio longer than the card scrolls inside it.
+.pat-about-member {
+  perspective: 1600px;
+  position: relative;
+}
+
+.pat-about-member__photo,
+.pat-about-member__body,
+.pat-about-member__back {
+  backface-visibility: hidden;
+  transition: transform 600ms ease;
+}
+
+.pat-about-member .pat-about-member__photo { margin: 0; }
+
+.pat-about-member__photo img {
+  aspect-ratio: 506 / 532;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+// Name and role sit on a blue fade over the foot of the photo
+.pat-about-member__body {
+  background: linear-gradient(180deg, rgba(1, 79, 154, 0) 0%, var(--wp--preset--color--primary) 47.115%, var(--wp--preset--color--navy) 100%);
+  bottom: 0;
+  left: 0;
+  padding: fluid(48, 86) fluid(14, 23) fluid(12, 20);
+  position: absolute;
+  right: 0;
+}
+
+.c-brand .pat-about-member__name {
+  color: var(--wp--preset--color--white);
+  font-family: var(--font-secondary);
+  font-size: fluid(18, 22);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.545;
+  margin: 0;
+}
+
+.c-brand .pat-about-member__role {
+  font-size: fluid(15, 20);
+  line-height: 1.6;
+  margin: 0;
+}
+
+// ── Back ─────────────────────────────────────────────────────────────────────
+.pat-about-member__back {
+  background: linear-gradient(0deg, var(--wp--preset--color--primary) 16.459%, var(--wp--preset--color--secondary) 99.626%);
+  color: var(--wp--preset--color--white);
+  display: flex;
+  flex-direction: column;
+  inset: 0;
+  justify-content: flex-end; // text sits at the foot, as in Figma
+  padding: fluid(18, 34) fluid(16, 40);
+  position: absolute;
+  transform: rotateY(-180deg);
+}
+
+.pat-about-member__back-name {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: fluid(10, 19);
+}
+
+// LinkedIn: 24px icon; the link text is for screen readers
+.pat-about-member__back .pat-about-member__linkedin {
+  background: url("../img/icons/linkedin-square-white.svg") no-repeat center / contain;
+  flex: 0 0 24px;
+  font-size: 0;
+  height: 24px;
+  overflow: hidden;
+  width: 24px;
+
+  &:focus-visible {
+    outline: 2px solid var(--wp--preset--color--white);
+    outline-offset: 2px;
+  }
+}
+
+.pat-about-member__back .pat-about-member__role { flex: 0 0 auto; }
+
+// Bio: takes the space left and scrolls when it runs longer
+.pat-about-member__bio {
+  flex: 0 1 auto;
+  margin-top: fluid(8, 18);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 6px;
+  scrollbar-color: rgba(255, 255, 255, 0.6) transparent;
+  scrollbar-width: thin;
+
+  &:focus-visible {
+    outline: 2px solid var(--wp--preset--color--white);
+    outline-offset: 2px;
+  }
+}
+
+.c-brand .pat-about-member__bio p {
+  font-size: fluid(14, 18);
+  line-height: 1.556;
+  margin: 0;
+
+  + p { margin-top: 0.75em; }
+}
+
+// ── Turned ───────────────────────────────────────────────────────────────────
+@mixin member-flipped {
+  .pat-about-member__photo,
+  .pat-about-member__body { transform: rotateY(180deg); }
+
+  .pat-about-member__back { transform: rotateY(0deg); }
+}
+
+.pat-about-member.is-flipped,
+.pat-about-member:focus-within { @include member-flipped; }
+
+@media (hover: hover) {
+  .pat-about-member:hover { @include member-flipped; }
+}
+
+
+// ── Light run: contact module + News ─────────────────────────────────────────
+// The module straddles dark above / light below, as on the Technology page.
+.c-about .pat-home-cta {
+  background: linear-gradient(180deg, var(--wp--preset--color--tld-black) 52%, transparent 52%);
+}
+
+.c-about .pat-home-cta .pat-home-cta__title { font-weight: 700; }
+
+
+// ── FAQ: intro panel + two accordions on dark ────────────────────────────────
+.pat-about-faq { padding-block: fluid(56, 131) fluid(56, 180); }
+
+.pat-about-faq__intro {
+  border: 2px solid var(--wp--preset--color--secondary);
+  padding: fluid(24, 45) fluid(20, 36);
+
+  .c-buttons { padding-top: 8px; }
+}
+
+.c-brand .pat-about-faq__title {
+  font-size: fluid(22, 28);
+  line-height: 1.43;
+}
+
+// Accordion type follows the 2400px artboard, as on the Technology page
+// Style guide: FAQ questions are Google Sans Bold 20/32
+.c-about .c-accordion .c-accordion__title { font-family: var(--font-primary); font-size: fluid(17, 20); font-weight: 700; letter-spacing: 0; line-height: 1.6; }
+
+.c-about .c-accordion__content {
+  font-size: fluid(15, 18);
+  line-height: 1.556;
+
+  p { font-size: inherit; line-height: inherit; }
+}
+
+
+// ── Small screens ────────────────────────────────────────────────────────────
+// Grid and flex collapses live in each element's GenerateBlocks styles (patterns/about-*.php).
+@media (width < $bp-xlarge) {
+  .pat-about-faq__intro { grid-column: 1 / -1; }
+}
+
+@media (width < $bp-large) {
+  .pat-about-hero__art { display: none; }
+
+  .pat-about-team::after { display: none; }
+}

@@ -27,6 +27,26 @@
 // ++ COMPONENTS TO IMPORT +++++++++++++++++++++++++++++++++
 @use "./scss/components/_buttons.scss";
 @use "./scss/components/_accordion.scss";
+@use "./scss/components/_testimonials.scss";
+@use "./scss/components/_image-card.scss";
+@use "./scss/components/_logo-carousel.scss";
+
+// Page and pattern components, so the canvas matches the front end. Keep this
+// list in step with site.scss: every partial that styles something editors can
+// see in a page, pattern or template belongs here too. (Site chrome that only
+// the PHP header renders — nav, mobile menu, search popup — is left out.)
+@use "./scss/components/_pills.scss";
+@use "./scss/components/_post-card.scss";
+@use "./scss/components/_wp-content.scss";
+@use "./scss/components/_footer.scss";
+@use "./scss/components/_news.scss";
+@use "./scss/components/_home.scss";
+@use "./scss/components/_technology.scss";
+@use "./scss/components/_product.scss";
+@use "./scss/components/_about.scss";
+@use "./scss/components/_gravity-forms.scss";
+@use "./scss/components/_contact.scss";
+@use "./scss/components/_404.scss" as *;
 
 
 // ++ UTILITIES +++++++++++++++++++++++++++++++++
@@ -117,4 +137,27 @@ body .wp-block-column {
 // sections stuck inside the gutter.
 .wp-block[data-align="full"], .is-style-alignfull, .alignfull {
 	max-width: none !important;
+}
+
+// Team flip cards (About): in the editor the back sits under the photo, flat,
+// so its name, LinkedIn link, role and bio can be edited.
+.pat-about-member {
+  .pat-about-member__photo,
+  .pat-about-member__body,
+  .pat-about-member__back { transform: none !important; }
+
+  .pat-about-member__back { position: static; }
+
+  .pat-about-member__body {
+    bottom: auto;
+    position: relative;
+  }
+
+  .pat-about-member__bio { overflow: visible; }
+}
+
+// About hero: the empty Video block stays reachable above the overlays
+.pat-about-hero__art .pat-about-hero__video {
+  position: relative;
+  z-index: 3;
 }

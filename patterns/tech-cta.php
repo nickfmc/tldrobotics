@@ -6,6 +6,8 @@
  * Inserter: no
  * Description: The homepage contact module (image, heading, text, two buttons) with the Technology page copy. Straddles the dark and light sections.
  */
+
+defined( 'ABSPATH' ) || exit;
 ?>
 <!-- wp:generateblocks/element {"uniqueId":"b0500100","tagName":"div","align":"full","className":"alignfull o-section o-section--flush pat-home-cta"} -->
 <div class="alignfull o-section o-section--flush pat-home-cta">
@@ -26,16 +28,16 @@
                 <!-- wp:paragraph -->
                 <p>Talk with our team about the vehicles you need to manage and how work gets assigned across your operation. We’ll show you how our ADS technology, including EZFleet, can support your specific site needs, and discuss integrations to the systems your team already uses.</p>
                 <!-- /wp:paragraph -->
-                <!-- wp:buttons -->
-                <div class="wp-block-buttons">
-                    <!-- wp:button {"className":"c-btn--white-blue"} -->
-                    <div class="wp-block-button c-btn--white-blue"><a class="wp-block-button__link wp-element-button" href="/contact/">Contact Us</a></div>
-                    <!-- /wp:button -->
-                    <!-- wp:button {"className":"c-btn--outline-light"} -->
-                    <div class="wp-block-button c-btn--outline-light"><a class="wp-block-button__link wp-element-button" href="#">Learn More</a></div>
-                    <!-- /wp:button -->
+                <!-- wp:generateblocks/element {"uniqueId":"e1500100","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-e1500100{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->
+                <div class="gb-element-e1500100 c-buttons pat-buttons">
+                    <!-- wp:generateblocks/text {"uniqueId":"e1500200","tagName":"a","htmlAttributes":{"href":"/contact/"},"className":"c-btn c-btn--white"} -->
+                    <a class="gb-text c-btn c-btn--white" href="/contact/">Contact Us</a>
+                    <!-- /wp:generateblocks/text -->
+                    <!-- wp:generateblocks/text {"uniqueId":"e1500300","tagName":"a","htmlAttributes":{"href":"#"},"className":"c-btn c-btn--outline-light"} -->
+                    <a class="gb-text c-btn c-btn--outline-light" href="#">Learn More</a>
+                    <!-- /wp:generateblocks/text -->
                 </div>
-                <!-- /wp:buttons -->
+                <!-- /wp:generateblocks/element -->
             </div>
             <!-- /wp:generateblocks/element -->
         </div>

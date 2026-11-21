@@ -3,11 +3,13 @@
  * Title: News — Card
  * Slug: launchpad/news-card
  * Inserter: no
- * Description: News card for query loops (image, category eyebrow, title, Read More). Must sit inside a post-template.
+ * Description: News card for query loops (image, category eyebrow, title, Read More). A GenerateBlocks Loop Item: insert it inside a Looper. Inlined in news-archive.php and single-news.html, because a pattern reference inside a Looper loses the post context.
  */
+
+defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"tagName":"article","className":"c-news-card","layout":{"type":"flex","orientation":"vertical","flexWrap":"nowrap"},"style":{"spacing":{"blockGap":"var:preset|spacing|3"}}} -->
-<article class="wp-block-group c-news-card">
+<!-- wp:generateblocks/loop-item {"uniqueId":"d0700100","tagName":"article","className":"c-news-card pat-news-card","styles":{"display":"flex","flexDirection":"column","rowGap":"8px"},"css":".gb-loop-item-d0700100{display:flex;flex-direction:column;row-gap:8px}"} -->
+<article class="gb-loop-item gb-loop-item-d0700100 c-news-card pat-news-card">
 
     <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","scale":"cover","sizeSlug":"large","className":"c-news-card__media"} /-->
 
@@ -18,4 +20,4 @@
     <!-- wp:read-more {"content":"Read More","className":"c-news-card__link"} /-->
 
 </article>
-<!-- /wp:group -->
+<!-- /wp:generateblocks/loop-item -->

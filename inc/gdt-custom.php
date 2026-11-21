@@ -4,6 +4,8 @@
  * Drop project-specific code here.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 
 /**
  * Set $content_width — used by some plugins (e.g. Stackable) to constrain media widths.

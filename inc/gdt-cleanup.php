@@ -3,6 +3,8 @@
  * Core theme setup: head cleanup, theme support, and initial hook registrations.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 
 /*------------------------------------*\
     SKIP LINKS
@@ -112,3 +114,16 @@ function launchpad_theme_support() {
 	add_theme_support( 'block-template-parts' );
 	add_theme_support( 'block-templates' );
 }
+
+
+/**
+ * Yoast SEO prints its own <title>. Core re-adds the block template title tag
+ * when the template is located (after Yoast removed it), which gave every page
+ * two <title> tags. Drop core's just before the head is printed.
+ */
+function launchpad_single_title_tag() {
+	if ( defined( 'WPSEO_VERSION' ) ) {
+		remove_action( 'wp_head', '_block_template_render_title_tag', 1 );
+	}
+}
+add_action( 'wp_head', 'launchpad_single_title_tag', 0 );

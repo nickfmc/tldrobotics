@@ -5,6 +5,8 @@
  * Categories: featured
  * Description: Full Technology (Autonomous Driving System) page: every section below, in design order. Only the News & Insights cards are dynamic.
  */
+
+defined( 'ABSPATH' ) || exit;
 ?>
 <!-- wp:generateblocks/element {"uniqueId":"b0000100","tagName":"div","align":"full","className":"alignfull c-brand c-tech pat-tech"} -->
 <div class="alignfull c-brand c-tech pat-tech">

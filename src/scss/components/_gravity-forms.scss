@@ -1,0 +1,209 @@
+/* ==========================================================================
+   GRAVITY FORMS
+   Figma style guide "05 · Navigation & forms". Forms use the plugin's Orbital
+   theme (Forms > Settings > Default Form Theme); this file re-points Orbital's
+   CSS variables at the brand, so every form matches without per-form
+   settings. Embed forms with the Gravity Forms block.
+
+   Surfaces: labels take the colour of their section. On a dark section add
+   the section to the "dark surface" list below so the submit button and error
+   text switch to their dark-surface versions.
+   ========================================================================== */
+@use "../_index" as *;
+
+// Gravity Forms prints its own variables in a <style> tag keyed on the form's
+// ID. :is() with an ID in it lifts these rules above that without needing to
+// know the ID, so one rule set covers every form.
+$gf: ".gform_wrapper.gform-theme--framework:is(#gf-specificity, .gform-theme):is(#gf-specificity, .gform_wrapper)";
+
+// ── Surface settings ─────────────────────────────────────────────────────────
+:root {
+  --form-error: #c02b0a;            // error text, on light surfaces
+  --form-error-border: #c02b0a;     // error field border (fields are always white)
+  --form-btn-bg: var(--wp--preset--color--primary);
+  --form-btn-bg-hover: var(--wp--preset--color--navy);
+  --form-btn-bg-active: var(--wp--preset--color--tld-black);
+  --form-btn-color: var(--wp--preset--color--white);
+  --form-btn-size: 36px;
+  --form-ring: var(--wp--preset--color--primary);
+}
+
+// Dark surfaces: reversed button (White / Navy), lighter error text, white ring
+.pat-contact-form,
+.is-style-form-dark,
+.has-tld-black-background-color,
+.has-navy-background-color {
+  --form-error: #ffb3a7;
+  --form-btn-bg: var(--wp--preset--color--white);
+  --form-btn-bg-hover: var(--wp--preset--color--teal-3);
+  --form-btn-bg-active: var(--wp--preset--color--teal-2);
+  --form-btn-color: var(--wp--preset--color--navy);
+  --form-btn-size: 36px;
+  --form-ring: var(--wp--preset--color--white);
+}
+
+#{$gf} {
+  // Layout: 20px between fields, 32px between columns, 12px label to field
+  --gf-form-gap-x: 32px;
+  --gf-form-gap-y: 20px;
+  --gf-field-gap-x: 32px;
+  --gf-field-gap-y: 20px;
+  --gf-label-space-primary: 12px;
+  --gf-form-footer-margin-y-start: 32px;
+
+  // Field: 56px high, square, White, hairline border and soft shadow
+  --gf-radius: 0;
+  --gf-ctrl-radius: 0;
+  --gf-ctrl-textarea-radius: 0;
+  --gf-ctrl-size: 56px;
+  --gf-ctrl-padding-x: 16px;
+  --gf-ctrl-bg-color: var(--wp--preset--color--white);
+  --gf-ctrl-bg-color-hover: var(--wp--preset--color--white);
+  --gf-ctrl-bg-color-focus: var(--wp--preset--color--white);
+  --gf-ctrl-bg-color-error: var(--wp--preset--color--white);
+  --gf-ctrl-bg-color-disabled: var(--wp--preset--color--mist);
+  --gf-ctrl-border-width: 1px;
+  --gf-ctrl-border-color: #f1f3f7;
+  --gf-ctrl-shadow: 0 1px 4px rgba(25, 33, 61, 0.08);
+
+  // Field text: Google Sans 16/26; placeholder #B4B9C9
+  --gf-ctrl-color: var(--wp--preset--color--tld-black);
+  --gf-ctrl-color-hover: var(--wp--preset--color--tld-black);
+  --gf-ctrl-color-focus: var(--wp--preset--color--tld-black);
+  --gf-ctrl-color-error: var(--wp--preset--color--tld-black);
+  --gf-ctrl-font-family: var(--font-primary);
+  --gf-ctrl-font-size: 16px;
+  --gf-ctrl-line-height: 1.625;
+  --gf-ctrl-placeholder-color: #b4b9c9;
+  --gf-ctrl-placeholder-font-family: var(--font-primary);
+  --gf-ctrl-placeholder-font-size: 16px;
+  --gf-ctrl-placeholder-opacity: 1;
+
+  // Message area: 92px, 16px padding
+  --gf-ctrl-textarea-height: 92px;
+  --gf-ctrl-textarea-padding-y: 16px;
+  --gf-ctrl-textarea-line-height: 1.625;
+
+  // States (the style guide leaves these open; brand colours, never colour alone)
+  --gf-ctrl-border-color-hover: var(--wp--preset--color--teal-2);
+  --gf-ctrl-border-color-focus: var(--wp--preset--color--secondary);
+  --gf-ctrl-outline-color-focus: var(--form-ring);
+  --gf-ctrl-outline-width-focus: 2px;
+  --gf-ctrl-outline-offset: 2px;
+  --gf-ctrl-border-color-error: var(--form-error-border);
+  --gf-ctrl-border-color-disabled: var(--wp--preset--color--gray);
+  --gf-ctrl-color-disabled: #6b7280;
+  --gf-ctrl-transition: border-color 180ms ease, box-shadow 180ms ease;
+  --gf-ctrl-accent-color: var(--wp--preset--color--primary);
+
+  // Label: Space Grotesk Regular 22/34, in the section's text colour
+  --gf-ctrl-label-color-primary: inherit;
+  --gf-ctrl-label-font-family-primary: var(--font-secondary);
+  --gf-ctrl-label-font-size-primary: clamp(18px, 0.917vw, 22px);
+  --gf-ctrl-label-font-weight-primary: 400;
+  --gf-ctrl-label-line-height-primary: 1.545;
+  --gf-ctrl-label-letter-spacing-primary: 0;
+
+  // Required asterisk: same size and colour as the label
+  --gf-ctrl-label-color-req: inherit;
+  --gf-ctrl-label-font-family-req: var(--font-secondary);
+  --gf-ctrl-label-font-size-req: inherit;
+  --gf-ctrl-label-font-weight-req: 400;
+
+  // Sub-labels, choice labels and descriptions
+  --gf-ctrl-label-color-secondary: inherit;
+  --gf-ctrl-label-color-tertiary: inherit;
+  --gf-ctrl-label-font-family-secondary: var(--font-primary);
+  --gf-ctrl-label-font-family-tertiary: var(--font-primary);
+  --gf-ctrl-label-font-size-secondary: 16px;
+  --gf-ctrl-desc-color: inherit;
+  --gf-ctrl-desc-font-family: var(--font-primary);
+  --gf-ctrl-desc-font-size: 14px;
+
+  // Inline error text
+  --gf-ctrl-desc-color-error: var(--form-error);
+  --gf-ctrl-desc-font-family-error: var(--font-primary);
+  --gf-ctrl-desc-font-size-error: 14px;
+  --gf-ctrl-desc-font-weight-error: 700;
+
+  // Error summary above the form: white panel, so it reads on any surface
+  --gf-form-validation-bg-color: var(--wp--preset--color--white);
+  --gf-form-validation-border-color: var(--form-error-border);
+  --gf-form-validation-border-width: 2px;
+  --gf-form-validation-radius: 0;
+  --gf-form-validation-color: var(--wp--preset--color--tld-black);
+  --gf-form-validation-heading-color: var(--form-error-border);
+  --gf-form-validation-heading-font-family: var(--font-primary);
+  --gf-form-validation-summary-color: var(--wp--preset--color--tld-black);
+  --gf-form-validation-summary-font-family: var(--font-primary);
+  --gf-form-validation-font-family: var(--font-primary);
+
+  // Submit: the brand pill (Primary on light, Reversed on dark surfaces)
+  --gf-ctrl-btn-font-family: var(--font-primary);
+  --gf-ctrl-btn-font-size: 16px;
+  --gf-ctrl-btn-font-weight: 500;
+  --gf-ctrl-btn-line-height: 1.25;
+  --gf-ctrl-btn-letter-spacing: 0;
+  --gf-ctrl-btn-text-transform: none;
+  --gf-ctrl-btn-radius: 30px;
+  --gf-ctrl-btn-size: var(--form-btn-size);
+  --gf-ctrl-btn-padding-x: 24px;
+  --gf-ctrl-btn-padding-y: 5px;
+  --gf-ctrl-btn-shadow: none;
+  --gf-ctrl-btn-shadow-hover: none;
+  --gf-ctrl-btn-shadow-focus: none;
+  --gf-ctrl-btn-opacity-disabled: 0.4;
+  --gf-ctrl-btn-border-width-primary: 2px;
+  --gf-ctrl-btn-bg-color-primary: var(--form-btn-bg);
+  --gf-ctrl-btn-bg-color-hover-primary: var(--form-btn-bg-hover);
+  --gf-ctrl-btn-bg-color-focus-primary: var(--form-btn-bg);
+  --gf-ctrl-btn-bg-color-disabled-primary: var(--form-btn-bg);
+  --gf-ctrl-btn-border-color-primary: transparent;
+  --gf-ctrl-btn-border-color-hover-primary: transparent;
+  --gf-ctrl-btn-border-color-focus-primary: transparent;
+  --gf-ctrl-btn-border-color-disabled-primary: transparent;
+  --gf-ctrl-btn-color-primary: var(--form-btn-color);
+  --gf-ctrl-btn-color-hover-primary: var(--form-btn-color);
+  --gf-ctrl-btn-color-focus-primary: var(--form-btn-color);
+  --gf-ctrl-btn-color-disabled-primary: var(--form-btn-color);
+
+  color: inherit;
+  font-family: var(--font-primary);
+}
+
+// Pieces Orbital does not expose as variables
+#{$gf} {
+  .gform_button:active { background-color: var(--form-btn-bg-active); }
+
+  .gform_button:focus-visible {
+    outline: 2px solid var(--form-ring) !important;
+    outline-offset: 2px;
+  }
+
+  // Fields: the ring sits outside the border, as on buttons
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--form-ring) !important;
+    outline-offset: 2px;
+  }
+
+  textarea { min-height: 92px; }
+}
+
+// Confirmation shown in place of the form after a successful submission
+.gform_confirmation_message {
+  border-left: 2px solid var(--wp--preset--color--secondary);
+  font-family: var(--font-secondary);
+  font-size: clamp(18px, 0.917vw, 22px);
+  line-height: 1.545;
+  padding-left: 20px;
+}
+
+// "* indicates required fields" note above the form
+.gform_wrapper .gform_required_legend {
+  color: inherit;
+  font-size: 14px;
+
+  .gfield_required { color: inherit; }
+}

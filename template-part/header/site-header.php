@@ -9,6 +9,8 @@
  * The <header> is the edge-to-edge flex row itself — no inner wrapper. Skip
  * links are output on wp_body_open by inc/gdt-cleanup.php.
  */
+
+defined( 'ABSPATH' ) || exit;
 ?>
 <header id="c-page-header" class="c-page-header" role="banner" itemscope itemtype="https://schema.org/WPHeader">
 	<?php get_template_part( 'template-part/header/logo' ); ?>

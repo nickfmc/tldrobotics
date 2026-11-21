@@ -1,0 +1,34 @@
+/* ==========================================================================
+   HEADING SCALE
+   Figma style guide "02 · Typography" (saved text styles). Sizes reach the
+   design value at the 2400px artboard, like fluid() in components/_home.scss.
+   Keep in step with settings.typography.fontSizes and styles.elements in
+   theme.json.
+
+   Used for the h1-h6 tags and for the "H1 Style" - "H6 Style" block styles
+   (.is-style-h{n}-style), which give a heading the look of another level
+   while its tag stays semantically correct.
+   ========================================================================== */
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+
+//   level: (min px, max px, weight, line-height, letter-spacing)
+$heading-scale: (
+  1: (36, 66, 500, 1.06, 0),         // Heading1_M_66  66/70
+  2: (32, 54, 500, 1.22, -0.01em),   // Heading2_M_54  54/66
+  3: (28, 40, 500, 1.25, -0.01em),   // Heading3_B_40  40/50 (resolves to Medium)
+  4: (22, 28, 500, 1.43, -0.01em),   // Heading4_M_28  28/40
+  5: (18, 22, 400, 1.545, 0),        // Heading5_M_22  22/34 (resolves to Regular)
+  6: (16, 20, 700, 1.6, 0),          // Subhead_20_B   20/32, Google Sans
+);
+
+@mixin heading-level($level) {
+  $v: map.get($heading-scale, $level);
+
+  font-family: if($level == 6, var(--font-primary), var(--font-secondary));
+  font-size: clamp(#{list.nth($v, 1)}px, #{math.div(list.nth($v, 2), 24)}vw, #{list.nth($v, 2)}px);
+  font-weight: list.nth($v, 3);
+  letter-spacing: list.nth($v, 5);
+  line-height: list.nth($v, 4);
+}

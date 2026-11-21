@@ -10,6 +10,10 @@ import { initMobileMenu }         from './modules/mobile-menu.js';
 import { initSearchPopup }        from './modules/search-popup.js';
 import { initDropdownMenu }       from './modules/dropdown-menu.js';
 import { initTestimonials }       from './modules/testimonials.js';
+import { initHeroVideo }          from './modules/hero-video.js';
+import { initTeamCards }          from './modules/team-cards.js';
+import { initBarReveal }          from './modules/bar-reveal.js';
+import { initLogoCarousels }      from './modules/logo-carousel.js';
 import { initAccordions }         from './modules/accordion.js';
 
 document.addEventListener( 'DOMContentLoaded', () => {
@@ -31,6 +35,10 @@ document.addEventListener( 'DOMContentLoaded', () => {
 
 	// Homepage
 	initTestimonials();
+	initHeroVideo();
+	initTeamCards();
+	initBarReveal();
+	initLogoCarousels();
 
 	// Accordion blocks
 	initAccordions();

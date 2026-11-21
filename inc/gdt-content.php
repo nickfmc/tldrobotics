@@ -3,6 +3,8 @@
  * Content-related functions: excerpts, title cropping, embeds, sidebars, body classes.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 
 /*------------------------------------*\
     EXCERPTS
@@ -28,7 +30,7 @@ add_filter( 'excerpt_length', 'launchpad_excerpt_length', 999 );
 function launchpad_excerpt_more( $more ) {
 	global $post;
 	if ( $post ) {
-		return '...  <a class="excerpt-read-more" href="' . get_permalink( $post->ID ) . '" title="Read ' . get_the_title( $post->ID ) . '"><span>Read more &raquo;</span></a>';
+		return '...  <a class="excerpt-read-more" href="' . esc_url( get_permalink( $post->ID ) ) . '" title="' . esc_attr( 'Read ' . wp_strip_all_tags( get_the_title( $post->ID ) ) ) . '"><span>Read more &raquo;</span></a>';
 	}
 	return $more;
 }

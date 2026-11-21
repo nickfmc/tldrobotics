@@ -20,5 +20,8 @@ module.exports = {
 		'eyebrow-heading': path.resolve( __dirname, 'blocks/eyebrow-heading/index.js' ),
 		'accordion':       path.resolve( __dirname, 'blocks/accordion/index.js' ),
 		'media-accordion': path.resolve( __dirname, 'blocks/media-accordion/index.js' ),
+		'testimonials':    path.resolve( __dirname, 'blocks/testimonials/index.js' ),
+		'image-card':      path.resolve( __dirname, 'blocks/image-card/index.js' ),
+		'logo-carousel':   path.resolve( __dirname, 'blocks/logo-carousel/index.js' ),
 	},
 };

@@ -6,6 +6,8 @@
  * Inserter: no
  * Description: Gradient contact module with image, heading, text and two buttons. Straddles the light and dark sections.
  */
+
+defined( 'ABSPATH' ) || exit;
 ?>
 <!-- wp:generateblocks/element {"uniqueId":"a0800100","tagName":"div","align":"full","className":"alignfull o-section o-section--flush pat-home-cta"} -->
 <div class="alignfull o-section o-section--flush pat-home-cta">
@@ -18,24 +20,24 @@
         <!-- wp:generateblocks/element {"uniqueId":"a0800300","tagName":"div","className":"pat-home-cta__body","styles":{"display":"flex","flexDirection":"column","rowGap":"12px"},"css":".gb-element-a0800300{display:flex;flex-direction:column;row-gap:12px}"} -->
         <div class="gb-element-a0800300 pat-home-cta__body">
             <!-- wp:heading {"level":2,"className":"pat-home-cta__title"} -->
-            <h2 class="wp-block-heading pat-home-cta__title">Contact Module up to 40 heading lorem ipsum</h2>
+            <h2 class="wp-block-heading pat-home-cta__title">Contact Us</h2>
             <!-- /wp:heading -->
 
             <!-- wp:generateblocks/element {"uniqueId":"a0800400","tagName":"div","className":"pat-home-cta__row","styles":{"display":"flex","alignItems":"center","columnGap":"clamp(20px,2.5vw,60px)","rowGap":"clamp(20px,2.5vw,60px)","@media (max-width:991px)":{"alignItems":"flex-start","flexDirection":"column"}},"css":".gb-element-a0800400{align-items:center;column-gap:clamp(20px,2.5vw,60px);display:flex;row-gap:clamp(20px,2.5vw,60px)}@media (max-width:991px){.gb-element-a0800400{align-items:flex-start;flex-direction:column}}"} -->
             <div class="gb-element-a0800400 pat-home-cta__row">
                 <!-- wp:paragraph -->
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit massa aliquam. Pellentesque sit amet sapien fringilla mattis ligula consecteture ultrices. Quisque sagittis orci ut diam condimentum.</p>
+                <p>Discover how autonomous operations can unlock new opportunities for your operation. Talk with our team about your site, your goals, and the fastest path to measurable value.</p>
                 <!-- /wp:paragraph -->
-                <!-- wp:buttons -->
-                <div class="wp-block-buttons">
-                    <!-- wp:button {"className":"c-btn--white-blue"} -->
-                    <div class="wp-block-button c-btn--white-blue"><a class="wp-block-button__link wp-element-button" href="/contact/">Get in Touch</a></div>
-                    <!-- /wp:button -->
-                    <!-- wp:button {"className":"c-btn--outline-light"} -->
-                    <div class="wp-block-button c-btn--outline-light"><a class="wp-block-button__link wp-element-button" href="/about-us/">Learn More</a></div>
-                    <!-- /wp:button -->
+                <!-- wp:generateblocks/element {"uniqueId":"e0900100","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-e0900100{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->
+                <div class="gb-element-e0900100 c-buttons pat-buttons">
+                    <!-- wp:generateblocks/text {"uniqueId":"e0900200","tagName":"a","htmlAttributes":{"href":"/contact/"},"className":"c-btn c-btn--white"} -->
+                    <a class="gb-text c-btn c-btn--white" href="/contact/">Get in Touch</a>
+                    <!-- /wp:generateblocks/text -->
+                    <!-- wp:generateblocks/text {"uniqueId":"e0900300","tagName":"a","htmlAttributes":{"href":"/about-us/"},"className":"c-btn c-btn--outline-light"} -->
+                    <a class="gb-text c-btn c-btn--outline-light" href="/about-us/">Learn More</a>
+                    <!-- /wp:generateblocks/text -->
                 </div>
-                <!-- /wp:buttons -->
+                <!-- /wp:generateblocks/element -->
             </div>
             <!-- /wp:generateblocks/element -->
         </div>

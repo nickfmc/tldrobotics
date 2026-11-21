@@ -12,7 +12,6 @@
 // @import "../node_modules/aos/dist/aos.css";
 
 // @import "../node_modules/magnific-popup/dist/magnific-popup.css"; // removed — package deprecated
-// @import "../node_modules/swiper/swiper-bundle.min.css"; 
 // @import "../node_modules/slick-carousel/slick/slick.css";
 
 
@@ -54,7 +53,15 @@
 @use "./scss/components/_news.scss";
 @use "./scss/components/_home.scss";
 @use "./scss/components/_technology.scss";
+@use "./scss/components/_product.scss";
+@use "./scss/components/_about.scss";
+@use "./scss/components/_gravity-forms.scss";
+@use "./scss/components/_contact.scss";
+@use "./scss/components/_bar-reveal.scss";
 @use "./scss/components/_accordion.scss";
+@use "./scss/components/_testimonials.scss";
+@use "./scss/components/_image-card.scss";
+@use "./scss/components/_logo-carousel.scss";
 @use "./scss/components/_post-navi.scss";
 @use "./scss/components/_wp-content.scss";
 @use "./scss/components/_404.scss" as *;

@@ -1,0 +1,198 @@
+/* ==========================================================================
+   PRODUCT PAGES: EZTOW (templates/page-autonomous-tow-tractor.html)
+   Figma "Wireframe_EZTowV2", 2400px artboard. A product page is the
+   Technology page (_technology.scss, .c-tech) with a few sections of its own;
+   this file holds only what differs, keyed on pat-product- classes so the
+   next product page can reuse it.
+   Patterns: patterns/eztow-*.php, assembled by patterns/page-eztow.php.
+   Reused as-is: the Technology hero, feature band, split head, benefits and
+   spec grid (pat-tech-*), the contact module (pat-home-cta), testimonials,
+   the two-up promo and the Accordion blocks.
+   ========================================================================== */
+@use "../_index" as *;
+@use "home" as *;
+
+// ── Dark sections of this page's own ─────────────────────────────────────────
+.pat-product-video,
+.pat-product-faq {
+  background-color: var(--wp--preset--color--tld-black);
+  color: var(--wp--preset--color--white);
+  isolation: isolate;
+  overflow: clip;
+  position: relative;
+
+  h2, h3 { color: var(--wp--preset--color--white); }
+
+  // Decorative glow, set per section
+  &::before {
+    background-repeat: no-repeat;
+    background-size: contain;
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+  }
+}
+
+// ── Hero: page heading only, sitting at the foot of its column ───────────────
+.pat-product-hero .pat-tech-hero__copy--intro { padding-bottom: fluid(40, 98); }
+
+// ── Video: split head + wide video ───────────────────────────────────────────
+.pat-product-video { padding-block: fluid(56, 180); }
+
+// Section content sits inset from the page column (1772px of 2120px)
+.pat-product-video > * {
+  margin-inline: auto;
+  max-width: 1772px;
+  width: 100%;
+}
+
+.pat-product-video .pat-tech-split-head { padding-bottom: fluid(32, 60); }
+
+.pat-product-video__player {
+  aspect-ratio: 1772 / 950;
+  margin-block: 0;
+
+  video {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  // No file chosen yet: an outlined slot holds the video's place
+  &:empty {
+    background: rgba(0, 147, 157, 0.12);
+    border: 2px solid var(--wp--preset--color--secondary);
+  }
+}
+
+// ── Benefits: centred head above the media accordion ─────────────────────────
+.pat-product-benefits {
+  border-top: 1px solid var(--wp--preset--color--primary);
+
+  // Glow on the left here, reaching up behind the video section's foot
+  &::before {
+    left: 0;
+    right: auto;
+    transform: translate(-3.52%, -40%);
+  }
+}
+
+.pat-product-center-head {
+  max-width: 1099px;
+  padding-bottom: fluid(32, 66);
+}
+
+// The accordion image is a product cut-out on a light panel
+.pat-product-benefits .c-media-accordion__media {
+  background: #f0f4fa;
+
+  img {
+    box-sizing: border-box;
+    object-fit: contain;
+    padding: fluid(16, 48);
+  }
+}
+
+// ── Specifications: solid lead card, white titles, safety note under the grid ─
+.pat-product-specs {
+  .pat-tech-spec { border: 2px solid var(--wp--preset--color--secondary); }
+
+  .pat-tech-spec--feature { background: var(--wp--preset--color--secondary); }
+}
+
+.c-brand .pat-product-specs .pat-tech-spec__title { color: var(--wp--preset--color--white); }
+
+.c-brand .pat-product-specs .pat-tech-spec--feature .pat-tech-spec__title {
+  font-size: fluid(16, 22);
+  letter-spacing: 0;
+  line-height: 1.545;
+}
+
+.pat-product-specs__safety { padding-top: fluid(8, 13); }
+
+.c-brand .pat-product-specs__safety-title {
+  font-size: fluid(26, 40);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+// ── Use cases: split head + two white cards, on the light run ────────────────
+.pat-product-cases {
+  --eyebrow-color: var(--wp--preset--color--primary);
+
+  border-bottom: 1px solid var(--wp--preset--color--primary);
+  color: var(--wp--preset--color--tld-black);
+  padding-block: fluid(56, 186) fluid(56, 166);
+
+  h2, h3 { color: var(--wp--preset--color--navy); }
+
+  .pat-tech-split-head { padding-bottom: fluid(32, 63); }
+
+  // The square above the intro copy is TLD Blue on light
+  .pat-tech-split-head__lede::before { background: var(--wp--preset--color--primary); }
+}
+
+.pat-product-case {
+  background: var(--wp--preset--color--white);
+  padding: fluid(20, 55) fluid(20, 53);
+}
+
+.pat-product-case__media {
+  margin: 0;
+
+  img {
+    aspect-ratio: 455 / 360;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+}
+
+.c-brand .pat-product-case__title {
+  font-size: fluid(20, 28);
+  letter-spacing: -0.01em;
+  line-height: 1.43;
+}
+
+// The use cases close with their own rule; testimonials add none.
+.c-product .pat-home-testimonials { border-top: 0; }
+
+// ── FAQ: intro panel + two accordions on dark ────────────────────────────────
+.pat-product-faq {
+  border-top: 1px solid var(--wp--preset--color--primary);
+  padding-block: fluid(56, 140) fluid(56, 180);
+
+  &::before {
+    aspect-ratio: 1;
+    background-image: url("../img/home/deco-glow-products.svg");
+    left: 0;
+    top: 0;
+    transform: translate(-30%, -30%);
+    width: fluid(280, 696);
+  }
+}
+
+.pat-product-faq__intro {
+  border: 2px solid var(--wp--preset--color--secondary);
+  padding: fluid(24, 45) fluid(20, 36);
+
+  .c-buttons { padding-top: 16px; }
+}
+
+.c-brand .pat-product-faq__title {
+  font-size: fluid(22, 28);
+  line-height: 1.43;
+}
+
+.pat-product-faq .c-accordion__content :is(ol, ul) {
+  margin-block: 8px;
+  padding-left: 1.4em;
+}
+
+// ── Small screens ────────────────────────────────────────────────────────────
+// Grid and flex collapses live in each element's GenerateBlocks styles (patterns/eztow-*.php).
+@media (width < $bp-xlarge) {
+  .pat-product-faq__intro { grid-column: 1 / -1; }
+}

@@ -48,7 +48,7 @@ Widths come from `theme.json` (`settings.layout`) through WP's generated CSS var
 
 ## `.o-section`: the section primitive
 
-Put it on **one** element (GenerateBlocks Element or core Group) set to **Full width**:
+Put it on **one** GenerateBlocks Element set to **Full width** (core Groups are not used for layout in this theme, see `patterns.md` §2):
 
 ```html
 <!-- wp:generateblocks/element {"uniqueId":"…","tagName":"section","align":"full","className":"alignfull o-section pat-stats"} -->

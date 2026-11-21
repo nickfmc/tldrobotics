@@ -7,11 +7,13 @@
  * Description: Dark band with intro copy, two buttons and four headline stats.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $stats = array(
-	array( '50,000+', 'autonomous missions' ),
-	array( '10+', 'Countries' ),
+	array( '250,000+', 'autonomous missions' ),
+	array( '95%', 'mission success' ),
+	array( '3 Weeks', 'from vehicle delivery to Level 4 operations' ),
 	array( '35+', 'active sites' ),
-	array( '75 YEARS', 'of TLD manufacturing' ),
 );
 ?>
 <!-- wp:generateblocks/element {"uniqueId":"a0200100","tagName":"div","align":"full","className":"alignfull o-section pat-home-intro"} -->
@@ -23,27 +25,27 @@ $stats = array(
         <!-- wp:generateblocks/element {"uniqueId":"a0200300","tagName":"div","className":"pat-home-intro__copy","styles":{"display":"flex","flexDirection":"column","rowGap":"16px"},"css":".gb-element-a0200300{display:flex;flex-direction:column;row-gap:16px}"} -->
         <div class="gb-element-a0200300 pat-home-intro__copy">
             <!-- wp:heading -->
-            <h2 class="wp-block-heading">40 Name congue mollis heading</h2>
+            <h2 class="wp-block-heading">Expect More From Every Mission</h2>
             <!-- /wp:heading -->
 
             <!-- wp:paragraph {"className":"is-style-subhead"} -->
-            <p class="is-style-subhead">230 Sed varius aliquet dui, non laoreet mi pharetra vitae. Lorem etore est sodales, auctor nisl et efficitur massa integ molestie. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mialiquam in hendrerit urna.</p>
+            <p class="is-style-subhead">TLD Robotics provides autonomous material handing systems for airports and industrial sites, leveraging fully driverless vehicle technology across complete routes — indoors and out. Backed by 75 years of ground support or airport experience and counting, it’s no wonder organizations worldwide trust our solutions to automate material movement safely, reliably, and at scale.</p>
             <!-- /wp:paragraph -->
 
-            <!-- wp:buttons -->
-            <div class="wp-block-buttons">
-                <!-- wp:button {"className":"c-btn--white"} -->
-                <div class="wp-block-button c-btn--white"><a class="wp-block-button__link wp-element-button" href="#">Button CTA</a></div>
-                <!-- /wp:button -->
-                <!-- wp:button {"className":"c-btn--outline-light"} -->
-                <div class="wp-block-button c-btn--outline-light"><a class="wp-block-button__link wp-element-button" href="#">Button CTA</a></div>
-                <!-- /wp:button -->
+            <!-- wp:generateblocks/element {"uniqueId":"e1000100","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-e1000100{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->
+            <div class="gb-element-e1000100 c-buttons pat-buttons">
+                <!-- wp:generateblocks/text {"uniqueId":"e1000200","tagName":"a","htmlAttributes":{"href":"/contact/"},"className":"c-btn c-btn--white"} -->
+                <a class="gb-text c-btn c-btn--white" href="/contact/">Get in Touch</a>
+                <!-- /wp:generateblocks/text -->
+                <!-- wp:generateblocks/text {"uniqueId":"e1000300","tagName":"a","htmlAttributes":{"href":"/about-us/"},"className":"c-btn c-btn--outline-light"} -->
+                <a class="gb-text c-btn c-btn--outline-light" href="/about-us/">Learn More</a>
+                <!-- /wp:generateblocks/text -->
             </div>
-            <!-- /wp:buttons -->
+            <!-- /wp:generateblocks/element -->
         </div>
         <!-- /wp:generateblocks/element -->
 
-        <!-- wp:generateblocks/element {"uniqueId":"a0200400","tagName":"div","className":"pat-home-intro__stats","styles":{"display":"flex","flexWrap":"wrap","columnGap":"clamp(24px,3.333vw,80px)","rowGap":"clamp(24px,3.333vw,80px)","justifyContent":"space-between"},"css":".gb-element-a0200400{column-gap:clamp(24px,3.333vw,80px);display:flex;flex-wrap:wrap;justify-content:space-between;row-gap:clamp(24px,3.333vw,80px)}"} -->
+        <!-- wp:generateblocks/element {"uniqueId":"a0200400","tagName":"div","className":"pat-home-intro__stats","styles":{"display":"grid","gridTemplateColumns":"minmax(0,348fr) minmax(0,176fr) minmax(0,305fr) minmax(0,214fr)","columnGap":"clamp(24px,3.333vw,80px)","rowGap":"clamp(24px,3.333vw,80px)","alignItems":"start","@media (max-width:991px)":{"gridTemplateColumns":"repeat(2,minmax(0,1fr))"}},"css":".gb-element-a0200400{align-items:start;column-gap:clamp(24px,3.333vw,80px);display:grid;grid-template-columns:minmax(0,348fr) minmax(0,176fr) minmax(0,305fr) minmax(0,214fr);row-gap:clamp(24px,3.333vw,80px)}@media (max-width:991px){.gb-element-a0200400{grid-template-columns:repeat(2,minmax(0,1fr))}}"} -->
         <div class="gb-element-a0200400 pat-home-intro__stats">
             <?php foreach ( $stats as $stat ) : ?>
             <?php $gb = sprintf( 'a02005%02x', $n5 = ( $n5 ?? 0 ) + 1 ); ?>

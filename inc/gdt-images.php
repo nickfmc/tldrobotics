@@ -3,6 +3,8 @@
  * Image sizes and responsive image helper.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 
 // Default thumbnail size.
 set_post_thumbnail_size( 150, 150, true );

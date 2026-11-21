@@ -80,7 +80,7 @@ container** — do not add one.
 
 - `"align":"full"` / `alignfull` — the section breaks out of post-content to the viewport edges (WP root-padding-aware alignment; no `100vw` tricks).
 - `o-section` — turns the element into the named-line page grid (`src/scss/objects/_wrapper.scss`) and adds `padding-block: var(--section-space)`. Direct children land in the content track automatically.
-- Editors can apply the same thing from the sidebar: **Styles → Section** (`is-style-section`) on a GB Element or Group.
+- Editors can apply the same thing from the sidebar: **Styles → Section** (`is-style-section`) on a GB Element.
 - Background colour/image goes on the section element. **Don't set horizontal padding** on it — the grid's gutter tracks handle that.
 - Vertical padding: `o-section` supplies it. Use `o-section--tight` or `o-section--flush` instead of hard-coding `paddingTop/Bottom`, unless the design needs a one-off value.
 
@@ -98,13 +98,29 @@ container** — do not add one.
 A child that spans more than the content track but whose own children must line
 up with the page columns gets `o-subgrid` (opt-in).
 
-#### Core Group alternative
+#### Every layout block is a GenerateBlocks block
 
-A core **Group** set to *Full width* with the **constrained** layout (WP's
-default for Group) also needs no inner wrapper — WP contains its children
-natively. Add `o-section` for the vertical rhythm. The grid is deliberately
-skipped on constrained groups, so `bleed-*` only works on a GB Element or a
-Group whose layout is *Flow* (`"layout":{"type":"default"}`).
+Do not use core **Group**, **Row**, **Stack**, **Columns**, **Cover** or **Spacer** for layout, in patterns, templates or template parts. Use the GenerateBlocks equivalent:
+
+| Instead of | Use |
+|---|---|
+| Group / Row / Stack | `generateblocks/element` with flex styles |
+| Columns + Column | `generateblocks/element` grid with child elements |
+| Cover | `generateblocks/element` (`position:relative`) + a `generateblocks/media` background image — `launchpad_pattern_media_block()` |
+| Spacer | `rowGap` / padding on the parent element |
+| Query Loop + Post Template | `generateblocks/query` > `generateblocks/looper` > `generateblocks/loop-item` |
+| `<main>` wrapper in a template | `generateblocks/element` with `"tagName":"main"` and `"htmlAttributes":{"id":"main-content"}` |
+
+A constrained core Group is replaced by the page grid: `o-section` (with vertical rhythm) or `o-page-grid` (without) on the GB element.
+
+Class prefixes on GB blocks: `gb-element-{id}`, `gb-media-{id}`, `gb-query-{id}`, `gb-looper-{id}`, and `gb-loop-item gb-loop-item-{id}` (Loop Item always carries the bare `gb-loop-item` class).
+
+Loop notes:
+
+- A Loop Item must be written inline inside its Looper. A `wp:pattern` reference inside a Looper loses the post context, so `patterns/news-card.php` is inlined in `news-archive.php` and `single-news.html`.
+- Archive, search and blog loops use `"inheritQuery":true` so the main query (and the paging rules in `inc/cpt-news.php`) still apply.
+- GenerateBlocks Page Numbers prints numbers only; add the class `has-prev-next` for Previous / Next links (`launchpad_gb_page_numbers_prev_next()` in `inc/gdt-gutenberg.php`, main-query loops only).
+- Custom query rules hang off flags in the Query block's `query` attribute (`newsFeatured`, `newsRelated`) and are applied in `gdt_news_gb_query_args()`.
 
 ## 3. The `styles` and `css` Attributes
 
@@ -307,12 +323,30 @@ Content inside `generateblocks/element` containers uses standard core WP blocks.
 <!-- /wp:paragraph -->
 ```
 
-### Filled button (primary)
+### Buttons are GenerateBlocks buttons
+
+The core Button and Buttons blocks are removed from the editor (`src/editor.js`). A button is the GenerateBlocks **Button** — the Text block as an `<a>` — with `c-btn` plus one variant class from `_buttons.scss`. A row of buttons is a GB container with the class `c-buttons`.
+
+Variants follow the Figma style guide ("03 · Buttons & links"). Use one primary action per decision area and pair it with an outline or text link.
+
+| Variant | Pattern class | Editor style (Styles panel) | Look | Use on |
+|---|---|---|---|---|
+| Primary | `c-btn--blue` | Button: Primary (Blue) | TLD Blue fill, White label, 36px | light surfaces |
+| Reversed | `c-btn--white` | Button: Reversed (White) | White fill, Navy label, 36px | dark surfaces |
+| Outline | `c-btn--outline-light` | Button: Outline (White) | 2px White stroke, 36px | dark surfaces |
+| Soft accent | `c-btn--teal-2` | Button: Soft Accent (Teal 2) | Teal 2 fill, TLD Black label, 36px | accents |
+| Text link | `c-link-cta` | Text Link | Google Sans Bold 16/20 with arrow | cards, secondary actions |
+
+`c-btn--teal` and `c-btn--outline` (blue stroke) are not in the style guide; they remain for existing sections only. The editor styles add `is-style-btn-{variant}` / `is-style-link-cta`, which render the same as the pattern classes.
 
 ```html
-<!-- wp:button {"style":{"color":{"background":"#014f9a","text":"#ffffff"},"border":{"radius":"5px"},"spacing":{"padding":{"top":"14px","bottom":"14px","left":"20px","right":"20px"}},"typography":{"fontSize":"16px"}}} -->
-<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background wp-element-button" style="background-color:#014f9a;border-radius:5px;color:#ffffff;font-size:16px;padding-bottom:14px;padding-left:20px;padding-right:20px;padding-top:14px">Button Label</a></div>
-<!-- /wp:button -->
+<!-- wp:generateblocks/element {"uniqueId":"XXXXXXX1","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-XXXXXXX1{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->
+<div class="gb-element-XXXXXXX1 c-buttons pat-buttons">
+    <!-- wp:generateblocks/text {"uniqueId":"XXXXXXX2","tagName":"a","htmlAttributes":{"href":"#"},"className":"c-btn c-btn--blue"} -->
+    <a class="gb-text c-btn c-btn--blue" href="#">Button Label</a>
+    <!-- /wp:generateblocks/text -->
+</div>
+<!-- /wp:generateblocks/element -->
 ```
 
 ### Inline text link (underline style)
@@ -353,6 +387,29 @@ Used when GB needs to own the element (e.g. for GB-level styling on the text nod
 <!-- /wp:generateblocks/text -->
 ```
 
+### Heading tags are semantic; size comes from a style
+
+Pick the tag from the page outline, never from the size in the design: one `h1` per page, and no skipped levels (`h2` → `h3` → `h4`). When the design draws a heading at another level's size, keep the tag and add the matching block style:
+
+| Block style | Class | Figma text style |
+|---|---|---|
+| H1 Style | `is-style-h1-style` | Heading1_M_66 (66/70) |
+| H2 Style | `is-style-h2-style` | Heading2_M_54 (54/66) |
+| H3 Style | `is-style-h3-style` | Heading3_B_40 (40/50) |
+| H4 Style | `is-style-h4-style` | Heading4_M_28 (28/40) |
+| H5 Style | `is-style-h5-style` | Heading5_M_22 (22/34) |
+| H6 Style | `is-style-h6-style` | Subhead_20_B (20/32, Google Sans) |
+
+The styles are available on the GenerateBlocks Headline (`generateblocks/text`) and the Eyebrow Heading block (`launchpad/eyebrow-heading`), where the eyebrow line keeps its own typography. Example, an `h3` drawn at the H4 size:
+
+```html
+<!-- wp:generateblocks/text {"uniqueId":"XXXXXXXX","tagName":"h3","className":"is-style-h4-style"} -->
+<h3 class="gb-text is-style-h4-style">Heading Text</h3>
+<!-- /wp:generateblocks/text -->
+```
+
+The scale lives in `src/scss/tools/_heading-scale.scss`; the styles are registered in `src/editor.js`.
+
 ---
 
 ## 8. Getting Layout from Figma
@@ -390,30 +447,81 @@ Use the **Figma Dev Mode MCP** to pull exact values before writing patterns.
 
 ## 9. Design Token Reference (TLD Robotics)
 
-Colours and fonts are registered in `theme.json`; use the preset slug
-(`var(--wp--preset--color--{slug})`) rather than a raw hex wherever a block
-supports it. Type sizes are the 2400px-artboard values, which `fluid()` in
-`src/scss/components/_home.scss` scales down with the viewport.
+Source: the Figma **Website Style Guide** (six pages, 19 Nov 2026). Colours,
+gradients, fonts and font sizes are registered in `theme.json`; use the preset
+(`var(--wp--preset--color--{slug})`, `var(--wp--preset--gradient--{slug})`)
+rather than a raw value wherever a block supports it. The WordPress default
+palette, gradients and custom pickers are switched off.
 
-| Token | Value | Usage |
+### Colour
+
+| Token (slug) | Value | Usage |
 |---|---|---|
 | TLD Blue (`primary`) | `#014f9a` | Primary buttons, section rules and borders, eyebrows on light |
-| Robotics Teal (`secondary`) | `#00939d` | Links, focus rings, accent lines, logo band |
+| Robotics Teal (`secondary`) | `#00939d` | Links, accent lines, carousel controls |
+| Navy (`navy`) | `#003057` | Headings on light, reversed-button label, button hover |
 | TLD Black (`tld-black`) | `#131e29` | Dark section backgrounds, body text on light |
-| Navy (`navy`) | `#003057` | Headings on light backgrounds |
-| Teal 2 (`teal-2`) | `#9cdbd9` | Eyebrows and markers on dark backgrounds |
-| Teal 3 (`teal-3`) | `#d3f2f1` | Card and item titles on dark backgrounds |
+| White (`white`) | `#ffffff` | Text on dark, reversed buttons, fields |
 | Mist (`mist`) | `#dde5ed` | Light section wash |
-| White (`white`) | `#ffffff` | Text on dark backgrounds, light buttons |
-| H1 | Space Grotesk Medium, 80px, lh 1.04 | Homepage hero headline |
-| Display (`is-style-display`) | Space Grotesk Medium, 66px, lh 1.06 | Page hero and large intro headings |
-| H2 large (`is-style-h2-lg`) | Space Grotesk Medium, 54px, lh 1.22 | Major section headings |
-| H2 | Space Grotesk Medium, 40px, lh 1.25 | Section headings |
-| H3 | Space Grotesk Medium, 32px, lh 1.375 | Card and item headings |
-| Subhead (`is-style-subhead`) | Google Sans Regular, 20px, lh 1.6 | Intro copy, quotes |
-| Body | Google Sans Regular, 18px, lh 1.556 | Section body copy |
-| Eyebrow (`is-eyebrow`) | Google Sans Bold, 16px, uppercase, ls 0.12em | Label above a heading |
-| Button | Google Sans Medium, 16px, 30px radius pill | `c-btn--*` button classes |
+| Gray (`gray`) | `#d9d9d9` | Neutral fills and disabled borders |
+| Teal 2 (`teal-2`) | `#9cdbd9` | Eyebrows and markers on dark, soft-accent button |
+| Teal 3 (`teal-3`) | `#d3f2f1` | Card titles on dark, reversed-button hover |
+| Teal 4 (`teal-4`) | `#f1fafa` | Lightest teal wash |
+
+Contrast pairs measured in the guide: TLD Black on White 16.9:1, White on TLD
+Blue 8.1:1, TLD Black on Teal 2 10.9:1. Do not put small white labels on a
+Robotics Teal fill.
+
+Gradients (`theme.json`): `blue-teal-horizontal`, `navy-blue-sm-teal`, `dark`,
+`teal-mist`, `mist-white`, `white-teal-2`.
+
+### Type
+
+Space Grotesk for headings, Google Sans for everything else. Sizes are the
+2400px-artboard values and scale down with the viewport; the scale lives in
+`src/scss/tools/_heading-scale.scss` and `settings.typography.fontSizes`.
+
+| Figma style | Tag / class | Font size preset | Spec |
+|---|---|---|---|
+| Heading1_M_66 | `h1`, `is-style-h1-style` | `heading-1` | Space Grotesk Medium 66/70 |
+| Heading2_M_54 | `h2`, `is-style-h2-style` | `heading-2` | Space Grotesk Medium 54/66, -1% |
+| Heading3_B_40 | `h3`, `is-style-h3-style` | `heading-3` | Space Grotesk Medium 40/50, -1% |
+| Heading4_M_28 | `h4`, `is-style-h4-style` | `heading-4` | Space Grotesk Medium 28/40, -1% |
+| Heading5_M_22 | `h5`, `is-style-h5-style` | `heading-5` | Space Grotesk Regular 22/34 |
+| Subhead_20_B | `h6`, `is-style-h6-style` | `subhead` | Google Sans Bold 20/32 |
+| Subhead_20_M | `is-style-subhead` | `subhead` | Google Sans Regular 20/32 |
+| Body_18_R | body copy on brand pages | `body-lg` | Google Sans Regular 18/28 |
+| Body_R_16 | default body | `body` | Google Sans Regular 16/26 |
+| Eyebrow_16_B | `is-eyebrow`, `is-style-eyebrow` | — | Google Sans Bold 16/28, +12%, uppercase |
+| Button_M_16 | `c-btn` | — | Google Sans Medium 16/20 |
+| SecondaryCTA_B_16 | `c-link-cta` | — | Google Sans Bold 16/20 |
+| Label_AllCaps_M_14 | — | `label` | Google Sans Medium 14/15, +10%, uppercase |
+
+Observed exceptions, not part of the scale: Home hero 80/83, metrics 70/60,
+hero eyebrow 24/38, some Bold 22px feature labels. Tags are chosen for the
+outline, sizes with the style classes (section 7).
+
+### Layout
+
+- **Canvas:** the 2400px artboard and its 140px margins describe the Figma
+  setup. The theme keeps its own full-width wrapper and responsive behaviour
+  (`objects/_wrapper.scss`, `.c-home` / `.c-brand`); take gaps and spacing from
+  the guide, not container widths.
+- **Measured spacing:** 12px form label to input · 16px between carousel
+  controls · 20px between form fields · 24px pill button side padding · 32px
+  form column gutter · 100px between footer navigation columns.
+- **Shape:** panels, cards and image crops are square-edged. The 30px pill is
+  for buttons only; carousel controls use an 8px radius; inputs are square with
+  a soft shadow (`0 1px 4px` at 8%). 2px accent outlines and teal or blue
+  gradient fills are used on cards.
+- **Imagery:** real equipment and operational photography, one line-icon
+  style, and clear text contrast over photos and gradients.
+- **Interaction:** 150–200ms transitions for colour, border and opacity; no
+  size change between states; 44px minimum tap target; visible focus on every
+  control; reduced motion respected (`_buttons.scss`, `_accessibility.scss`).
+- **Responsive:** the guide defines desktop only. Stacking and collapse are set
+  per section in the GenerateBlocks styles at the theme breakpoints (500, 768,
+  992, 1320px).
 
 ---
 

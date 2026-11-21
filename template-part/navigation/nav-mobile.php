@@ -6,6 +6,8 @@
  * Supports both accordion and sliding panel styles.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 // Get the menu style from the data attribute (set by shortcode)
 $menu_style = isset( $args['menu_style'] ) ? $args['menu_style'] : 'accordion';
 $style_class = 'accordion' === $menu_style ? 'c-mobile-menu-accordion' : 'c-mobile-menu-sliding';
@@ -42,7 +44,7 @@ $style_class = 'accordion' === $menu_style ? 'c-mobile-menu-accordion' : 'c-mobi
 			?>
 
 			<div class="c-cl-mobile-nav-footer">
-				<div class="wp-block-button c-btn--white-blue">
+				<div class="wp-block-button c-btn--white">
 					<a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Get in Touch</a>
 				</div>
 

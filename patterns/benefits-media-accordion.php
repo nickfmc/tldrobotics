@@ -6,6 +6,8 @@
  * Description: Centred eyebrow heading and intro, then a Media Accordion: opening an item swaps the image on the right. On small screens each image sits inside its open item.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $items = array(
 	array( 'Tow Without Tailpipe Emissions', 'product-eztow.webp' ),
 	array( 'Reduce Hands-on Work at the Hitch', 'application-industrial.webp' ),
@@ -16,11 +18,11 @@ $items = array(
 );
 $placeholder = 'Up to 200 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur.';
 ?>
-<!-- wp:group {"align":"full","className":"o-section c-benefits","backgroundColor":"tld-black","textColor":"white","layout":{"type":"default"}} -->
-<div class="wp-block-group alignfull o-section c-benefits has-white-color has-tld-black-background-color has-text-color has-background">
+<!-- wp:generateblocks/element {"uniqueId":"d0200100","tagName":"div","align":"full","className":"alignfull o-section c-benefits pat-benefits","styles":{"backgroundColor":"var(--wp--preset--color--tld-black)","color":"var(--wp--preset--color--white)"},"css":".gb-element-d0200100{background-color:var(--wp--preset--color--tld-black);color:var(--wp--preset--color--white)}"} -->
+<div class="gb-element-d0200100 alignfull o-section c-benefits pat-benefits">
 
-    <!-- wp:group {"className":"c-benefits__intro has-text-align-center","layout":{"type":"default"}} -->
-    <div class="wp-block-group c-benefits__intro has-text-align-center">
+    <!-- wp:generateblocks/element {"uniqueId":"d0200200","tagName":"div","className":"c-benefits__intro has-text-align-center pat-benefits__intro"} -->
+    <div class="c-benefits__intro has-text-align-center pat-benefits__intro">
         <!-- wp:launchpad/eyebrow-heading -->
         <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">EZTow Benefits</span><span class="c-eyebrow-heading__text">Get More From Every Towing Route</span></h2>
         <!-- /wp:launchpad/eyebrow-heading -->
@@ -28,7 +30,7 @@ $placeholder = 'Up to 200 Lorem ipsum dolor sit amet, consectetur adipiscing eli
         <p>Driverless towing has to fit the work already happening on site. EZTow is an autonomous tow tractor that runs indoor and outdoor routes, works in dynamic environments, and connects with existing logistics systems. Airport and industrial operations teams use the baggage, cargo, and material handling tugger to manage deliveries with less manual oversight.</p>
         <!-- /wp:paragraph -->
     </div>
-    <!-- /wp:group -->
+    <!-- /wp:generateblocks/element -->
 
     <!-- wp:launchpad/media-accordion {"align":"wide"} -->
     <div class="wp-block-launchpad-media-accordion alignwide c-media-accordion"><div class="c-media-accordion__list">
@@ -49,4 +51,4 @@ $placeholder = 'Up to 200 Lorem ipsum dolor sit amet, consectetur adipiscing eli
     <!-- /wp:launchpad/media-accordion -->
 
 </div>
-<!-- /wp:group -->
+<!-- /wp:generateblocks/element -->

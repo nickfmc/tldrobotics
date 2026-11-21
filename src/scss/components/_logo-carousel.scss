@@ -1,0 +1,77 @@
+/* ==========================================================================
+   LOGO CAROUSEL BLOCK (blocks/logo-carousel)
+   A row of logos that scrolls left in an endless loop. The script
+   (src/js/modules/logo-carousel.js) copies the set of logos, measures it and
+   adds .is-ready; until then, and under reduced motion, the row is still and
+   scrolls by hand.
+   Sizes: --logo-carousel-width (one logo) and --logo-carousel-gap.
+   Used for the homepage customer logos (patterns/home-logos.php).
+   ========================================================================== */
+@use "../_index" as *;
+@use "home" as *; // fluid()
+
+.c-logo-carousel {
+  --logo-carousel-gap: #{fluid(20, 52)};
+  --logo-carousel-width: #{fluid(84, 172)};
+
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &.is-ready {
+    overflow: hidden;
+    // Logos fade out towards the right edge; the left edge is a hard cut
+    mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+  }
+}
+
+.c-logo-carousel__track,
+.c-logo-carousel__set {
+  align-items: center;
+  column-gap: var(--logo-carousel-gap);
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.c-logo-carousel__track { width: max-content; }
+
+// Each logo: an Image block
+.c-logo-carousel .c-logo-carousel__set > .wp-block-image {
+  flex: 0 0 auto;
+  margin: 0;
+
+  img {
+    display: block;
+    height: auto;
+    max-width: none;
+    width: var(--logo-carousel-width);
+  }
+}
+
+.c-logo-carousel.is-ready .c-logo-carousel__track {
+  animation: logo-carousel var(--logo-carousel-duration, 30s) linear infinite;
+  will-change: transform;
+}
+
+// Pause while a visitor is looking at, or tabbing through, the logos
+.c-logo-carousel.is-ready:hover .c-logo-carousel__track,
+.c-logo-carousel.is-ready:focus-within .c-logo-carousel__track {
+  animation-play-state: paused;
+}
+
+@keyframes logo-carousel {
+  to { transform: translateX(calc(-1 * var(--logo-carousel-shift, 50%))); }
+}
+
+// ── Editor: every logo visible, wrapping, so each can be selected ────────────
+.c-logo-carousel--editor {
+  overflow: visible;
+
+  .c-logo-carousel__track { width: auto; }
+
+  .c-logo-carousel__set {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    row-gap: 16px;
+  }
+}

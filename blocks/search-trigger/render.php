@@ -5,6 +5,8 @@
  * Outputs the search popup trigger button and the hidden dialog panel.
  * Requires the initSearchPopup JS module to handle open/close behaviour.
  */
+
+defined( 'ABSPATH' ) || exit;
 ?>
 <button id="search-button" aria-label="<?php esc_attr_e( 'Open search', 'launchpad' ); ?>" aria-expanded="false" aria-controls="search-popup">
 	<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">

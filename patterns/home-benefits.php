@@ -6,6 +6,16 @@
  * Inserter: no
  * Description: Large intro heading beside four icon + title + text benefits.
  */
+
+defined( 'ABSPATH' ) || exit;
+
+// Title, text. Icons are img/home/icon-benefit-{1-4}.svg, in this order.
+$benefits = array(
+	array( 'Ready on Day One', 'Engineered to PL d with full sensor redundancy and qualified for an entire route, our tech is built for real-world environments.' ),
+	array( 'Run More, Intervene Less', '95% availability. Fewer than two manual takeovers per week across a fleet. 250,000+ autonomous missions completed. Proven performance you can rely on.' ),
+	array( 'Start Smart, Scale Smarter', 'We identify the first route that can establish clear operational value, then build on it quickly to expand from pilot to full multi-vehicle operation much faster.' ),
+	array( 'One Partner for Every Deployment', 'We combine technical expertise with an extensive service network to give you the support and reach you need for even the most complex deployments.' ),
+);
 ?>
 <!-- wp:generateblocks/element {"uniqueId":"a0300100","tagName":"div","align":"full","className":"alignfull o-section pat-home-benefits"} -->
 <div class="alignfull o-section pat-home-benefits">
@@ -16,7 +26,7 @@
         <!-- wp:generateblocks/element {"uniqueId":"a0300300","tagName":"div","className":"pat-home-benefits__intro","styles":{"display":"flex","flexDirection":"column","rowGap":"12px"},"css":".gb-element-a0300300{display:flex;flex-direction:column;row-gap:12px}"} -->
         <div class="gb-element-a0300300 pat-home-benefits__intro">
             <!-- wp:launchpad/eyebrow-heading {"className":"is-style-display"} -->
-            <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-display"><span class="is-eyebrow">Eyebrow heading</span><span class="c-eyebrow-heading__text">55 Benefits intro congue mollis risuse stease</span></h2>
+            <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-display"><span class="is-eyebrow">Driverless Vehicle Technology</span><span class="c-eyebrow-heading__text">Level-4 Automation That Drives Performance</span></h2>
             <!-- /wp:launchpad/eyebrow-heading -->
         </div>
         <!-- /wp:generateblocks/element -->
@@ -31,10 +41,10 @@
                 <figure class="wp-block-image size-full pat-home-benefit__icon"><img src="<?php echo esc_url( get_theme_file_uri( "img/home/icon-benefit-$i.svg" ) ); ?>" alt=""/></figure>
                 <!-- /wp:image -->
                 <!-- wp:heading {"level":3,"className":"pat-home-benefit__title"} -->
-                <h3 class="wp-block-heading pat-home-benefit__title">Benefit <?php echo (int) $i; ?> XYZ</h3>
+                <h3 class="wp-block-heading pat-home-benefit__title"><?php echo esc_html( $benefits[ $i - 1 ][0] ); ?></h3>
                 <!-- /wp:heading -->
                 <!-- wp:paragraph {"className":"is-style-subhead"} -->
-                <p class="is-style-subhead">up to 120 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna pellentes.</p>
+                <p class="is-style-subhead"><?php echo esc_html( $benefits[ $i - 1 ][1] ); ?></p>
                 <!-- /wp:paragraph -->
             </div>
             <!-- /wp:generateblocks/element -->

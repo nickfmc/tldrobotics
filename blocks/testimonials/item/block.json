@@ -1,0 +1,25 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "launchpad/testimonial",
+    "title": "Testimonial",
+    "category": "myblocks",
+    "description": "One quote and who said it.",
+    "parent": ["launchpad/testimonials"],
+    "supports": {
+        "html": false,
+        "reusable": false
+    },
+    "attributes": {
+        "quote": {
+            "type": "string",
+            "default": ""
+        },
+        "name": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "textdomain": "launchpad",
+    "render": "file:./render.php"
+}

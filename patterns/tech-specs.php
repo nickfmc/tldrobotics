@@ -7,6 +7,8 @@
  * Description: Eyebrow heading, intro and spec-sheet button beside a four-column grid of specification cards. The first card is the tall lead card.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 // The tall lead card, then the rest in grid row order.
 $lead  = array( 'Centimeter-Level Positioning', 'Mapping and sensor fusion establish the vehicle’s location' );
 $specs = array(
@@ -38,13 +40,13 @@ $specs = array(
             <p>Centimeter-level positioning, 360° perception, and redundant safety controls support precise, predictable vehicle movement. Explore the technical capabilities that make driverless operation possible across airport and industrial environments</p>
             <!-- /wp:paragraph -->
 
-            <!-- wp:buttons -->
-            <div class="wp-block-buttons">
-                <!-- wp:button {"className":"c-btn--white"} -->
-                <div class="wp-block-button c-btn--white"><a class="wp-block-button__link wp-element-button" href="#">Download ADS Spec Sheet</a></div>
-                <!-- /wp:button -->
+            <!-- wp:generateblocks/element {"uniqueId":"e1900100","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-e1900100{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->
+            <div class="gb-element-e1900100 c-buttons pat-buttons">
+                <!-- wp:generateblocks/text {"uniqueId":"e1900200","tagName":"a","htmlAttributes":{"href":"#"},"className":"c-btn c-btn--white"} -->
+                <a class="gb-text c-btn c-btn--white" href="#">Download ADS Spec Sheet</a>
+                <!-- /wp:generateblocks/text -->
             </div>
-            <!-- /wp:buttons -->
+            <!-- /wp:generateblocks/element -->
         </div>
         <!-- /wp:generateblocks/element -->
 

@@ -3,6 +3,8 @@
  * Asset registration and enqueuing.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 
 /**
  * Theme-relative path of the self-hosted brand fonts stylesheet.

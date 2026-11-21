@@ -7,6 +7,8 @@
  * Description: The two-up promo layout (eyebrow heading, intro, button, wide image) with the EZTow and EZDolly copy.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $promos = array(
 	array(
 		'Add Towing Capacity Without Adding Drivers with EZTow',
@@ -37,13 +39,15 @@ $promos = array(
             <!-- wp:paragraph -->
             <p><?php echo esc_html( $promo[1] ); ?></p>
             <!-- /wp:paragraph -->
-            <!-- wp:buttons -->
-            <div class="wp-block-buttons">
-                <!-- wp:button {"className":"c-btn--blue"} -->
-                <div class="wp-block-button c-btn--blue"><a class="wp-block-button__link wp-element-button" href="#"><?php echo esc_html( $promo[2] ); ?></a></div>
-                <!-- /wp:button -->
+            <?php $gb = sprintf( 'e18001%02x', $b1 = ( $b1 ?? 0 ) + 1 ); ?>
+            <!-- wp:generateblocks/element {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-<?php echo esc_attr( $gb ); ?>{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->
+            <div class="gb-element-<?php echo esc_attr( $gb ); ?> c-buttons pat-buttons">
+                <?php $gb = sprintf( 'e18002%02x', $b2 = ( $b2 ?? 0 ) + 1 ); ?>
+                <!-- wp:generateblocks/text {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"a","htmlAttributes":{"href":"#"},"className":"c-btn c-btn--blue"} -->
+                <a class="gb-text c-btn c-btn--blue" href="#"><?php echo esc_html( $promo[2] ); ?></a>
+                <!-- /wp:generateblocks/text -->
             </div>
-            <!-- /wp:buttons -->
+            <!-- /wp:generateblocks/element -->
             <?php echo launchpad_pattern_image_block( $promo[3], array( 'class' => 'c-promo-two-up__media' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
         </div>
         <!-- /wp:generateblocks/element -->

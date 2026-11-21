@@ -278,6 +278,19 @@ body.a11y-larger-text {
 }
 
 /* Reduced Motion */
+// The visitor's own system preference: no transitions, animation or smooth scroll.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+// The accessibility widget's switch
 @media (prefers-reduced-motion: no-preference) {
   body.a11y-reduced-motion * {
     animation-duration: 0.001ms !important;

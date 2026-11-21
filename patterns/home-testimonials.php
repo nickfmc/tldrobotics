@@ -4,8 +4,10 @@
  * Slug: launchpad/home-testimonials
  * Categories: text, testimonials
  * Inserter: no
- * Description: Quote slider beside an image. Prev/next behaviour lives in src/js/modules/testimonials.js.
+ * Description: Testimonials block (quote slider) beside an image.
  */
+
+defined( 'ABSPATH' ) || exit;
 
 $quote = '“Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.”';
 $names = array( 'Brian Clark, VP of Marketing, XYZ Company', 'Name Surname, Job Title, Company', 'Name Surname, Job Title, Company' );
@@ -22,30 +24,11 @@ $names = array( 'Brian Clark, VP of Marketing, XYZ Company', 'Name Surname, Job 
             <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">Eyebrow heading</span><span class="c-eyebrow-heading__text">45 Testimonials lorem ipsum dolor sit ametes</span></h2>
             <!-- /wp:launchpad/eyebrow-heading -->
 
-            <!-- wp:generateblocks/element {"uniqueId":"a0700400","tagName":"div","className":"c-testimonials js-testimonials pat-home-testimonials__slider"} -->
-            <div class="c-testimonials js-testimonials pat-home-testimonials__slider">
-                <?php foreach ( $names as $name ) : ?>
-                <?php $gb = sprintf( 'a07005%02x', $n5 = ( $n5 ?? 0 ) + 1 ); ?>
-                <!-- wp:generateblocks/element {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"div","className":"c-testimonial pat-home-testimonials__item"} -->
-                <div class="c-testimonial pat-home-testimonials__item">
-                    <!-- wp:paragraph {"className":"c-testimonial__quote is-style-subhead"} -->
-                    <p class="c-testimonial__quote is-style-subhead"><?php echo esc_html( $quote ); ?></p>
-                    <!-- /wp:paragraph -->
-                    <!-- wp:paragraph {"className":"c-testimonial__name"} -->
-                    <p class="c-testimonial__name"><?php echo esc_html( $name ); ?></p>
-                    <!-- /wp:paragraph -->
-                </div>
-                <!-- /wp:generateblocks/element -->
-                <?php endforeach; ?>
-
-                <!-- wp:html -->
-                <div class="c-testimonials__nav">
-                    <button type="button" class="c-icon-btn c-icon-btn--prev js-testimonials-prev" aria-label="Previous testimonial"><span class="c-icon-btn__icon" aria-hidden="true"></span></button>
-                    <button type="button" class="c-icon-btn js-testimonials-next" aria-label="Next testimonial"><span class="c-icon-btn__icon" aria-hidden="true"></span></button>
-                </div>
-                <!-- /wp:html -->
-            </div>
-            <!-- /wp:generateblocks/element -->
+            <!-- wp:launchpad/testimonials -->
+            <?php foreach ( $names as $name ) : ?>
+            <!-- wp:launchpad/testimonial <?php echo serialize_block_attributes( array( 'quote' => $quote, 'name' => $name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> /-->
+            <?php endforeach; ?>
+            <!-- /wp:launchpad/testimonials -->
         </div>
         <!-- /wp:generateblocks/element -->
 

@@ -5,6 +5,8 @@
  * Loads all inc/ modules. Do not add functions here directly.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 // Core theme functions.
 require_once get_template_directory() . '/inc/gdt-cleanup.php';
 require_once get_template_directory() . '/inc/gdt-gutenberg.php';
@@ -18,6 +20,7 @@ require_once get_template_directory() . '/inc/gdt-toolbelt.php';
 // require_once get_template_directory() . '/inc/custom-post-type.php';
 // require_once get_template_directory() . '/inc/custom-taxonomy.php';
 require_once get_template_directory() . '/inc/cpt-news.php';
+require_once get_template_directory() . '/inc/cpt-use-cases.php';
 
 // Admin customizations.
 require_once get_template_directory() . '/inc/admin.php';

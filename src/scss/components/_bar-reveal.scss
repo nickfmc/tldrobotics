@@ -1,0 +1,27 @@
+/* ==========================================================================
+   BAR REVEAL (src/js/modules/bar-reveal.js)
+   Items with a vertical bar on their left edge (homepage stats, About value
+   tags): the content slides and fades in from behind the bar on scroll.
+   .c-bar-reveal is added by the script, so without it nothing is hidden.
+   ========================================================================== */
+
+.c-bar-reveal {
+  overflow-x: clip; // content is cut off at the bar while it slides in
+
+  > * {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  // The transition lives here only, so hiding the content at page load is
+  // instant and just the reveal is animated.
+  &.is-inview > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--bar-reveal-delay, 0ms),
+      opacity 600ms ease var(--bar-reveal-delay, 0ms);
+  }
+}
+
+.c-bar-reveal__inner { display: inline-block; }

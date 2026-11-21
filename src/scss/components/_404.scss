@@ -35,13 +35,9 @@
     align-items: center;
     gap: 3rem;
     
+    // Column stacking lives in the element's GenerateBlocks styles (templates/404.html)
     @media (width < $bp-large) {
-      flex-direction: column;
       text-align: center;
-      
-      .wp-block-column {
-        flex-basis: 100% !important;
-      }
     }
   }
   

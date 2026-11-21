@@ -5,23 +5,25 @@
  * Categories: call-to-action
  * Description: Image left, heading + text + two buttons right. Used on News archive and single (wireframe placeholder copy).
  */
+
+defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"align":"wide","className":"c-cta-contact","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignwide c-cta-contact">
+<!-- wp:generateblocks/element {"uniqueId":"d0300100","tagName":"div","align":"wide","className":"alignwide c-cta-contact pat-cta-contact"} -->
+<div class="alignwide c-cta-contact pat-cta-contact">
 
-    <!-- wp:columns {"verticalAlignment":"center","align":"wide","className":"c-cta-contact__inner","style":{"spacing":{"blockGap":{"left":"0"}}}} -->
-    <div class="wp-block-columns alignwide are-vertically-aligned-center c-cta-contact__inner">
+    <!-- wp:generateblocks/element {"uniqueId":"d0300200","tagName":"div","align":"wide","className":"alignwide c-cta-contact__inner pat-cta-contact__inner","styles":{"display":"grid","gridTemplateColumns":"minmax(0,33.33fr) minmax(0,66.66fr)","columnGap":"0","rowGap":"var(--wp--style--block-gap,1.5rem)","alignItems":"center","@media (max-width:781px)":{"gridTemplateColumns":"minmax(0,1fr)"}},"css":".gb-element-d0300200{align-items:center;column-gap:0;display:grid;grid-template-columns:minmax(0,33.33fr) minmax(0,66.66fr);row-gap:var(--wp--style--block-gap,1.5rem)}@media (max-width:781px){.gb-element-d0300200{grid-template-columns:minmax(0,1fr)}}"} -->
+    <div class="gb-element-d0300200 alignwide c-cta-contact__inner pat-cta-contact__inner">
 
-        <!-- wp:column {"verticalAlignment":"center","width":"33.33%","className":"c-cta-contact__media"} -->
-        <div class="wp-block-column is-vertically-aligned-center c-cta-contact__media" style="flex-basis:33.33%">
+        <!-- wp:generateblocks/element {"uniqueId":"d0300300","tagName":"div","className":"c-cta-contact__media pat-cta-contact__media","styles":{"alignSelf":"center"},"css":".gb-element-d0300300{align-self:center}"} -->
+        <div class="gb-element-d0300300 c-cta-contact__media pat-cta-contact__media">
             <!-- wp:image {"sizeSlug":"large"} -->
             <figure class="wp-block-image size-large"><img alt=""/></figure>
             <!-- /wp:image -->
         </div>
-        <!-- /wp:column -->
+        <!-- /wp:generateblocks/element -->
 
-        <!-- wp:column {"verticalAlignment":"center","width":"66.66%","className":"c-cta-contact__body","style":{"spacing":{"padding":{"top":"var:preset|spacing|6","right":"var:preset|spacing|6","bottom":"var:preset|spacing|6","left":"var:preset|spacing|6"}}}} -->
-        <div class="wp-block-column is-vertically-aligned-center c-cta-contact__body" style="padding-top:var(--wp--preset--spacing--6);padding-right:var(--wp--preset--spacing--6);padding-bottom:var(--wp--preset--spacing--6);padding-left:var(--wp--preset--spacing--6);flex-basis:66.66%">
+        <!-- wp:generateblocks/element {"uniqueId":"d0300400","tagName":"div","className":"c-cta-contact__body pat-cta-contact__body","styles":{"paddingTop":"var(--wp--preset--spacing--6)","paddingRight":"var(--wp--preset--spacing--6)","paddingBottom":"var(--wp--preset--spacing--6)","paddingLeft":"var(--wp--preset--spacing--6)","alignSelf":"center"},"css":".gb-element-d0300400{align-self:center;padding-bottom:var(--wp--preset--spacing--6);padding-left:var(--wp--preset--spacing--6);padding-right:var(--wp--preset--spacing--6);padding-top:var(--wp--preset--spacing--6)}"} -->
+        <div class="gb-element-d0300400 c-cta-contact__body pat-cta-contact__body">
             <!-- wp:heading {"level":2,"className":"c-cta-contact__title"} -->
             <h2 class="wp-block-heading c-cta-contact__title">Talk to the TLD Robotics team</h2>
             <!-- /wp:heading -->
@@ -30,21 +32,21 @@
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit massa aliquam. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices.</p>
             <!-- /wp:paragraph -->
 
-            <!-- wp:buttons -->
-            <div class="wp-block-buttons">
-                <!-- wp:button -->
-                <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/contact/">Contact Us</a></div>
-                <!-- /wp:button -->
-                <!-- wp:button {"className":"is-style-outline"} -->
-                <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="/use-cases/">See Use Cases</a></div>
-                <!-- /wp:button -->
+            <!-- wp:generateblocks/element {"uniqueId":"e0500100","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-e0500100{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->
+            <div class="gb-element-e0500100 c-buttons pat-buttons">
+                <!-- wp:generateblocks/text {"uniqueId":"e0500200","tagName":"a","htmlAttributes":{"href":"/contact/"},"className":"c-btn c-btn--blue"} -->
+                <a class="gb-text c-btn c-btn--blue" href="/contact/">Contact Us</a>
+                <!-- /wp:generateblocks/text -->
+                <!-- wp:generateblocks/text {"uniqueId":"e0500300","tagName":"a","htmlAttributes":{"href":"/use-cases/"},"className":"c-btn c-btn--outline"} -->
+                <a class="gb-text c-btn c-btn--outline" href="/use-cases/">See Use Cases</a>
+                <!-- /wp:generateblocks/text -->
             </div>
-            <!-- /wp:buttons -->
+            <!-- /wp:generateblocks/element -->
         </div>
-        <!-- /wp:column -->
+        <!-- /wp:generateblocks/element -->
 
     </div>
-    <!-- /wp:columns -->
+    <!-- /wp:generateblocks/element -->
 
 </div>
-<!-- /wp:group -->
+<!-- /wp:generateblocks/element -->

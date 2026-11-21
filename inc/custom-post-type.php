@@ -4,6 +4,8 @@
  * REMBEMBER -> Uncomment / add this file to functions.php
  */
 
+defined( 'ABSPATH' ) || exit;
+
 // register ###REPLACE_ME### custom post type
 add_action( 'init', 'gdt_CPTNAME_reg' );
 

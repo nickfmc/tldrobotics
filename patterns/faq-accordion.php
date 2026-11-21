@@ -6,6 +6,8 @@
  * Description: Dark section with two Accordion blocks side by side. Items open independently; every item shares the same open/closed styling.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $columns = array(
 	array(
 		array( 'What does TLD Robotics do?', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris.', false ),
@@ -22,14 +24,15 @@ $columns = array(
 	),
 );
 ?>
-<!-- wp:group {"align":"full","className":"o-section c-faq","backgroundColor":"tld-black","textColor":"white","layout":{"type":"default"}} -->
-<div class="wp-block-group alignfull o-section c-faq has-white-color has-tld-black-background-color has-text-color has-background">
+<!-- wp:generateblocks/element {"uniqueId":"d0400100","tagName":"div","align":"full","className":"alignfull o-section c-faq pat-faq","styles":{"backgroundColor":"var(--wp--preset--color--tld-black)","color":"var(--wp--preset--color--white)"},"css":".gb-element-d0400100{background-color:var(--wp--preset--color--tld-black);color:var(--wp--preset--color--white)}"} -->
+<div class="gb-element-d0400100 alignfull o-section c-faq pat-faq">
 
-    <!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"clamp(2rem, 5vw, 6rem)"}}}} -->
-    <div class="wp-block-columns alignwide">
+    <!-- wp:generateblocks/element {"uniqueId":"d0400200","tagName":"div","align":"wide","className":"alignwide pat-faq-accordion__cols","styles":{"display":"grid","gridTemplateColumns":"repeat(1,minmax(0,1fr))","columnGap":"clamp(2rem, 5vw, 6rem)","rowGap":"var(--wp--style--block-gap,1.5rem)","@media (max-width:781px)":{"gridTemplateColumns":"minmax(0,1fr)"}},"css":".gb-element-d0400200{column-gap:clamp(2rem, 5vw, 6rem);display:grid;grid-template-columns:repeat(1,minmax(0,1fr));row-gap:var(--wp--style--block-gap,1.5rem)}@media (max-width:781px){.gb-element-d0400200{grid-template-columns:minmax(0,1fr)}}"} -->
+    <div class="gb-element-d0400200 alignwide pat-faq-accordion__cols">
         <?php foreach ( $columns as $items ) : ?>
-        <!-- wp:column -->
-        <div class="wp-block-column">
+        <?php $gb = sprintf( 'd04003%02x', $n3 = ( $n3 ?? 0 ) + 1 ); ?>
+        <!-- wp:generateblocks/element {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"div","className":"pat-faq-accordion__col"} -->
+        <div class="pat-faq-accordion__col">
             <!-- wp:launchpad/accordion -->
             <div class="wp-block-launchpad-accordion c-accordion">
                 <?php foreach ( $items as $item ) : ?>
@@ -44,10 +47,10 @@ $columns = array(
             </div>
             <!-- /wp:launchpad/accordion -->
         </div>
-        <!-- /wp:column -->
+        <!-- /wp:generateblocks/element -->
         <?php endforeach; ?>
     </div>
-    <!-- /wp:columns -->
+    <!-- /wp:generateblocks/element -->
 
 </div>
-<!-- /wp:group -->
+<!-- /wp:generateblocks/element -->

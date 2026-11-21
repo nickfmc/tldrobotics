@@ -4,8 +4,10 @@
  * Slug: launchpad/home-logos
  * Categories: text
  * Inserter: no
- * Description: Teal band with a heading and five customer logos.
+ * Description: Teal band with a heading and the customer logos in a Logo Carousel block (endless loop).
  */
+
+defined( 'ABSPATH' ) || exit;
 
 $logos = array(
 	'logo-bmw.svg'            => 'BMW Group',
@@ -25,15 +27,13 @@ $logos = array(
         <h2 class="wp-block-heading pat-home-logos__title">Trusted by Companies Worldwide</h2>
         <!-- /wp:heading -->
 
-        <!-- wp:generateblocks/element {"uniqueId":"a0500300","tagName":"div","className":"pat-home-logos__list","styles":{"display":"flex","alignItems":"center","columnGap":"clamp(20px,2.167vw,52px)","rowGap":"clamp(20px,2.167vw,52px)","@media (max-width:991px)":{"flexWrap":"wrap","justifyContent":"center"}},"css":".gb-element-a0500300{align-items:center;column-gap:clamp(20px,2.167vw,52px);display:flex;row-gap:clamp(20px,2.167vw,52px)}@media (max-width:991px){.gb-element-a0500300{flex-wrap:wrap;justify-content:center}}"} -->
-        <div class="gb-element-a0500300 pat-home-logos__list">
+        <!-- wp:launchpad/logo-carousel {"className":"pat-home-logos__list"} -->
             <?php foreach ( $logos as $file => $name ) : ?>
             <!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
             <figure class="wp-block-image size-full"><img src="<?php echo esc_url( get_theme_file_uri( 'img/home/' . $file ) ); ?>" alt="<?php echo esc_attr( $name ); ?>"/></figure>
             <!-- /wp:image -->
             <?php endforeach; ?>
-        </div>
-        <!-- /wp:generateblocks/element -->
+        <!-- /wp:launchpad/logo-carousel -->
 
     </div>
     <!-- /wp:generateblocks/element -->

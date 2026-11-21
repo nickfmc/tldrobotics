@@ -3,6 +3,8 @@
  * Navigation menus: registration, helper function, and Walker classes.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 
 /**
  * Register nav menu locations.
@@ -162,11 +164,19 @@ class Accessible_Nav_Walker extends Walker_Nav_Menu {
 		$attributes  = ! empty( $item->attr_title ) ? ' title="' . esc_attr( $item->attr_title ) . '"' : '';
 		$attributes .= ! empty( $item->target )     ? ' target="' . esc_attr( $item->target ) . '"'     : '';
 		$attributes .= ! empty( $item->xfn )        ? ' rel="' . esc_attr( $item->xfn ) . '"'           : '';
-		$attributes .= ! empty( $item->url )        ? ' href="' . esc_attr( $item->url ) . '"'           : '';
+		$attributes .= ! empty( $item->url )        ? ' href="' . esc_url( $item->url ) . '"'           : '';
 
 		$item_output  = $args->before;
 		$item_output .= '<a' . $attributes . '>';
-		$item_output .= $args->link_before . apply_filters( 'the_title', $item->title, $item->ID ) . $args->link_after;
+		$title = apply_filters( 'the_title', $item->title, $item->ID );
+		$sub   = $depth > 0 ? trim( (string) $item->description ) : '';
+
+		// Dropdown items: the menu item's Description is a second, lighter line.
+		if ( '' !== $sub ) {
+			$title = '<span class="c-menu-item__label">' . $title . '</span><span class="c-menu-item__sub">' . esc_html( $sub ) . '</span>';
+		}
+
+		$item_output .= $args->link_before . $title . $args->link_after;
 		$item_output .= '</a>';
 
 		if ( in_array( 'menu-item-has-children', $classes, true ) ) {

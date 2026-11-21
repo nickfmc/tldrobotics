@@ -1,0 +1,142 @@
+/* ==========================================================================
+   CONTACT PAGE (templates/page-contact.html)
+   Figma "Wireframe_Contact", 2400px artboard, styled from the style guide and
+   the built pages. Built on the homepage system: .c-brand shares .c-home's
+   base type, colours and page grid (_home.scss); fluid() reaches the design
+   value at a 2400px viewport.
+   Pattern: patterns/page-contact.php. The two-column grid and its collapse
+   live in the GenerateBlocks elements; this file holds type, colour, spacing
+   and decoration.
+   Left column: intro, then a ruled "what to expect" block. Right column, both
+   rows: a photo that fills the column with the Contact form (Gravity Forms,
+   styled in _gravity-forms.scss) on a dark card over it.
+   ========================================================================== */
+@use "../_index" as *;
+@use "home" as *;
+
+.pat-contact {
+  // Left edge of the page's content column, also past the 2400px artboard
+  --contact-edge: max(var(--grid-gutter), calc((100vw - 2120px) / 2));
+
+  background-color: var(--wp--preset--color--tld-black);
+  color: var(--wp--preset--color--white);
+  isolation: isolate;
+  overflow: clip;
+  position: relative;
+
+  h1, h2, h3 { color: var(--wp--preset--color--white); }
+
+  // Teal wash behind the intro copy, as on the product heroes
+  &::before {
+    background: radial-gradient(ellipse 60% 110% at 0% 0%, rgba(0, 147, 157, 0.45) 0%, rgba(0, 147, 157, 0) 100%);
+    content: "";
+    inset: 0 50% 40% 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+  }
+}
+
+// ── Left column ──────────────────────────────────────────────────────────────
+.pat-contact__intro,
+.pat-contact__info {
+  padding-inline: var(--contact-edge) fluid(24, 86);
+}
+
+.pat-contact__intro {
+  --eyebrow-color: var(--wp--preset--color--white);
+
+  padding-block: fluid(48, 201) fluid(40, 202);
+}
+
+.c-brand .pat-contact__lede {
+  font-family: var(--font-secondary);
+  font-size: fluid(18, 22);
+  line-height: 1.545;
+}
+
+.pat-contact__info {
+  border-top: 1px solid var(--wp--preset--color--primary);
+  padding-block: fluid(40, 180) fluid(48, 214);
+}
+
+.pat-contact__points { padding-top: fluid(16, 28); }
+
+// Point titles are eyebrows (style guide: Google Sans Bold 16/28, tracked)
+.c-brand .pat-contact__point h3 {
+  color: var(--wp--preset--color--teal-2);
+  font-family: var(--font-primary);
+  font-size: fluid(14, 16);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.75;
+  text-transform: uppercase;
+}
+
+// ── Right column: photo with the form card over it ───────────────────────────
+.pat-contact__form-col {
+  display: flex;
+  justify-content: center;
+  padding: fluid(24, 113) fluid(16, 164) fluid(24, 158);
+  position: relative;
+}
+
+.pat-contact__photo {
+  inset: 0;
+  margin: 0;
+  position: absolute;
+
+  img {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  // Navy tint so the card and the photo read as one surface
+  &::after {
+    background: linear-gradient(180deg, rgba(0, 48, 87, 0.55) 0%, rgba(19, 30, 41, 0.75) 100%);
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+}
+
+.pat-contact__card {
+  align-self: flex-start;
+  background: var(--wp--preset--color--tld-black);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  max-width: 794px;
+  padding: fluid(24, 59) fluid(20, 69) fluid(28, 73);
+  position: relative;
+  width: 100%;
+}
+
+.c-brand .pat-contact__card-title {
+  font-size: fluid(22, 28);
+  line-height: 1.43;
+}
+
+// The submit button spans the form, as in the wireframe
+// (!important: Gravity Forms sizes the button from its own per-form variables)
+.pat-contact__card .gform_wrapper .gform_button { width: 100% !important; }
+
+// Consent text: small, with its link underlined
+.pat-contact__card .ginput_container_consent {
+  align-items: flex-start;
+  display: flex;
+  gap: 12px;
+
+  label {
+    font-size: 0.875rem;
+    line-height: 1.43;
+  }
+
+  a { color: inherit; text-decoration: underline; }
+}
+
+// ── Small screens ────────────────────────────────────────────────────────────
+// The grid collapse is in the GenerateBlocks styles (patterns/page-contact.php).
+@media (width < $bp-large) {
+  .pat-contact__intro,
+  .pat-contact__info { padding-inline: var(--grid-gutter); }
+}

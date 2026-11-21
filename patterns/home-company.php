@@ -6,6 +6,8 @@
  * Inserter: no
  * Description: Company copy and button beside two images, over the world map.
  */
+
+defined( 'ABSPATH' ) || exit;
 ?>
 <!-- wp:generateblocks/element {"uniqueId":"a0900100","tagName":"div","align":"full","className":"alignfull o-section pat-home-company"} -->
 <div class="alignfull o-section pat-home-company">
@@ -16,18 +18,18 @@
         <!-- wp:generateblocks/element {"uniqueId":"a0900300","tagName":"div","className":"pat-home-company__body","styles":{"display":"flex","flexDirection":"column","rowGap":"12px"},"css":".gb-element-a0900300{display:flex;flex-direction:column;row-gap:12px}"} -->
         <div class="gb-element-a0900300 pat-home-company__body">
             <!-- wp:launchpad/eyebrow-heading -->
-            <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">Eyebrow heading</span><span class="c-eyebrow-heading__text">55 Company congue mollis risuse steas heading lorest pellentesque</span></h2>
+            <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">About TLD Robotics</span><span class="c-eyebrow-heading__text">Autonomous Towing and Cargo Handling: From Proof of Concept To Proven at Scale</span></h2>
             <!-- /wp:launchpad/eyebrow-heading -->
             <!-- wp:paragraph -->
-            <p>Up to ~560 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris. Maecenas vitae mattis tellus. Nullam quis imperdiet augue. Vestibulum auctor ornare leo, non suscipit magna interdum eu. Curabitur pellentesque nibh nibh, at maximus ante fermentum sit amet. Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat placerat. In iaculis arcu eros, eget tempus orci facilisis id.</p>
+            <p>TLD Robotics, a division of TLD, builds fully driverless ground support equipment and fleet-management technology for airports and industrial sites. We bring together proven autonomy and decades of manufacturing and global service, so one accountable partner owns the vehicle, the technology, the deployment, and the support that follows. Today, our vehicles run at more than 35 active sites across four continents, moving materials safely, reliably, and at scale.</p>
             <!-- /wp:paragraph -->
-            <!-- wp:buttons -->
-            <div class="wp-block-buttons">
-                <!-- wp:button {"className":"c-btn--white-blue"} -->
-                <div class="wp-block-button c-btn--white-blue"><a class="wp-block-button__link wp-element-button" href="/about-us/">Button CTA to About</a></div>
-                <!-- /wp:button -->
+            <!-- wp:generateblocks/element {"uniqueId":"e0800100","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-e0800100{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->
+            <div class="gb-element-e0800100 c-buttons pat-buttons">
+                <!-- wp:generateblocks/text {"uniqueId":"e0800200","tagName":"a","htmlAttributes":{"href":"/about-us/"},"className":"c-btn c-btn--white"} -->
+                <a class="gb-text c-btn c-btn--white" href="/about-us/">Get to Know Us</a>
+                <!-- /wp:generateblocks/text -->
             </div>
-            <!-- /wp:buttons -->
+            <!-- /wp:generateblocks/element -->
         </div>
         <!-- /wp:generateblocks/element -->
 

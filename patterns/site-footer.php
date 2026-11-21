@@ -6,16 +6,18 @@
  * Description: Logo + description, two link columns, social links and the copyright bar. A pattern so the logo can use the theme URL.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $columns = array(
 	array(
-		'Autonomous Driving System' => '/ezfleet/',
-		'Autonomous Tow Tractor'    => '/eztow/',
-		'Autonomous Cargo Dolly'    => '/ezdolly/',
+		'Autonomous Driving System' => '/products/autonomous-driving-system/',
+		'Autonomous Tow Tractor'    => '/products/autonomous-tow-tractor/',
+		'Autonomous Cargo Dolly'    => '/products/autonomous-cargo-dolly/',
 	),
 	array(
 		'Use Cases'          => '/use-cases/',
 		'About TLD Robotics' => '/about-us/',
-		'News &amp; Insights' => '/news/',
+		'News &amp; Insights' => '/news-insights/',
 		'Contact'            => '/contact/',
 	),
 );
@@ -24,14 +26,14 @@ $social  = array(
 	'icon-youtube.svg'  => array( 'Follow Us On YouTube', 'https://www.youtube.com/' ),
 );
 ?>
-<!-- wp:group {"className":"c-site-footer","layout":{"type":"default"}} -->
-<div class="wp-block-group c-site-footer">
+<!-- wp:generateblocks/element {"uniqueId":"d1000100","tagName":"div","className":"c-site-footer pat-site-footer"} -->
+<div class="c-site-footer pat-site-footer">
 
-    <!-- wp:group {"className":"c-site-footer__top","layout":{"type":"default"}} -->
-    <div class="wp-block-group c-site-footer__top">
+    <!-- wp:generateblocks/element {"uniqueId":"d1000200","tagName":"div","className":"c-site-footer__top pat-site-footer__top"} -->
+    <div class="c-site-footer__top pat-site-footer__top">
 
-        <!-- wp:group {"className":"c-site-footer__brand","layout":{"type":"default"}} -->
-        <div class="wp-block-group c-site-footer__brand">
+        <!-- wp:generateblocks/element {"uniqueId":"d1000300","tagName":"div","className":"c-site-footer__brand pat-site-footer__brand"} -->
+        <div class="c-site-footer__brand pat-site-footer__brand">
             <!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"c-site-footer__logo"} -->
             <figure class="wp-block-image size-full c-site-footer__logo"><a href="/"><img src="<?php echo esc_url( get_theme_file_uri( 'img/home/logo-tld.svg' ) ); ?>" alt="TLD Robotics"/></a></figure>
             <!-- /wp:image -->
@@ -42,10 +44,10 @@ $social  = array(
             <p class="c-site-footer__group"><a href="https://alvest.fr/" target="_blank" rel="noreferrer noopener">An Alvest Group Company</a></p>
             <!-- /wp:paragraph -->
         </div>
-        <!-- /wp:group -->
+        <!-- /wp:generateblocks/element -->
 
-        <!-- wp:group {"className":"c-site-footer__nav","layout":{"type":"default"}} -->
-        <div class="wp-block-group c-site-footer__nav">
+        <!-- wp:generateblocks/element {"uniqueId":"d1000400","tagName":"div","className":"c-site-footer__nav pat-site-footer__nav"} -->
+        <div class="c-site-footer__nav pat-site-footer__nav">
             <?php foreach ( $columns as $links ) : ?>
             <!-- wp:list {"className":"c-site-footer__links"} -->
             <ul class="wp-block-list c-site-footer__links">
@@ -58,7 +60,7 @@ $social  = array(
             <!-- /wp:list -->
             <?php endforeach; ?>
         </div>
-        <!-- /wp:group -->
+        <!-- /wp:generateblocks/element -->
 
         <!-- wp:list {"className":"c-site-footer__social"} -->
         <ul class="wp-block-list c-site-footer__social">
@@ -71,11 +73,11 @@ $social  = array(
         <!-- /wp:list -->
 
     </div>
-    <!-- /wp:group -->
+    <!-- /wp:generateblocks/element -->
 
     <!-- wp:paragraph {"align":"center","className":"c-site-footer__copyright"} -->
     <p class="has-text-align-center c-site-footer__copyright">Copyright © <?php echo esc_html( gmdate( 'Y' ) ); ?> TLD Robotics. All Rights Reserved. <a href="/terms-and-conditions/">Terms and Conditions</a> | <a href="/privacy-policy/">Privacy Policy</a></p>
     <!-- /wp:paragraph -->
 
 </div>
-<!-- /wp:group -->
+<!-- /wp:generateblocks/element -->

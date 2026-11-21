@@ -7,6 +7,8 @@
  * Description: Two-row split hero: intro copy beside a video poster, then an image beside the EZFleet copy, closed by a band of three icon statements. Images bleed to the viewport edges.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $features = array(
 	'See vehicle locations, mission progress, battery levels, and arrival estimates live.',
 	'Manage TLD Robotics’ vehicles and other compatible driverless vehicles from one interface.',

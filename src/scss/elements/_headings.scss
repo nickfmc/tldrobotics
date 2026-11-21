@@ -14,8 +14,6 @@ h6,
 .h6-style {
   color: var(--heading-color);
   font-family: var(--font-secondary);
-  font-weight: 700;
-  line-height: var(--line-height-tight);
   margin: 0 0 1.5rem 0;
 }
 
@@ -35,31 +33,11 @@ h6 a,
 }
 
 // Base heading styles
-h1 {
-  font-size: clamped(45px, 56px);
+@for $i from 1 through 6 {
+  h#{$i} { @include heading-level($i); }
 }
 
-h2 {
-  font-size: clamped(45px, 56px);
-}
-
-h3 {
-  font-size: clamped(38px, 48px);
-}
-
-h4 {
-  font-size: clamped(32px, 40px);
-}
-
-h5 {
-  font-size: clamped(24px, 28px);
-  margin-bottom: 1.2rem;
-}
-
-h6 {
-  font-size: clamped(20px, 22px);
-}
-
+h5 { margin-bottom: 1.2rem; }
 // Add extra spacing when headings follow paragraphs
 p:not(.is-style-eyebrow)+h1,
 p:not(.is-style-eyebrow)+.h1-style,
@@ -100,78 +78,17 @@ ul+.h6-style {
   margin-top: 2.8rem;
 }
 
-// Style classes with higher specificity
-.wp-block-post-content .h1-style,
-.h1-style,
-.is-style-h1-style {
-  line-height: var(--line-height-tight);
-  font-size: clamped(35px, 56px);
-  font-weight: 700;
-  letter-spacing: -0.48px;
+// "H1 Style" - "H6 Style" block styles (GenerateBlocks Headline, Eyebrow
+// Heading): the look of another level, the tag stays as it is.
+@for $i from 1 through 6 {
+  .wp-block-post-content .h#{$i}-style,
+  .h#{$i}-style,
+  .is-style-h#{$i}-style {
+    @include heading-level($i);
 
-  @media(width >=$bp-medium) {
-    font-size: clamped(45px, 56px);
+    @if $i == 5 { margin-bottom: 1.2rem; }
   }
 }
-
-.wp-block-post-content .h2-style,
-.h2-style,
-.is-style-h2-style {
-  line-height: var(--line-height-tight);
-  font-size: clamped(35px, 56px);
-  font-weight: 700;
-
-  letter-spacing: -0.48px;
-
-  @media(width >=$bp-medium) {
-    font-size: clamped(45px, 56px);
-  }
-
-}
-
-.wp-block-post-content .h3-style,
-.h3-style,
-.is-style-h3-style {
-  line-height: var(--line-height-tight);
-  font-size: clamped(38px, 48px);
-  letter-spacing: -0.48px;
-  font-weight: 700;
-
-
-}
-
-.wp-block-post-content .h4-style,
-.h4-style,
-.is-style-h4-style {
-  line-height: var(--line-height-tight);
-  font-size: clamped(32px, 40px);
-  letter-spacing: -0.48px;
-  font-weight: 700;
-
-
-}
-
-.wp-block-post-content .h5-style,
-.h5-style,
-.is-style-h5-style {
-  line-height: var(--line-height-tight);
-  font-size: clamped(24px, 27px);
-  letter-spacing: -0.48px;
-  margin-bottom: 1.2rem;
-  font-weight: 700;
-
-}
-
-.wp-block-post-content .h6-style,
-.h6-style,
-.is-style-h6-style {
-  line-height: var(--line-height-tight);
-  font-size: clamped(20px, 22px);
-  letter-spacing: -0.48px;
-  font-weight: 700;
-
-}
-
 .is-eyebrow,
 h1.is-eyebrow,
 .h1-style.is-eyebrow,

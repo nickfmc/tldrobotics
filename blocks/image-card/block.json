@@ -1,0 +1,54 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "launchpad/image-card",
+    "title": "Image Card",
+    "category": "myblocks",
+    "description": "Photo card with an eyebrow and title. Hovering or focusing the card fades to a gradient face with a cut-out image, text and button.",
+    "keywords": ["card", "image", "product", "hover", "reveal"],
+    "supports": {
+        "html": false,
+        "anchor": true
+    },
+    "attributes": {
+        "imageId": {
+            "type": "number",
+            "default": 0
+        },
+        "imageUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "imageAlt": {
+            "type": "string",
+            "default": ""
+        },
+        "revealImageId": {
+            "type": "number",
+            "default": 0
+        },
+        "revealImageUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "revealImageAlt": {
+            "type": "string",
+            "default": ""
+        },
+        "eyebrow": {
+            "type": "string",
+            "default": ""
+        },
+        "title": {
+            "type": "string",
+            "default": ""
+        },
+        "headingLevel": {
+            "type": "string",
+            "default": "h3"
+        }
+    },
+    "textdomain": "launchpad",
+    "editorScript": "file:../../build/image-card.js",
+    "render": "file:./render.php"
+}

@@ -7,6 +7,8 @@
  * Description: Split section head (eyebrow heading left, intro right) above a Media Accordion: opening an item swaps the image on the right.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $items = array(
 	array( 'Keep Materials Flowing', 'application-industrial.webp', 'Support continuous material movement with technology built for everyday operations. Precise positioning and intelligent path planning help vehicles navigate their routes safely and efficiently; and help teams focus on getting materials where they need to go.' ),
 	array( 'Protect People in Shared Workspaces', 'company-2.webp', 'Bring driverless vehicles into areas where people and other traffic are already working. Real-time, 360° obstacle detection and an integrated safety chain help vehicles respond predictably, with redundant braking paths and continuous self-diagnostics-built in.' ),
@@ -35,10 +37,10 @@ $items = array(
             <?php foreach ( $items as $i => $item ) : ?>
             <?php
             $image = launchpad_pattern_image( $item[1] );
-            $attrs = array_filter( array( 'mediaId' => $image['id'], 'isOpen' => 2 === $i ) );
+            $attrs = array_filter( array( 'mediaId' => $image['id'], 'isOpen' => 0 === $i ) );
             ?>
             <!-- wp:launchpad/media-accordion-item<?php echo $attrs ? ' ' . wp_json_encode( $attrs ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> -->
-            <details class="wp-block-launchpad-media-accordion-item c-media-accordion__item"<?php echo 2 === $i ? ' open' : ''; ?>><summary class="c-media-accordion__summary"><h3 class="c-media-accordion__title"><?php echo esc_html( $item[0] ); ?></h3></summary><div class="c-media-accordion__panel"><figure class="c-media-accordion__media"><img src="<?php echo esc_url( $image['url'] ); ?>" alt=""<?php echo $image['id'] ? ' class="wp-image-' . (int) $image['id'] . '"' : ''; ?>/></figure><div class="c-media-accordion__content">
+            <details class="wp-block-launchpad-media-accordion-item c-media-accordion__item"<?php echo 0 === $i ? ' open' : ''; ?>><summary class="c-media-accordion__summary"><h3 class="c-media-accordion__title"><?php echo esc_html( $item[0] ); ?></h3></summary><div class="c-media-accordion__panel"><figure class="c-media-accordion__media"><img src="<?php echo esc_url( $image['url'] ); ?>" alt=""<?php echo $image['id'] ? ' class="wp-image-' . (int) $image['id'] . '"' : ''; ?>/></figure><div class="c-media-accordion__content">
                 <!-- wp:paragraph -->
                 <p><?php echo esc_html( $item[2] ); ?></p>
                 <!-- /wp:paragraph -->

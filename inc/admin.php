@@ -3,6 +3,8 @@
  * Admin area customizations: dashboard, menus, login page, ACF tweaks.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 
 /*------------------------------------*\
     DASHBOARD

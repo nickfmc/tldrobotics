@@ -2,9 +2,11 @@
 /**
  * News custom post type + News Category taxonomy.
  *
- * URLs: /news/ (archive), /news/{slug}/ (single), /news-category/{term}/ (term archive).
- * Matches the old tracteasy.com structure so redirects only need to cover changed slugs.
+ * URLs: /news-insights/ (archive), /news-insights/{slug}/ (single), /news-category/{term}/ (term archive).
+ * Follows the keyword map (PAN, 11.12.2026); old tracteasy.com /news/{slug}/ URLs need 301s.
  */
+
+defined( 'ABSPATH' ) || exit;
 
 // register News custom post type
 add_action( 'init', 'gdt_news_reg' );
@@ -39,9 +41,9 @@ function gdt_news_reg() {
     'query_var'            => true,
     'menu_position'        => 5,
     'menu_icon'            => 'dashicons-megaphone',
-    'rewrite'              => array( 'slug' => 'news', 'with_front' => false ),
+    'rewrite'              => array( 'slug' => 'news-insights', 'with_front' => false ),
     'capability_type'      => 'post',
-    'has_archive'          => 'news',
+    'has_archive'          => 'news-insights',
     'hierarchical'         => false,
     'supports'             => array( 'title', 'editor', 'excerpt', 'author', 'thumbnail', 'revisions', 'custom-fields' )
   );
@@ -76,11 +78,19 @@ function gdt_news_reg() {
   register_taxonomy( 'news-category', array( 'news' ), $args );
 
   // Meta (read-only migration data + read time for the single hero).
-  foreach ( array( 'news_location', 'news_read_time', 'news_source_url', 'news_original_author' ) as $key ) {
+  // Only the keys bound in templates are exposed over REST; the migration
+  // source URL and original author stay server-side.
+  $news_meta = array(
+    'news_location'        => true,
+    'news_read_time'       => true,
+    'news_source_url'      => false,
+    'news_original_author' => false,
+  );
+  foreach ( $news_meta as $key => $in_rest ) {
     register_post_meta( 'news', $key, array(
       'type'              => 'string',
       'single'            => true,
-      'show_in_rest'      => true,
+      'show_in_rest'      => $in_rest,
       'sanitize_callback' => 'sanitize_text_field',
       'auth_callback'     => function () { return current_user_can( 'edit_posts' ); },
     ) );
@@ -92,7 +102,7 @@ function gdt_news_reg() {
  * Flush rewrites once after the CPT is first registered (or its rules change).
  */
 function gdt_news_flush_rewrites() {
-  $version = '1';
+  $version = '2';
   if ( get_option( 'gdt_news_rewrite_version' ) !== $version ) {
     flush_rewrite_rules( false );
     update_option( 'gdt_news_rewrite_version', $version );
@@ -169,10 +179,11 @@ add_filter( 'found_posts', 'gdt_news_archive_found_posts', 10, 2 );
 
 /**
  * Filter pills (core/categories with class c-news-filters__list): prepend an
- * "All" pill that links to the archive and is current on /news/.
+ * "All" pill that links to the archive and is current on /news-insights/.
  */
 function gdt_news_filters_all_pill( string $html, array $block ): string {
-  if ( false === strpos( $block['attrs']['className'] ?? '', 'c-news-filters__list' ) ) {
+  if ( 'news-category' !== ( $block['attrs']['taxonomy'] ?? '' )
+    || false === strpos( $block['attrs']['className'] ?? '', 'c-news-filters__list' ) ) {
     return $html;
   }
   $current = is_post_type_archive( 'news' ) ? ' current-cat' : '';
@@ -183,28 +194,31 @@ add_filter( 'render_block_core/categories', 'gdt_news_filters_all_pill', 10, 2 )
 
 
 /**
- * Query loop tweaks keyed off a custom flag in the query block's "query" attribute
- * (the editor keeps unknown keys, and they reach post-template via context):
+ * GenerateBlocks Query tweaks keyed off a custom flag in the block's "query" attribute
+ * (the editor keeps unknown keys):
  * - "newsFeatured": true → the newest news post, within the current category on
  *   category archives (the archive grid skips this same post).
  * - "newsRelated": true → 3 news posts excluding the current one, same category first.
  */
-function gdt_news_query_loop_vars( array $query, WP_Block $block ): array {
-  if ( ! empty( $block->context['query']['newsFeatured'] ) ) {
+function gdt_news_gb_query_args( array $args, array $attributes ): array {
+  $flags = $attributes['query'] ?? array();
+  unset( $args['newsFeatured'], $args['newsRelated'] );
+
+  if ( ! empty( $flags['newsFeatured'] ) ) {
     if ( is_tax( 'news-category' ) ) {
-      $query['tax_query'] = array( array( 'taxonomy' => 'news-category', 'terms' => get_queried_object_id() ) );
+      $args['tax_query'] = array( array( 'taxonomy' => 'news-category', 'terms' => get_queried_object_id() ) );
     }
-    return $query;
+    return $args;
   }
 
-  if ( empty( $block->context['query']['newsRelated'] ) ) {
-    return $query;
+  if ( empty( $flags['newsRelated'] ) ) {
+    return $args;
   }
 
   $current = get_queried_object_id();
-  $query['post_type']      = 'news';
-  $query['posts_per_page'] = 3;
-  $query['post__not_in']   = array( $current );
+  $args['post_type']      = 'news';
+  $args['posts_per_page'] = 3;
+  $args['post__not_in']   = array( $current );
 
   $terms = wp_get_post_terms( $current, 'news-category', array( 'fields' => 'ids' ) );
   if ( $terms && ! is_wp_error( $terms ) ) {
@@ -224,10 +238,10 @@ function gdt_news_query_loop_vars( array $query, WP_Block $block ): array {
         'fields'         => 'ids',
       ) ) );
     }
-    $query['post__in'] = $same ?: array( 0 );
-    $query['orderby']  = 'post__in';
+    $args['post__in'] = $same ?: array( 0 );
+    $args['orderby']  = 'post__in';
   }
 
-  return $query;
+  return $args;
 }
-add_filter( 'query_loop_block_query_vars', 'gdt_news_query_loop_vars', 10, 2 );
+add_filter( 'generateblocks_query_wp_query_args', 'gdt_news_gb_query_args', 10, 2 );

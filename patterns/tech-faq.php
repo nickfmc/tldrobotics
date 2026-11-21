@@ -7,6 +7,8 @@
  * Description: Light FAQ section: bordered intro panel with a contact button beside two Accordion blocks.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $columns = array(
 	array(
 		array( 'What is EZFleet?', 'EZFleet is TLD Robotics’ fleet management software for coordinating driverless vehicles, including EZTow and EZDolly. It brings mission assignment, live vehicle supervision, and performance reporting into one system. Operators can see where vehicles are, what they’re working on, and how missions are progressing, helping teams coordinate material movement across airport and industrial sites.', false ),
@@ -36,13 +38,13 @@ $columns = array(
             <!-- wp:paragraph {"className":"is-style-subhead"} -->
             <p class="is-style-subhead">Learn how our ADS technology guides vehicle movement and how EZFleet supports fleet oversight. For questions about a particular route or operating environment, talk with our team.</p>
             <!-- /wp:paragraph -->
-            <!-- wp:buttons -->
-            <div class="wp-block-buttons">
-                <!-- wp:button {"className":"c-btn--blue"} -->
-                <div class="wp-block-button c-btn--blue"><a class="wp-block-button__link wp-element-button" href="/contact/">Contact Us</a></div>
-                <!-- /wp:button -->
+            <!-- wp:generateblocks/element {"uniqueId":"e1600100","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-e1600100{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->
+            <div class="gb-element-e1600100 c-buttons pat-buttons">
+                <!-- wp:generateblocks/text {"uniqueId":"e1600200","tagName":"a","htmlAttributes":{"href":"/contact/"},"className":"c-btn c-btn--blue"} -->
+                <a class="gb-text c-btn c-btn--blue" href="/contact/">Contact Us</a>
+                <!-- /wp:generateblocks/text -->
             </div>
-            <!-- /wp:buttons -->
+            <!-- /wp:generateblocks/element -->
         </div>
         <!-- /wp:generateblocks/element -->
 

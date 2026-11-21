@@ -1,0 +1,16 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "launchpad/testimonials",
+    "title": "Testimonials",
+    "category": "myblocks",
+    "description": "Testimonial slider: shows one quote at a time with previous and next buttons. Add one Testimonial per quote.",
+    "keywords": ["testimonial", "quote", "slider", "review"],
+    "supports": {
+        "html": false,
+        "anchor": true
+    },
+    "textdomain": "launchpad",
+    "editorScript": "file:../../build/testimonials.js",
+    "render": "file:./render.php"
+}
