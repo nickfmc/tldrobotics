@@ -13,15 +13,15 @@ defined( 'ABSPATH' ) || exit;
 $lead  = array( 'Centimeter-Level Positioning', 'Mapping and sensor fusion establish the vehicle’s location' );
 $specs = array(
 	array( 'Level 4', 'Autonomous vehicle safety operations' ),
-	array( 'CE-Marked Safety Chain', 'Dedicated safety hardware and software govern vehicle responses' ),
+	array( 'CE-Marked Safety Chain', 'A dedicated safety controller oversees the vehicle, adding a second layer of safety' ),
 	array( 'Self-Diagnostics', 'Continuously monitors the safety system' ),
-	array( 'Camera, LiDAR, & Radar', 'Complementary sensors detect people, objects, and obstacles.' ),
+	array( 'Layered Obstacle Detection', 'Volumetric LiDAR slows the vehicle, and independent safety LiDARs stop it if needed' ),
 	array( 'Redundant Braking Paths', 'Built into the safety architecture' ),
 	array( 'Integrated Autonomy', 'Localization, perception, planning, and safety work together' ),
-	array( '360° Perception', 'Sensors monitor the environment around the vehicle' ),
-	array( '370,000+', 'Miles managed by EZFleet' ),
+	array( 'Up to 360° Perception', 'Sensors monitor the environment around the vehicle' ),
+	array( '10+ Years', 'Of autonomous driving proven on public roads, factories, ports, and airports' ),
 	array( 'Intelligent Path Planning', 'Evaluates conditions and determines a path' ),
-	array( '35+', 'Active airport and industrial sites' ),
+	array( '35+', 'Active airport and industrial sites where autonomous vehicles are already at work' ),
 );
 ?>
 <!-- wp:generateblocks/element {"uniqueId":"b0300100","tagName":"div","align":"full","className":"alignfull o-section pat-tech-specs"} -->
@@ -37,7 +37,7 @@ $specs = array(
             <!-- /wp:launchpad/eyebrow-heading -->
 
             <!-- wp:paragraph -->
-            <p>Centimeter-level positioning, 360° perception, and redundant safety controls support precise, predictable vehicle movement. Explore the technical capabilities that make driverless operation possible across airport and industrial environments</p>
+            <p>Centimeter-level positioning, up to 360° perception, and redundant safety controls support precise, predictable vehicle movement. Explore the technical capabilities that make driverless operation possible across airport and industrial environments.</p>
             <!-- /wp:paragraph -->
 
             <!-- wp:generateblocks/element {"uniqueId":"e1900100","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-e1900100{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->

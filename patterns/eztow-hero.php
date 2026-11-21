@@ -9,6 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
+$icons    = array( 'icon-tow-shifts.svg', 'icon-tow-routing.svg', 'icon-tow-traffic.svg' );
 $features = array(
 	'Keep materials moving across shifts with autonomous towing built for always-on operation.',
 	'Enable continuous routing across locations using existing infrastructure and systems.',
@@ -28,7 +29,7 @@ $features = array(
 
     <?php echo launchpad_pattern_image_block( 'hero-standin.webp', array( 'class' => 'pat-tech-hero__media pat-tech-hero__media--video', 'alt' => 'Play the EZTow video', 'href' => '#' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
-    <?php echo launchpad_pattern_image_block( 'eztow/eztow-hero.webp', array( 'class' => 'pat-tech-hero__media', 'alt' => 'EZTow autonomous tow tractor seen from the side' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+    <?php echo launchpad_pattern_image_block( 'eztow/eztow-hero-side.webp', array( 'class' => 'pat-tech-hero__media', 'alt' => 'EZTow autonomous tow tractor seen from the side' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
     <!-- wp:generateblocks/element {"uniqueId":"f0100300","tagName":"div","className":"pat-tech-hero__copy","styles":{"display":"flex","flexDirection":"column","rowGap":"clamp(16px,1vw,24px)","alignSelf":"center"},"css":".gb-element-f0100300{align-self:center;display:flex;flex-direction:column;row-gap:clamp(16px,1vw,24px)}"} -->
     <div class="gb-element-f0100300 pat-tech-hero__copy">
@@ -55,7 +56,7 @@ $features = array(
         <!-- wp:generateblocks/element {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"div","className":"pat-tech-feature","styles":{"display":"flex","alignItems":"flex-start","columnGap":"clamp(16px,1.167vw,28px)"},"css":".gb-element-<?php echo esc_attr( $gb ); ?>{align-items:flex-start;column-gap:clamp(16px,1.167vw,28px);display:flex}"} -->
         <div class="gb-element-<?php echo esc_attr( $gb ); ?> pat-tech-feature">
             <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"pat-tech-icon"} -->
-            <figure class="wp-block-image size-full pat-tech-icon"><img src="<?php echo esc_url( get_theme_file_uri( 'img/home/icon-benefit-' . ( $i + 1 ) . '.svg' ) ); ?>" alt=""/></figure>
+            <figure class="wp-block-image size-full pat-tech-icon"><img src="<?php echo esc_url( get_theme_file_uri( 'img/eztow/' . $icons[ $i ] ) ); ?>" alt=""/></figure>
             <!-- /wp:image -->
             <!-- wp:paragraph {"className":"pat-tech-feature__text"} -->
             <p class="pat-tech-feature__text"><?php echo esc_html( $feature ); ?></p>

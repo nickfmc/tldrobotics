@@ -14,13 +14,13 @@ $promos = array(
 		'Add Towing Capacity Without Adding Drivers with EZTow',
 		'Free drivers from manual, repetitive towing runs with EZTow, our all-electric, driverless tow tractor. Move materials through buildings and across outdoor work areas in rain or shine with ADS technology that supports each trip with precise positioning, obstacle detection, and integrated safety control.',
 		'Explore EZTow',
-		'product-eztow.webp',
+		'technology/ezfleet-promo-eztow.webp',
 	),
 	array(
 		'Automate Cargo Loading and Transfers With EZDolly',
-		'Carry containers and pallets up to 15,000 lbs with EZDolly, an all-electric, fully driverless dolly with powered load transfer and ADS technology. Connect EZDolly to EZFleet to manage missions and monitor vehicle activity alongside the rest of your compatible fleet',
+		'Carry containers and pallets up to 15,000 lbs with EZDolly, an all-electric, fully driverless dolly with powered load transfer and ADS technology. Connect EZDolly to EZFleet to manage missions and monitor vehicle activity alongside the rest of your compatible fleet.',
 		'Explore EZDolly',
-		'product-ezdolly.webp',
+		'technology/ezfleet-promo-ezdolly.webp',
 	),
 );
 ?>
@@ -43,8 +43,8 @@ $promos = array(
             <!-- wp:generateblocks/element {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-<?php echo esc_attr( $gb ); ?>{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->
             <div class="gb-element-<?php echo esc_attr( $gb ); ?> c-buttons pat-buttons">
                 <?php $gb = sprintf( 'e18002%02x', $b2 = ( $b2 ?? 0 ) + 1 ); ?>
-                <!-- wp:generateblocks/text {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"a","htmlAttributes":{"href":"#"},"className":"c-btn c-btn--blue"} -->
-                <a class="gb-text c-btn c-btn--blue" href="#"><?php echo esc_html( $promo[2] ); ?></a>
+                <!-- wp:generateblocks/text {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"a","htmlAttributes":{"href":"#"},"className":"c-btn c-btn--white"} -->
+                <a class="gb-text c-btn c-btn--white" href="#"><?php echo esc_html( $promo[2] ); ?></a>
                 <!-- /wp:generateblocks/text -->
             </div>
             <!-- /wp:generateblocks/element -->

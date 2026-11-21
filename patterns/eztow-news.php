@@ -20,8 +20,8 @@ defined( 'ABSPATH' ) || exit;
 
         <!-- wp:generateblocks/element {"uniqueId":"f0b00100","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-f0b00100{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->
         <div class="gb-element-f0b00100 c-buttons pat-buttons">
-            <!-- wp:generateblocks/text {"uniqueId":"f0b00200","tagName":"a","htmlAttributes":{"href":"/news-insights/"},"className":"c-btn c-btn--blue"} -->
-            <a class="gb-text c-btn c-btn--blue" href="/news-insights/">Read More</a>
+            <!-- wp:generateblocks/text {"uniqueId":"f0b00200","tagName":"a","htmlAttributes":{"href":"/news-insights/"},"className":"c-btn c-btn--white"} -->
+            <a class="gb-text c-btn c-btn--white" href="/news-insights/">Read More</a>
             <!-- /wp:generateblocks/text -->
         </div>
         <!-- /wp:generateblocks/element -->

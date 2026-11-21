@@ -15,6 +15,18 @@
   @return clamp(#{$min}px, #{math.div($max, 24)}vw, #{$max}px);
 }
 
+// Corner glow for the approved product designs: a quarter ellipse anchored at
+// $at that fades out to the edges of its box.
+@function tech-glow($color, $at) {
+  @return radial-gradient(100% 100% at #{$at}, rgba($color, 0.95) 0%, rgba($color, 0.4) 42%, rgba($color, 0) 100%);
+}
+
+$tech-teal: #00939d; // Robotics Teal
+$tech-blue: #014f9a; // TLD Blue
+
+// Pages built to the approved product design (EZFleet, EZDolly, EZTow).
+$approved: ":is(.pat-tech, .pat-dolly, .pat-tow)";
+
 // .c-brand: other pages that use the homepage system (e.g. the News archive).
 .c-home,
 .c-brand {
@@ -431,7 +443,7 @@
   position: relative;
   z-index: 1;
   padding-block: 1.5rem;
-  padding-right: fluid(24, 240);
+  padding-right: fluid(24, 61);
 
   p { color: inherit; }
 }
@@ -445,7 +457,18 @@
   line-height: 1.545;
 }
 
-.pat-home-cta__row {
+// The copy keeps its design width (--cta-text) and the buttons sit right
+// beside it; spare room in the bar falls to the right, over the circuit graphic.
+// When the copy would drop under 420px the buttons wrap below it instead.
+.pat-home-cta .pat-home-cta__row {
+  column-gap: fluid(20, 32);
+  flex-wrap: wrap;
+  row-gap: 16px;
+
+  > p {
+    flex: 1 1 420px;
+    max-width: var(--cta-text, 802px);
+  }
 
   .c-buttons { flex: 0 0 auto; gap: 24px; }
 }
@@ -549,4 +572,7 @@
   }
 
   .pat-home-cta__body { padding-inline: 1.5rem; }
+
+  // Stacked: the copy takes its natural height
+  .pat-home-cta .pat-home-cta__row > p { flex: 0 1 auto; max-width: none; }
 }

@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 $columns = array(
 	array(
 		array( 'What is EZTow?', array( 'EZTow is an all-electric, driverless tow tractor for airports, industrial facilities, and logistics sites. It pulls baggage carts and material-handling trailers along defined indoor and outdoor routes, including routes shared with other vehicles and pedestrians. Automating these towing runs reduces repetitive driving, controls transport costs, and frees your team for other work on site. Manual driving remains available for tasks that call for an operator at the wheel.' ), false ),
-		array( 'What is an autonomous driving tow tractor?', array( 'An autonomous tow tractor uses onboard sensors and navigation software to pull carts or trailers along defined routes without a person driving each trip. It automates the driving portion of material transport. Loading, unloading, and trailer connections may still involve manual intervention unless those tasks are also automated.' ), true ),
+		array( 'What is an autonomous driving tow tractor?', array( 'An autonomous driving tow tractor uses onboard sensors and navigation software to pull carts or trailers along defined routes without a person driving each trip. It automates the driving portion of material transport. Loading, unloading, and trailer connections may still involve manual intervention unless those tasks are also automated.' ), true ),
 		array( 'How does TLD Robotics’ EZTow work?', array( 'EZTow works by using LiDAR, cameras, satellite positioning, and motion sensors to locate itself, detect obstacles, and follow defined towing routes. Its autonomous driving system controls steering, speed, and braking while the tractor pulls attached carts or trailers between designated points. A safety controller, emergency stops, and audible and visual signals support operation in mixed traffic, within specified load, speed, and environmental limits. By integrating EZTow with TLD Robotics’ EZFleet, your team can assign missions and monitor vehicle activity from one control center.' ), false ),
 		array( 'What is EZTow’s physical towing capacity?', array( 'EZTow has an autonomous towing capacity of up to 14 metric tons (28,000 lbs) for standard ongoing autonomous logistics. Under specific configurations, its maximum physical towing threshold can reach up to 20 tons (40,000 lbs). It generates a rated drawbar pull of 2,000 daN (4,500 lbf), allowing it to haul multiple heavy baggage or cargo carts simultaneously, far outperforming standard forklifts or pickup trucks.' ), false ),
 	),
@@ -25,16 +25,16 @@ $columns = array(
 	),
 );
 ?>
-<!-- wp:generateblocks/element {"uniqueId":"f0c00100","tagName":"div","align":"full","className":"alignfull o-section pat-product-faq"} -->
-<div class="alignfull o-section pat-product-faq">
+<!-- wp:generateblocks/element {"uniqueId":"f0c00100","tagName":"div","align":"full","className":"alignfull o-section pat-tech-faq"} -->
+<div class="alignfull o-section pat-tech-faq">
 
-    <!-- wp:generateblocks/element {"uniqueId":"f0c00200","tagName":"div","className":"pat-product-faq__inner","styles":{"display":"grid","gridTemplateColumns":"repeat(3,minmax(0,1fr))","columnGap":"clamp(24px,1.583vw,38px)","rowGap":"clamp(24px,1.583vw,38px)","alignItems":"start","@media (max-width:1319px)":{"gridTemplateColumns":"repeat(2,minmax(0,1fr))"},"@media (max-width:767px)":{"gridTemplateColumns":"minmax(0,1fr)"}},"css":".gb-element-f0c00200{align-items:start;column-gap:clamp(24px,1.583vw,38px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:clamp(24px,1.583vw,38px)}@media (max-width:1319px){.gb-element-f0c00200{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:767px){.gb-element-f0c00200{grid-template-columns:minmax(0,1fr)}}"} -->
-    <div class="gb-element-f0c00200 pat-product-faq__inner">
+    <!-- wp:generateblocks/element {"uniqueId":"f0c00200","tagName":"div","className":"pat-tech-faq__inner","styles":{"display":"grid","gridTemplateColumns":"repeat(3,minmax(0,1fr))","columnGap":"clamp(24px,1.583vw,38px)","rowGap":"clamp(24px,1.583vw,38px)","alignItems":"start","@media (max-width:1319px)":{"gridTemplateColumns":"repeat(2,minmax(0,1fr))"},"@media (max-width:767px)":{"gridTemplateColumns":"minmax(0,1fr)"}},"css":".gb-element-f0c00200{align-items:start;column-gap:clamp(24px,1.583vw,38px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:clamp(24px,1.583vw,38px)}@media (max-width:1319px){.gb-element-f0c00200{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:767px){.gb-element-f0c00200{grid-template-columns:minmax(0,1fr)}}"} -->
+    <div class="gb-element-f0c00200 pat-tech-faq__inner">
 
-        <!-- wp:generateblocks/element {"uniqueId":"f0c00300","tagName":"div","className":"pat-product-faq__intro","styles":{"display":"flex","flexDirection":"column","rowGap":"12px"},"css":".gb-element-f0c00300{display:flex;flex-direction:column;row-gap:12px}"} -->
-        <div class="gb-element-f0c00300 pat-product-faq__intro">
-            <!-- wp:heading {"className":"pat-product-faq__title"} -->
-            <h2 class="wp-block-heading pat-product-faq__title">Frequently Asked Questions</h2>
+        <!-- wp:generateblocks/element {"uniqueId":"f0c00300","tagName":"div","className":"pat-tech-faq__intro","styles":{"display":"flex","flexDirection":"column","rowGap":"12px"},"css":".gb-element-f0c00300{display:flex;flex-direction:column;row-gap:12px}"} -->
+        <div class="gb-element-f0c00300 pat-tech-faq__intro">
+            <!-- wp:heading {"className":"pat-tech-faq__title"} -->
+            <h2 class="wp-block-heading pat-tech-faq__title">Frequently Asked Questions</h2>
             <!-- /wp:heading -->
             <!-- wp:paragraph {"className":"is-style-subhead"} -->
             <p class="is-style-subhead">Get answers to some of the most frequently asked questions about EZTow. From how driverless towing works to where it fits in your operation, if you’re asking, we’re answering.</p>

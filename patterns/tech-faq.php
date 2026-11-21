@@ -40,8 +40,8 @@ $columns = array(
             <!-- /wp:paragraph -->
             <!-- wp:generateblocks/element {"uniqueId":"e1600100","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-e1600100{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->
             <div class="gb-element-e1600100 c-buttons pat-buttons">
-                <!-- wp:generateblocks/text {"uniqueId":"e1600200","tagName":"a","htmlAttributes":{"href":"/contact/"},"className":"c-btn c-btn--blue"} -->
-                <a class="gb-text c-btn c-btn--blue" href="/contact/">Contact Us</a>
+                <!-- wp:generateblocks/text {"uniqueId":"e1600200","tagName":"a","htmlAttributes":{"href":"/contact/"},"className":"c-btn c-btn--white"} -->
+                <a class="gb-text c-btn c-btn--white" href="/contact/">Contact Us</a>
                 <!-- /wp:generateblocks/text -->
             </div>
             <!-- /wp:generateblocks/element -->

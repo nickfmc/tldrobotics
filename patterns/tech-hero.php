@@ -9,10 +9,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
+$icons    = array( 'icon-fleet-live.svg', 'icon-fleet-interface.svg', 'icon-fleet-alerts.svg' );
 $features = array(
-	'See vehicle locations, mission progress, battery levels, and arrival estimates live.',
-	'Manage TLD Robotics’ vehicles and other compatible driverless vehicles from one interface.',
-	'Centimeter-level positioning helps vehicles determine where they are and where they need to go.',
+	'See vehicle locations, alerts, mission progress, battery levels, and arrival estimates live.',
+	'Manage your entire driverless fleet from one intuitive interface.',
+	'Receive alerts in real-time and resolve issues remotely, without sending someone into the field.',
 );
 ?>
 <!-- wp:generateblocks/element {"uniqueId":"b0100100","tagName":"div","align":"full","className":"alignfull pat-tech-hero","styles":{"display":"grid","gridTemplateColumns":"minmax(0,1216fr) minmax(0,1184fr)","@media (max-width:991px)":{"gridTemplateColumns":"minmax(0,1fr)"}},"css":".gb-element-b0100100{display:grid;grid-template-columns:minmax(0,1216fr) minmax(0,1184fr)}@media (max-width:991px){.gb-element-b0100100{grid-template-columns:minmax(0,1fr)}}"} -->
@@ -25,23 +26,26 @@ $features = array(
         <!-- /wp:launchpad/eyebrow-heading -->
 
         <!-- wp:paragraph {"className":"pat-tech-hero__lede"} -->
-        <p class="pat-tech-hero__lede">Move materials with software that’s built for the demands of airport and industrial operations. TLD Robotics’ automated driving system brings together precise positioning, 360° perception, path planning, and an integrated safety chain to guide vehicles through their working environment safely and efficiently.</p>
+        <p class="pat-tech-hero__lede">Move materials with software that’s built for the demands of airport and industrial operations. TLD Robotics’ automated driving system brings together precise positioning, up to 360° perception, path planning, and an integrated safety chain to guide vehicles through their working environment safely and efficiently.</p>
         <!-- /wp:paragraph -->
     </div>
     <!-- /wp:generateblocks/element -->
 
     <?php echo launchpad_pattern_image_block( 'hero-standin.webp', array( 'class' => 'pat-tech-hero__media pat-tech-hero__media--video', 'alt' => 'Play the autonomous driving system video', 'href' => '#' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
-    <?php echo launchpad_pattern_image_block( 'product-ezfleet.webp', array( 'class' => 'pat-tech-hero__media' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+    <?php echo launchpad_pattern_image_block( 'technology/ezfleet-control-center.webp', array( 'class' => 'pat-tech-hero__media' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
     <!-- wp:generateblocks/element {"uniqueId":"b0100300","tagName":"div","className":"pat-tech-hero__copy","styles":{"display":"flex","flexDirection":"column","rowGap":"clamp(16px,1vw,24px)","alignSelf":"center"},"css":".gb-element-b0100300{align-self:center;display:flex;flex-direction:column;row-gap:clamp(16px,1vw,24px)}"} -->
     <div class="gb-element-b0100300 pat-tech-hero__copy">
         <!-- wp:launchpad/eyebrow-heading {"className":"is-style-h2-lg"} -->
-        <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-h2-lg"><span class="is-eyebrow">EZFleet</span><span class="c-eyebrow-heading__text">Assign Missions, Adjust Routes, and Keep Daily Work on Track</span></h2>
+        <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-h2-lg"><span class="is-eyebrow">EZFleet</span><span class="c-eyebrow-heading__text">Assign Missions, Adjust Routes, and Keep Vehicles Moving</span></h2>
         <!-- /wp:launchpad/eyebrow-heading -->
 
         <!-- wp:paragraph -->
-        <p>EZFleet is a fleet management system for planning missions, supervising driverless vehicles, and reviewing operational performance. Monitor vehicle locations and mission progress in real time, with battery status and arrival estimates in the same view. Assign work to available vehicles and adjust routes as conditions change, so your team can coordinate material movement across the site.</p>
+        <p>EZFleet is a fleet management system for planning missions, supervising driverless vehicles, and reviewing operational performance. Track vehicle locations, mission progress, battery status, and arrival estimates in real time, then assign work and adjust routes as conditions change.</p>
+        <!-- /wp:paragraph -->
+        <!-- wp:paragraph -->
+        <p>Area Management prevents blockages on busy routes with controlled access to defined zones so only one vehicle enters at a time. Fleets move safely and predictably, even as traffic and mission volumes increase.</p>
         <!-- /wp:paragraph -->
     </div>
     <!-- /wp:generateblocks/element -->
@@ -59,7 +63,7 @@ $features = array(
         <!-- wp:generateblocks/element {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"div","className":"pat-tech-feature","styles":{"display":"flex","alignItems":"flex-start","columnGap":"clamp(16px,1.167vw,28px)"},"css":".gb-element-<?php echo esc_attr( $gb ); ?>{align-items:flex-start;column-gap:clamp(16px,1.167vw,28px);display:flex}"} -->
         <div class="gb-element-<?php echo esc_attr( $gb ); ?> pat-tech-feature">
             <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"pat-tech-icon"} -->
-            <figure class="wp-block-image size-full pat-tech-icon"><img src="<?php echo esc_url( get_theme_file_uri( 'img/home/icon-benefit-' . ( $i + 1 ) . '.svg' ) ); ?>" alt=""/></figure>
+            <figure class="wp-block-image size-full pat-tech-icon"><img src="<?php echo esc_url( get_theme_file_uri( 'img/technology/' . $icons[ $i ] ) ); ?>" alt=""/></figure>
             <!-- /wp:image -->
             <!-- wp:paragraph {"className":"pat-tech-feature__text"} -->
             <p class="pat-tech-feature__text"><?php echo esc_html( $feature ); ?></p>

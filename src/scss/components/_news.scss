@@ -294,12 +294,25 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+// The two promos share their rows (heading, copy, button, image), so each part
+// lines up with its neighbour however long either side's copy runs. Each row
+// is as tall as the taller of the two; the shorter one keeps to the row's top.
 .c-promo-two-up__item {
   display: flex;
   flex-direction: column;
   gap: 20px;
 
   .c-buttons { margin-bottom: fluid(12, 32); }
+
+  @supports (grid-template-rows: subgrid) {
+    align-content: start;
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 20px;
+
+    > * { align-self: start; min-width: 0; }
+  }
 }
 
 .c-brand .c-promo-two-up__lede {
@@ -309,7 +322,9 @@
   line-height: 1.545;
 }
 
-.c-promo-two-up__media {
+// Without subgrid the image still pins to the bottom of its (equal-height)
+// item. The doubled class outweighs the .c-brand figure margin reset.
+.c-promo-two-up__media.c-promo-two-up__media {
   margin: auto 0 0;
 
   img { aspect-ratio: 1043 / 306; object-fit: cover; width: 100%; }

@@ -15,14 +15,14 @@ $cases = array(
 		'Bosch Automates Towing Across Three Shifts for 24/7 Operations',
 		'At its Blaj facility in Romania, Bosch uses EZTow to automate towing along a 1.6-mile route across three shifts, seven days a week. Explore how the deployment fits into the plant’s existing manufacturing flow and supports Bosch’s goals to improve efficiency and safety while reducing operating costs.',
 		'/use-cases/bosch-autonomous-tow-tractor/',
-		'eztow/eztow-use-case-bosch.webp',
+		'eztow/eztow-case-bosch.webp',
 		'EZTow towing a cargo container across a concrete yard',
 	),
 	array(
 		'Lufthansa Cargo Runs up to 120 Missions a Day',
 		'At Frankfurt Airport, two EZTow vehicles operate around the clock, navigating gates and indoor and outdoor routes alongside other vehicles and pedestrians. See how Lufthansa Cargo made driverless towing part of its daily operations to ease the workload on employees, with up to 120 autonomous missions completed on peak days.',
 		'#',
-		'eztow/eztow-use-case-lufthansa.webp',
+		'eztow/eztow-case-lufthansa.webp',
 		'EZTow vehicles at an airport cargo area',
 	),
 );

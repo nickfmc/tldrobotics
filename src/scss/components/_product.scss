@@ -1,6 +1,7 @@
 /* ==========================================================================
-   PRODUCT PAGES: EZTOW (templates/page-autonomous-tow-tractor.html)
-   Figma "Wireframe_EZTowV2", 2400px artboard. A product page is the
+   PRODUCT PAGES: EZTOW (templates/page-autonomous-tow-tractor.html) and
+   EZDOLLY (templates/page-autonomous-cargo-dolly.html)
+   Figma "Wireframe_EZTowV2" / "Wireframe_EZDollyV2", 2400px artboard. A product page is the
    Technology page (_technology.scss, .c-tech) with a few sections of its own;
    this file holds only what differs, keyed on pat-product- classes so the
    next product page can reuse it.
@@ -13,8 +14,7 @@
 @use "home" as *;
 
 // ── Dark sections of this page's own ─────────────────────────────────────────
-.pat-product-video,
-.pat-product-faq {
+.pat-product-video {
   background-color: var(--wp--preset--color--tld-black);
   color: var(--wp--preset--color--white);
   isolation: isolate;
@@ -68,16 +68,7 @@
 }
 
 // ── Benefits: centred head above the media accordion ─────────────────────────
-.pat-product-benefits {
-  border-top: 1px solid var(--wp--preset--color--primary);
-
-  // Glow on the left here, reaching up behind the video section's foot
-  &::before {
-    left: 0;
-    right: auto;
-    transform: translate(-3.52%, -40%);
-  }
-}
+.pat-product-benefits { border-top: 1px solid var(--wp--preset--color--primary); }
 
 .pat-product-center-head {
   max-width: 1099px;
@@ -129,9 +120,6 @@
   h2, h3 { color: var(--wp--preset--color--navy); }
 
   .pat-tech-split-head { padding-bottom: fluid(32, 63); }
-
-  // The square above the intro copy is TLD Blue on light
-  .pat-tech-split-head__lede::before { background: var(--wp--preset--color--primary); }
 }
 
 .pat-product-case {
@@ -159,40 +147,66 @@
 // The use cases close with their own rule; testimonials add none.
 .c-product .pat-home-testimonials { border-top: 0; }
 
-// ── FAQ: intro panel + two accordions on dark ────────────────────────────────
-.pat-product-faq {
-  border-top: 1px solid var(--wp--preset--color--primary);
-  padding-block: fluid(56, 140) fluid(56, 180);
-
-  &::before {
-    aspect-ratio: 1;
-    background-image: url("../img/home/deco-glow-products.svg");
-    left: 0;
-    top: 0;
-    transform: translate(-30%, -30%);
-    width: fluid(280, 696);
-  }
-}
-
-.pat-product-faq__intro {
-  border: 2px solid var(--wp--preset--color--secondary);
-  padding: fluid(24, 45) fluid(20, 36);
-
-  .c-buttons { padding-top: 16px; }
-}
-
-.c-brand .pat-product-faq__title {
-  font-size: fluid(22, 28);
-  line-height: 1.43;
-}
-
-.pat-product-faq .c-accordion__content :is(ol, ul) {
+// ── FAQ: the pat-tech-faq layout (_technology.scss); answers may hold lists ───
+.pat-tech-faq .c-accordion__content :is(ol, ul) {
   margin-block: 8px;
   padding-left: 1.4em;
 }
 
-// ── Small screens ────────────────────────────────────────────────────────────
-// Grid and flex collapses live in each element's GenerateBlocks styles (patterns/eztow-*.php).
-@media (width < $bp-xlarge) {
-  .pat-product-faq__intro { grid-column: 1 / -1; }
+// ── Approved design: what the product pages share beyond $approved ──────────
+// Video: blue glow, top left
+:is(.pat-dolly, .pat-tow) .pat-product-video {
+  border-top: 0;
+
+  &::before {
+    background: tech-glow($tech-blue, 0% 0%);
+    height: fluid(340, 820);
+    inset: 0 auto auto 0;
+    width: fluid(260, 640);
+  }
 }
+
+// ── EZTow (approved design) ──────────────────────────────────────────────────
+.pat-tow {
+  // Hero: the circuit graphic hangs from the top of the heading's cell
+  .pat-tech-hero::before {
+    aspect-ratio: 681 / 737;
+    background-image: url("../img/eztow/deco-circuit-hero.svg");
+    inset: calc(-1 * #{fluid(128, 320)}) auto auto 24.5%;
+    width: fluid(272, 681);
+  }
+
+  // Contact bar title is regular weight on this page
+  .pat-home-cta__body .pat-home-cta__title { font-weight: 400; }
+
+  // FAQ outline and rules stay Robotics Teal here
+  .pat-tech__dark .pat-tech-faq__intro { border-color: var(--wp--preset--color--secondary); }
+
+  .pat-tech__dark .pat-tech-faq .c-accordion { --accordion-line: var(--wp--preset--color--secondary); }
+}
+
+// ── EZDolly (approved design) ────────────────────────────────────────────────
+// Patterns: patterns/dolly-*.php, assembled by patterns/page-dolly.php. The
+// shared approved-design rules ($approved, _technology.scss) give it the white
+// icons and titles, teal cards, the hero's centre glow, the corner glows on
+// benefits and specs, the contact bar and the dark products / news / FAQ run.
+// Only what differs from EZFleet is here.
+.pat-dolly {
+  // Hero: a larger crop of the circuit graphic, behind the heading's top right
+  .pat-tech-hero::before {
+    background-image: url("../img/ezdolly/deco-circuit-hero.svg");
+    inset: calc(-1 * #{fluid(155, 388)}) auto auto 27.96%;
+    width: fluid(399, 997);
+  }
+
+  // Lead stat card: the figure reads larger than its caption
+  .pat-tech-spec--feature .pat-tech-spec__title {
+    font-size: fluid(20, 28);
+    letter-spacing: -0.01em;
+    line-height: 1.43;
+  }
+}
+
+// ── Small screens ────────────────────────────────────────────────────────────
+// Grid and flex collapses live in each element's GenerateBlocks styles (patterns/eztow-*.php, dolly-*.php).
+

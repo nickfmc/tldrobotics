@@ -1,6 +1,6 @@
 /* ==========================================================================
    TECHNOLOGY / EZFLEET PAGE (templates/page-autonomous-driving-system.html)
-   Figma "Wireframe_TechnologyV2", 2400px artboard. Built on the homepage
+   Figma "Wireframe_TechnologyV2" (approved design), 2400px artboard. Built on the homepage
    system: .c-brand shares .c-home's base type, colours and page grid
    (_home.scss); fluid() reaches the design value at a 2400px viewport.
    Patterns: patterns/tech-*.php, assembled by patterns/page-technology.php.
@@ -333,13 +333,188 @@
 
 .pat-tech-faq .c-accordion .c-accordion__title { color: var(--wp--preset--color--navy); }
 
+// ── Approved EZFleet design ──────────────────────────────────────────────────
+// Scoped to $approved (_home.scss: the EZFleet, EZDolly and EZTow pages).
+#{$approved} {
+  .pat-tech-features { border-block-color: var(--wp--preset--color--primary); border-block-width: 2px; }
+
+  // Stat cards: teal outline, white type, flat teal lead card
+  .pat-tech-spec {
+    border-color: var(--wp--preset--color--secondary);
+
+    &--feature { background: var(--wp--preset--color--secondary); }
+  }
+
+  .pat-tech-spec__title,
+  .pat-tech-how-item__title { color: var(--wp--preset--color--white); }
+
+  // Background glows, as placed in the design (2400px artboard): tech-glow().
+
+  // Hero: circuit graphic behind the intro copy, and a blue glow where the
+  // four cells meet (the two photos cover the other half of it)
+  .pat-tech-hero {
+    background-image: radial-gradient(13% 30% at 50.667% 55.4%, rgba(1, 79, 154, 0.95) 0%, rgba(1, 79, 154, 0.4) 42%, rgba(1, 79, 154, 0) 100%);
+
+    &::before {
+      aspect-ratio: 1;
+      background: url("../img/technology/deco-circuit-hero.svg") no-repeat center / contain;
+      inset: calc(-1 * #{fluid(187, 467)}) auto auto 19.25%;
+      width: fluid(382, 955);
+    }
+  }
+
+  // Benefits: teal, top right
+  .pat-tech-benefits::before,
+  .pat-tech-how::before {
+    aspect-ratio: auto;
+    background: tech-glow($tech-teal, 100% 0%);
+    height: fluid(360, 860);
+    inset: 0 0 auto auto;
+    transform: none;
+    width: fluid(280, 700);
+  }
+
+  // Specifications: blue, top left
+  .pat-tech-specs::before {
+    background: tech-glow($tech-blue, 0% 0%);
+    height: fluid(280, 640);
+    inset: 0 auto auto 0;
+    width: fluid(320, 760);
+  }
+
+  // Section intro: no wireframe marker square; the copy lines up with the
+  // heading text, under the eyebrow line
+  .pat-tech-split-head__lede {
+    padding-top: fluid(30, 40);
+
+    &::before { content: none; }
+  }
+}
+
+// Contact bar: bold title close above the copy (834px wide in the design),
+// and the buttons centred on the title and copy together. The row wrapper is
+// flattened so the title, copy and buttons share one grid.
+#{$approved} .pat-home-cta__body {
+  --cta-text: 834px;
+
+  align-items: center;
+  column-gap: fluid(20, 28);
+  display: grid;
+  grid-template-columns: minmax(0, var(--cta-text)) auto;
+  justify-content: start;
+  row-gap: 4px;
+
+  .pat-home-cta__title { font-weight: 700; }
+
+  .pat-home-cta__row { display: contents; }
+
+  .c-buttons {
+    gap: 15px;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+// Dark run after the light band: products, news, FAQ
+.pat-tech__dark {
+  background-color: var(--wp--preset--color--tld-black);
+  color: var(--wp--preset--color--white);
+  isolation: isolate;
+  overflow: clip;
+  position: relative;
+
+  h2, h3 { color: var(--wp--preset--color--white); }
+
+  .c-promo-two-up,
+  .pat-tech-news { --eyebrow-color: var(--wp--preset--color--teal-2); }
+
+  .c-promo-two-up { padding-block: fluid(48, 140) fluid(56, 140); }
+
+  .c-promo-two-up__lede {
+    color: var(--wp--preset--color--white);
+    font-family: var(--font-primary);
+    font-size: fluid(16, 18);
+    line-height: 1.556;
+  }
+
+  .pat-tech-news {
+    border-top: 1px solid var(--wp--preset--color--primary);
+    padding-block: fluid(48, 140);
+
+    .pat-home-news-card .wp-block-post-title a { color: var(--wp--preset--color--white); }
+  }
+
+  .pat-tech-faq {
+    color: var(--wp--preset--color--white);
+    padding-block: fluid(48, 140) fluid(56, 140);
+  }
+
+  .pat-tech-faq__title,
+  .pat-tech-faq .c-accordion .c-accordion__title { color: var(--wp--preset--color--white); }
+
+  // On dark the intro outline and the accordion rules are Teal 2
+  .pat-tech-faq__intro { border-color: var(--wp--preset--color--teal-2); }
+
+  .pat-tech-faq .c-accordion { --accordion-line: var(--wp--preset--color--teal-2); }
+
+  // Glows: blue on the left edge where products meet news; teal in the FAQ's
+  // bottom-left and top-right corners
+  .pat-tech-news,
+  .pat-tech-faq { position: relative; }
+
+  .pat-tech-news::before,
+  .pat-tech-faq::before,
+  .pat-tech-faq::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+  }
+
+  .pat-tech-news::before {
+    background: radial-gradient(100% 50% at 0% 50%, rgba(1, 79, 154, 0.95) 0%, rgba(1, 79, 154, 0.4) 42%, rgba(1, 79, 154, 0) 100%);
+    height: fluid(520, 1160);
+    left: 0;
+    top: 0;
+    transform: translateY(-50%);
+    width: fluid(200, 480);
+  }
+
+  .pat-tech-faq::before {
+    background: tech-glow($tech-teal, 0% 100%);
+    height: fluid(280, 660);
+    inset: auto auto 0 0;
+    width: fluid(300, 720);
+  }
+
+  .pat-tech-faq::after {
+    background: tech-glow($tech-teal, 100% 0%);
+    height: fluid(320, 760);
+    inset: 0 0 auto auto;
+    width: fluid(280, 660);
+  }
+}
+
 // ── Small screens ────────────────────────────────────────────────────────────
 // Grid and flex collapses live in each element's GenerateBlocks styles (patterns/tech-*.php).
 @media (width < $bp-xlarge) {
   .pat-tech-faq__intro { grid-column: 1 / -1; }
+
+  // Contact bar: back to title, then copy with the buttons beside or below it
+  #{$approved} .pat-home-cta__body {
+    align-items: stretch;
+    display: flex;
+    row-gap: 12px;
+
+    .pat-home-cta__row { display: flex; }
+  }
 }
 
 @media (width < $bp-large) {
+  #{$approved} .pat-tech-split-head__lede { padding-top: 0; }
+
+  #{$approved} .pat-tech-hero { background-image: none; }
+
   .pat-tech-hero__copy,
   .pat-tech-hero__copy:not(.pat-tech-hero__copy--intro) { padding-inline: var(--grid-gutter); }
 

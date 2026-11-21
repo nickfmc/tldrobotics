@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
     <!-- wp:generateblocks/element {"uniqueId":"b0500200","tagName":"div","className":"pat-home-cta__panel","styles":{"display":"grid","gridTemplateColumns":"minmax(0,685fr) minmax(0,1372fr)","columnGap":"clamp(24px,2.625vw,63px)","rowGap":"clamp(24px,2.625vw,63px)","alignItems":"center","@media (max-width:991px)":{"gridTemplateColumns":"minmax(0,1fr)"}},"css":".gb-element-b0500200{align-items:center;column-gap:clamp(24px,2.625vw,63px);display:grid;grid-template-columns:minmax(0,685fr) minmax(0,1372fr);row-gap:clamp(24px,2.625vw,63px)}@media (max-width:991px){.gb-element-b0500200{grid-template-columns:minmax(0,1fr)}}"} -->
     <div class="gb-element-b0500200 pat-home-cta__panel">
 
-        <?php echo launchpad_pattern_image_block( 'cta-contact.webp', array( 'class' => 'pat-home-cta__media' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+        <?php echo launchpad_pattern_image_block( 'technology/ezfleet-cta.webp', array( 'class' => 'pat-home-cta__media' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
         <!-- wp:generateblocks/element {"uniqueId":"b0500300","tagName":"div","className":"pat-home-cta__body","styles":{"display":"flex","flexDirection":"column","rowGap":"12px"},"css":".gb-element-b0500300{display:flex;flex-direction:column;row-gap:12px}"} -->
         <div class="gb-element-b0500300 pat-home-cta__body">
