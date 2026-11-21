@@ -348,6 +348,9 @@
   .pat-tech-spec__title,
   .pat-tech-how-item__title { color: var(--wp--preset--color--white); }
 
+  // The page heading's eyebrow is Teal 2, as every other eyebrow on dark
+  .pat-tech-hero__copy--intro { --eyebrow-color: var(--wp--preset--color--teal-2); }
+
   // Background glows, as placed in the design (2400px artboard): tech-glow().
 
   // Hero: circuit graphic behind the intro copy, and a blue glow where the

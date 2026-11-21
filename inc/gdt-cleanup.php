@@ -25,6 +25,11 @@ function launchpad_skip_links() {
 }
 add_action( 'wp_body_open', 'launchpad_skip_links' );
 
+// The theme prints its own skip links above, so drop the one block themes add
+// automatically: it was a second, duplicate stop for keyboard users.
+remove_action( 'wp_enqueue_scripts', 'wp_enqueue_block_template_skip_link' );
+remove_action( 'wp_footer', 'the_block_template_skip_link' );
+
 
 /*------------------------------------*\
     CLEAN UP STUFF

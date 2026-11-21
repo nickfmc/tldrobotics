@@ -15,10 +15,8 @@
 
   &::-webkit-details-marker { display: none; }
 
-  &:focus-visible {
-    outline: 2px solid var(--wp--preset--color--secondary);
-    outline-offset: 4px;
-  }
+  // Ring sits a little further out so it clears the row's rules
+  &:focus-visible { outline-offset: 4px; }
 }
 
 @keyframes accordion-reveal {

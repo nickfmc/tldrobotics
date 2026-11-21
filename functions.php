@@ -21,6 +21,7 @@ require_once get_template_directory() . '/inc/gdt-toolbelt.php';
 // require_once get_template_directory() . '/inc/custom-taxonomy.php';
 require_once get_template_directory() . '/inc/cpt-news.php';
 require_once get_template_directory() . '/inc/cpt-use-cases.php';
+require_once get_template_directory() . '/inc/search.php';
 
 // Admin customizations.
 require_once get_template_directory() . '/inc/admin.php';

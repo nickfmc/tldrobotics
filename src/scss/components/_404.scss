@@ -1,203 +1,140 @@
 /* ==========================================================================
-   404 Error Page - Abstract Geometric Design
+   404 PAGE (templates/404.html)
+   No design of its own: laid out from the site system. .c-brand shares the
+   homepage base type, colours and page grid (_home.scss). One dark section:
+   the message, search field (.c-search-field, _search.scss) and buttons on
+   the left; a ruled list of routes back into the site on the right.
+   Containers are GenerateBlocks elements: their grid and flex layout lives in
+   the block's styles; this file holds type, colour, spacing and decoration.
    ========================================================================== */
 @use "../_index" as *;
+@use "home" as *;
 
-.error404 {
-  
-  .c-404-main {
-    min-height: 70vh;
+.c-404__section {
+  background-color: var(--wp--preset--color--tld-black);
+  color: var(--wp--preset--color--white);
+  isolation: isolate;
+  overflow: clip;
+  padding-block: fluid(64, 200) fluid(72, 220);
+  position: relative;
+
+  // Keyboard focus ring colour for a dark surface (_accessibility.scss)
+  --focus-ring: var(--wp--preset--color--teal-2);
+
+  h1, h2 { color: var(--wp--preset--color--white); }
+
+  // Teal glow, top right
+  &::before {
+    background: tech-glow($tech-teal, 100% 0%);
+    content: "";
+    height: fluid(320, 760);
+    inset: 0 0 auto auto;
+    pointer-events: none;
+    position: absolute;
+    width: fluid(280, 700);
+    z-index: -1;
+  }
+
+  // Blue glow, bottom left
+  &::after {
+    background: tech-glow($tech-blue, 0% 100%);
+    content: "";
+    height: fluid(280, 640);
+    inset: auto auto 0 0;
+    pointer-events: none;
+    position: absolute;
+    width: fluid(300, 760);
+    z-index: -1;
+  }
+}
+
+// Circuit graphic behind the heading, as on the product heroes
+.c-404__inner {
+  position: relative;
+
+  &::before {
+    aspect-ratio: 1;
+    background: url("../img/technology/deco-circuit-hero.svg") no-repeat center / contain;
+    content: "";
+    left: 24%;
+    pointer-events: none;
+    position: absolute;
+    top: calc(-1 * #{fluid(220, 560)});
+    width: fluid(382, 955);
+    z-index: -1;
+  }
+}
+
+// ── Message ──────────────────────────────────────────────────────────────────
+.c-404__copy { --eyebrow-color: var(--wp--preset--color--teal-2); }
+
+.c-brand .c-404__lede {
+  font-family: var(--font-secondary);
+  font-size: fluid(18, 22);
+  line-height: 1.545;
+  max-width: 760px;
+}
+
+.c-404__copy .c-buttons { padding-top: fluid(4, 12); }
+
+// ── Routes: a ruled list of links ────────────────────────────────────────────
+// The title is an eyebrow (style guide: Google Sans Bold 16/28, tracked)
+.c-brand .c-404__routes-title {
+  color: var(--wp--preset--color--teal-2);
+  font-family: var(--font-primary);
+  font-size: fluid(14, 16);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.75;
+  padding-bottom: fluid(12, 20);
+  text-transform: uppercase;
+}
+
+.c-404__list {
+  border-top: 1px solid rgba(221, 229, 237, 0.45); // Mist
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    border-bottom: 1px solid rgba(221, 229, 237, 0.45);
+    margin: 0;
+  }
+
+  a {
+    align-items: center;
+    color: var(--wp--preset--color--white);
     display: flex;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-    
-    // Gradient background
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(135deg, #EEF2FF 0%, #F9FAFB 50%, #EDE9FE 100%);
-      opacity: 0.5;
-      z-index: -1;
-    }
-  }
-  
-  .c-404-container {
-    position: relative;
-    z-index: 1;
-  }
-  
-  .c-404-layout {
-    align-items: center;
-    gap: 3rem;
-    
-    // Column stacking lives in the element's GenerateBlocks styles (templates/404.html)
-    @media (width < $bp-large) {
-      text-align: center;
-    }
-  }
-  
-  .c-404-eyebrow {
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-bottom: 1rem;
-  }
-  
-  .c-404-search {
-    margin-top: 2rem;
-    margin-bottom: 2rem;
-    
-    .wp-block-search__input {
-      padding: 1rem 1.25rem;
-      font-size: 1rem;
-      border: 2px solid #E5E7EB;
-      transition: border-color 0.3s ease;
-      
-      &:focus {
-        border-color: #818CF8;
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.1);
-      }
-    }
-    
-    .wp-block-search__button {
-      background: #4F46E5;
-      color: white;
-      font-weight: 600;
-      transition: background-color 0.3s ease;
-      
-      &:hover {
-        background: #4338CA;
-      }
-    }
-  }
-  
-  .c-404-link {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.5rem 1rem;
-    background: white;
-    border-radius: 0.5rem;
-    text-decoration: none;
-    color: #4F46E5;
+    font-family: var(--font-secondary);
+    font-size: fluid(18, 28);
     font-weight: 500;
-    font-size: 0.9375rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-    
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
-      color: #4338CA;
-    }
-  }
-  
-  .c-404-visual-col {
-    @media (width < $bp-medium) {
-      display: none;
-    }
-  }
-  
-  .c-404-visual {
-    position: relative;
-    animation: fadeIn 1.2s ease-out 0.3s both;
-    
-    svg {
-      width: 100%;
-      height: auto;
-      max-width: 514px;
-      margin: 0 auto;
-      display: block;
-    }
-  }
-  
-  .c-404-svg {
-    // Subtle drawing animation for each group
-    .svg-group-1 {
-      animation: drawIn 1.5s ease-out 0.3s both;
-    }
-    
-    .svg-group-2 {
-      animation: drawIn 1.5s ease-out 0.6s both;
-    }
-    
-    .svg-group-3 {
-      animation: drawIn 1.5s ease-out 0.9s both;
-    }
-    
-    .svg-line-top,
-    .svg-line-bottom {
-      animation: lineExpand 1s ease-out 1.2s both;
-    }
-    
-    // Add subtle pulse to maintain interest
-    circle {
-      animation: subtlePulse 3s ease-in-out infinite;
-      
-      &:nth-child(2n) {
-        animation-delay: 0.5s;
-      }
-      
-      &:nth-child(3n) {
-        animation-delay: 1s;
-      }
-    }
-  }
-}
+    gap: 16px;
+    justify-content: space-between;
+    letter-spacing: -0.01em;
+    line-height: 1.43;
+    padding-block: fluid(16, 28);
+    text-decoration: none;
+    transition: var(--transition-ease);
 
-// Animations
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+    // Arrow, drawn in the link's colour
+    &::after {
+      background: currentColor;
+      content: "";
+      flex: 0 0 auto;
+      height: 14px;
+      mask: url("../img/home/icon-arrow-white.svg") no-repeat center / contain;
+      transition: transform 0.2s ease;
+      width: 15px;
+    }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
+    &:hover,
+    &:focus-visible {
+      color: var(--wp--preset--color--teal-2);
 
-@keyframes drawIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
+      &::after { transform: translateX(4px); }
+    }
 
-@keyframes lineExpand {
-  from {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  to {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes subtlePulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.6;
+    // Inset ring, so it stays inside the row's rules
+    &:focus-visible { outline-offset: -2px; }
   }
 }

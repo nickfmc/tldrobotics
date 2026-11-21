@@ -1,32 +1,70 @@
-// Create a placeholder for focus styles
-%focus-outline {
-  outline: 2px solid var(--focus-color) !important;
-  outline-offset: -2px;
+/* ==========================================================================
+   FOCUS
+   One keyboard focus ring for the whole site: 2px, 2px clear of the element,
+   so it follows the element's own shape (pills stay pills).
+   - :focus-visible only: it shows for keyboard users (and in text fields),
+     not after a mouse click on a link or button.
+   - Colour comes from --focus-ring: TLD Blue on light surfaces, Teal 2 on the
+     dark ones listed below. Add a new dark section's class to that list.
+   - :where() keeps these rules at zero specificity, so a component can draw
+     its own indicator (buttons, the search field, Gravity Forms) without
+     !important. A component that removes the outline must replace it.
+   ========================================================================== */
+:root { --focus-ring: var(--wp--preset--color--primary); }
+
+// Dark surfaces
+.pat-home-hero,
+.pat-home-intro,
+.pat-home-benefits,
+.pat-home-products,
+.pat-home-company,
+.pat-home-news,
+.pat-home-logos,
+.pat-home-cta__panel,
+.pat-about-hero,
+.pat-about-difference,
+.pat-about-team,
+.pat-about-faq,
+.pat-contact,
+.c-news-hero,
+.c-news-list,
+.c-news-post-hero,
+.c-news-post-body,
+.pat-tech-hero,
+.pat-tech-features,
+.pat-tech-benefits,
+.pat-tech-specs,
+.pat-tech-how,
+.pat-tech__dark,
+.pat-product-video,
+.c-search-hero,
+.c-search-results,
+.c-cl-mobile-nav .c-modal-nav-wrap,
+.c-mobile-menu-sliding { --focus-ring: var(--wp--preset--color--teal-2); }
+
+// Light surfaces that sit inside a dark one
+.pat-home-light,
+.pat-product-case,
+.pat-home-application { --focus-ring: var(--wp--preset--color--primary); }
+
+// ...and the blue panel inside those light cards
+.pat-home-usecase { --focus-ring: var(--wp--preset--color--teal-2); }
+
+:where(a, button, input, textarea, select, summary, [tabindex], [contenteditable="true"]):focus:not(:focus-visible) {
+  outline: none;
 }
 
-a:focus,
-button:focus,
-input:focus,
-textarea:focus,
-select:focus,
-[tabindex]:focus {  // includes any custom tabindex elements
-  @extend %focus-outline;
+:where(a, button, input, textarea, select, summary, [tabindex], [contenteditable="true"]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
-// High contrast mode support
+// Windows high contrast: use the system highlight colour
 @media (forced-colors: active) {
-  a:focus,
-  button:focus,
-  input:focus,
-  textarea:focus,
-  select:focus,
-  [tabindex]:focus {
-    outline: 2px solid SelectedItem !important;
-  }
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible { outline-color: Highlight; }
 }
 
 
- 
 .skip-link {
     position: absolute;
     top: -100px;
@@ -124,7 +162,8 @@ select:focus,
       padding: 5px;
       
       &:focus {
-        @extend %focus-outline;
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 2px;
       }
     }
   }

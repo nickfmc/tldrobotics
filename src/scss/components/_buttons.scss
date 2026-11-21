@@ -87,7 +87,7 @@
 
   // 2px ring with a 2px gap; each variant sets the ring colour for its surface.
   &:focus-visible {
-    outline: 2px solid var(--wp--preset--color--primary) !important;
+    outline: 2px solid var(--wp--preset--color--primary);
     outline-offset: 2px;
   }
 }
@@ -116,7 +116,7 @@
       color: list.nth($active, 2);
     }
 
-    &:focus-visible { outline-color: $ring !important; }
+    &:focus-visible { outline-color: $ring; }
   }
 }
 

@@ -24,8 +24,8 @@
 $tech-teal: #00939d; // Robotics Teal
 $tech-blue: #014f9a; // TLD Blue
 
-// Pages built to the approved product design (EZFleet, EZDolly, EZTow).
-$approved: ":is(.pat-tech, .pat-dolly, .pat-tow)";
+// Pages built to the approved designs (EZFleet, EZDolly, EZTow, About).
+$approved: ":is(.pat-tech, .pat-dolly, .pat-tow, .pat-about)";
 
 // .c-brand: other pages that use the homepage system (e.g. the News archive).
 .c-home,

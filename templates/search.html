@@ -1,67 +1,94 @@
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"c-page-header"} /-->
 
-<!-- wp:generateblocks/element {"uniqueId":"d2100100","tagName":"div","className":"c-archive-header o-page-grid pat-archive-header","styles":{"backgroundColor":"var(--wp--preset--color--light)","paddingTop":"var(--wp--preset--spacing--10)","paddingBottom":"var(--wp--preset--spacing--10)"},"css":".gb-element-d2100100{background-color:var(--wp--preset--color--light);padding-bottom:var(--wp--preset--spacing--10);padding-top:var(--wp--preset--spacing--10)}"} -->
-<div class="gb-element-d2100100 c-archive-header o-page-grid pat-archive-header">
-    <!-- wp:query-title {"type":"search","level":1} /-->
-    <!-- wp:search {"label":"Refine search","showLabel":false,"placeholder":"Search...","buttonText":"Search","buttonPosition":"button-inside","style":{"border":{"radius":"0.5rem"}}} /-->
-</div>
-<!-- /wp:generateblocks/element -->
+<!-- wp:generateblocks/element {"uniqueId":"d2100200","tagName":"main","htmlAttributes":{"id":"main-content"},"className":"pat-main","lock":{"remove":true}} -->
+<main id="main-content" class="pat-main">
 
-<!-- wp:generateblocks/element {"uniqueId":"d2100200","tagName":"main","htmlAttributes":{"id":"main-content"},"className":"o-page-grid pat-main","styles":{"paddingTop":"var(--wp--preset--spacing--16)","paddingBottom":"var(--wp--preset--spacing--16)"},"css":".gb-element-d2100200{padding-bottom:var(--wp--preset--spacing--16);padding-top:var(--wp--preset--spacing--16)}","lock":{"remove":true}} -->
-<main id="main-content" class="gb-element-d2100200 o-page-grid pat-main">
+    <!-- Search results, on the site system (.c-brand): dark hero with the search form, then a ruled list of results. Styles: src/scss/components/_search.scss. -->
+    <!-- wp:generateblocks/element {"uniqueId":"d2100100","tagName":"div","align":"full","className":"alignfull c-brand c-search pat-search"} -->
+    <div class="alignfull c-brand c-search pat-search">
 
-    <!-- wp:generateblocks/element {"uniqueId":"d2100300","tagName":"div","className":"c-search-content pat-search-content"} -->
-    <div class="c-search-content pat-search-content">
+        <!-- wp:generateblocks/element {"uniqueId":"d2100300","tagName":"div","align":"full","className":"alignfull o-section c-search-hero pat-search-hero"} -->
+        <div class="alignfull o-section c-search-hero pat-search-hero">
 
-    <!-- wp:generateblocks/query {"uniqueId":"d2101000","tagName":"div","className":"pat-search-query","query":{"post_type":["post"],"posts_per_page":10},"inheritQuery":true} -->
-    <div class="pat-search-query">
+            <!-- wp:generateblocks/element {"uniqueId":"d2100600","tagName":"div","className":"c-search-hero__inner pat-search-hero__inner","styles":{"display":"flex","flexDirection":"column","rowGap":"clamp(16px,1vw,24px)"},"css":".gb-element-d2100600{display:flex;flex-direction:column;row-gap:clamp(16px,1vw,24px)}"} -->
+            <div class="gb-element-d2100600 c-search-hero__inner pat-search-hero__inner">
+                <!-- wp:paragraph {"className":"is-style-eyebrow"} -->
+                <p class="is-style-eyebrow">Site Search</p>
+                <!-- /wp:paragraph -->
 
-        <!-- wp:generateblocks/looper {"uniqueId":"d2101100","tagName":"div","className":"pat-search__list","styles":{"display":"flex","flexDirection":"column","rowGap":"var(--wp--style--block-gap,1.5rem)"},"css":".gb-looper-d2101100{display:flex;flex-direction:column;row-gap:var(--wp--style--block-gap,1.5rem)}"} -->
-        <div class="gb-looper-d2101100 pat-search__list">
+                <!-- wp:query-title {"type":"search","level":1,"className":"c-search-hero__title"} /-->
 
-                <!-- wp:generateblocks/loop-item {"uniqueId":"d2100400","tagName":"article","className":"pat-search__article","styles":{"display":"flex","flexDirection":"column","rowGap":"var(--wp--style--block-gap,1.5rem)"},"css":".gb-loop-item-d2100400{display:flex;flex-direction:column;row-gap:var(--wp--style--block-gap,1.5rem)}"} -->
-                <article class="gb-loop-item gb-loop-item-d2100400 pat-search__article">
-
-                    <!-- wp:generateblocks/element {"uniqueId":"d2100500","tagName":"div","className":"c-pill-wrap pat-pill-wrap","styles":{"display":"flex","flexWrap":"wrap","alignItems":"center","columnGap":"var(--wp--style--block-gap,1.5rem)","rowGap":"var(--wp--style--block-gap,1.5rem)"},"css":".gb-element-d2100500{align-items:center;column-gap:var(--wp--style--block-gap,1.5rem);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,1.5rem)}"} -->
-                    <div class="gb-element-d2100500 c-pill-wrap pat-pill-wrap">
-                        <!-- wp:paragraph {"className":"c-pill-tag post-tag","style":{"elements":{"link":{"color":{"text":"var:preset|color|contrast"}}},"typography":{"fontSize":"0.875rem"}}} -->
-                        <p class="c-pill-tag post-tag" style="font-size:0.875rem">Post</p>
-                        <!-- /wp:paragraph -->
-                    </div>
-                    <!-- /wp:generateblocks/element -->
-
-                    <!-- wp:post-title {"isLink":true,"level":2,"style":{"typography":{"fontSize":"1.5rem","fontWeight":"600"},"spacing":{"margin":{"bottom":"var:preset|spacing|3"}}}} /-->
-
-                    <!-- wp:post-date {"style":{"typography":{"fontSize":"0.875rem"},"spacing":{"margin":{"bottom":"var:preset|spacing|4"}}}} /-->
-
-                    <!-- wp:post-excerpt {"moreText":"","excerptLength":30} /-->
-
-                    <!-- wp:paragraph {"className":"c-btn-textonly","style":{"elements":{"link":{"color":{"text":"var:preset|color|primary"}}}}} -->
-                    <p class="c-btn-textonly"><a href="#">Read More →</a></p>
-                    <!-- /wp:paragraph -->
-
-                </article>
-            <!-- /wp:generateblocks/loop-item -->
+                <!-- wp:search {"label":"Search again","showLabel":false,"placeholder":"Search TLD Robotics","buttonText":"Search","buttonPosition":"button-inside","className":"c-search-field"} /-->
+            </div>
+            <!-- /wp:generateblocks/element -->
 
         </div>
-        <!-- /wp:generateblocks/looper -->
+        <!-- /wp:generateblocks/element -->
 
-        <!-- wp:generateblocks/query-page-numbers {"uniqueId":"d2101200","tagName":"nav","htmlAttributes":{"aria-label":"Pagination"},"className":"pat-post-pagination has-prev-next","styles":{"alignItems":"center","columnGap":"0.5rem","display":"flex","flexWrap":"wrap","justifyContent":"center","marginTop":"var(--wp--preset--spacing--12)"},"css":".gb-query-page-numbers-d2101200{align-items:center;column-gap:0.5rem;display:flex;flex-wrap:wrap;justify-content:center;margin-top:var(--wp--preset--spacing--12)}"} -->
-        <nav class="gb-query-page-numbers-d2101200 pat-post-pagination has-prev-next" aria-label="Pagination"></nav>
-        <!-- /wp:generateblocks/query-page-numbers -->
+        <!-- wp:generateblocks/element {"uniqueId":"d2100700","tagName":"div","align":"full","className":"alignfull o-section c-search-results pat-search-results"} -->
+        <div class="alignfull o-section c-search-results pat-search-results">
 
-            <!-- wp:generateblocks/query-no-results -->
-                <!-- wp:heading {"textAlign":"center","level":3} -->
-                <h3 class="wp-block-heading has-text-align-center">No results found</h3>
-                <!-- /wp:heading -->
+            <!-- wp:generateblocks/query {"uniqueId":"d2101000","tagName":"div","className":"pat-search-query","query":{"post_type":["post"],"posts_per_page":10},"inheritQuery":true} -->
+            <div class="pat-search-query">
 
-                <!-- wp:paragraph {"align":"center"} -->
-                <p class="has-text-align-center">Please try different keywords or check your spelling.</p>
-                <!-- /wp:paragraph -->
-            <!-- /wp:generateblocks/query-no-results -->
+                <!-- wp:generateblocks/looper {"uniqueId":"d2101100","tagName":"div","className":"c-search-list pat-search__list"} -->
+                <div class="c-search-list pat-search__list">
 
-    </div>
-    <!-- /wp:generateblocks/query -->
+                    <!-- wp:generateblocks/loop-item {"uniqueId":"d2100400","tagName":"article","className":"c-search-result pat-search__article","styles":{"display":"flex","flexDirection":"column","alignItems":"flex-start","rowGap":"clamp(10px,0.667vw,16px)"},"css":".gb-loop-item-d2100400{align-items:flex-start;display:flex;flex-direction:column;row-gap:clamp(10px,0.667vw,16px)}"} -->
+                    <article class="gb-loop-item gb-loop-item-d2100400 c-search-result pat-search__article">
+                        <!-- The label below is replaced per result with its content type (inc/search.php). -->
+                        <!-- wp:paragraph {"className":"is-style-eyebrow c-search-result__type"} -->
+                        <p class="is-style-eyebrow c-search-result__type">Page</p>
+                        <!-- /wp:paragraph -->
+
+                        <!-- wp:post-title {"isLink":true,"level":2,"className":"c-search-result__title"} /-->
+
+                        <!-- wp:post-excerpt {"excerptLength":34,"className":"c-search-result__excerpt"} /-->
+
+                        <!-- wp:read-more {"content":"Read More"} /-->
+                    </article>
+                    <!-- /wp:generateblocks/loop-item -->
+
+                </div>
+                <!-- /wp:generateblocks/looper -->
+
+                <!-- wp:generateblocks/query-page-numbers {"uniqueId":"d2101200","tagName":"nav","htmlAttributes":{"aria-label":"Pagination"},"className":"c-search-pagination pat-post-pagination has-prev-next","styles":{"alignItems":"center","display":"flex","flexWrap":"wrap","justifyContent":"center"},"css":".gb-query-page-numbers-d2101200{align-items:center;display:flex;flex-wrap:wrap;justify-content:center}"} -->
+                <nav class="gb-query-page-numbers-d2101200 c-search-pagination pat-post-pagination has-prev-next" aria-label="Pagination"></nav>
+                <!-- /wp:generateblocks/query-page-numbers -->
+
+                <!-- wp:generateblocks/query-no-results -->
+                <!-- wp:generateblocks/element {"uniqueId":"d2100800","tagName":"div","className":"c-search-empty pat-search-empty","styles":{"display":"flex","flexDirection":"column","alignItems":"flex-start","rowGap":"clamp(12px,0.833vw,20px)"},"css":".gb-element-d2100800{align-items:flex-start;display:flex;flex-direction:column;row-gap:clamp(12px,0.833vw,20px)}"} -->
+                <div class="gb-element-d2100800 c-search-empty pat-search-empty">
+                    <!-- wp:heading {"className":"is-style-h3"} -->
+                    <h2 class="wp-block-heading is-style-h3">No results found</h2>
+                    <!-- /wp:heading -->
+
+                    <!-- wp:paragraph {"className":"is-style-subhead"} -->
+                    <p class="is-style-subhead">Try different keywords or check your spelling. You can also browse our products, use cases and news, or talk with our team.</p>
+                    <!-- /wp:paragraph -->
+
+                    <!-- wp:generateblocks/element {"uniqueId":"d2100900","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-d2100900{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->
+                    <div class="gb-element-d2100900 c-buttons pat-buttons">
+                        <!-- wp:generateblocks/text {"uniqueId":"d2100a00","tagName":"a","htmlAttributes":{"href":"/contact/"},"className":"c-btn c-btn--white"} -->
+                        <a class="gb-text c-btn c-btn--white" href="/contact/">Contact Us</a>
+                        <!-- /wp:generateblocks/text -->
+                        <!-- wp:generateblocks/text {"uniqueId":"d2100b00","tagName":"a","htmlAttributes":{"href":"/use-cases/"},"className":"c-btn c-btn--outline-light"} -->
+                        <a class="gb-text c-btn c-btn--outline-light" href="/use-cases/">Use Cases</a>
+                        <!-- /wp:generateblocks/text -->
+                        <!-- wp:generateblocks/text {"uniqueId":"d2100c00","tagName":"a","htmlAttributes":{"href":"/news-insights/"},"className":"c-btn c-btn--outline-light"} -->
+                        <a class="gb-text c-btn c-btn--outline-light" href="/news-insights/">News &amp; Insights</a>
+                        <!-- /wp:generateblocks/text -->
+                    </div>
+                    <!-- /wp:generateblocks/element -->
+                </div>
+                <!-- /wp:generateblocks/element -->
+                <!-- /wp:generateblocks/query-no-results -->
+
+            </div>
+            <!-- /wp:generateblocks/query -->
+
+        </div>
+        <!-- /wp:generateblocks/element -->
 
     </div>
     <!-- /wp:generateblocks/element -->

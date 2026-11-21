@@ -1,70 +1,198 @@
 /* ==========================================================================
-   SEARCH RESULTS
+   SEARCH RESULTS (templates/search.html)
+   No design of its own: laid out from the site system. .c-brand shares the
+   homepage base type, colours and page grid (_home.scss); the dark hero and
+   ruled list follow the News archive and the product pages.
+   Containers are GenerateBlocks elements: their flex layout lives in the
+   block's styles; this file holds type, colour, spacing and decoration.
+   The per-result type label is filled in by inc/search.php.
    ========================================================================== */
 @use "../_index" as *;
+@use "home" as *;
 
-.c-search-content {
-  width: 900px;
-  max-width: 100%;
-  margin: 0 auto;
+// ── Dark sections ────────────────────────────────────────────────────────────
+.c-search-hero,
+.c-search-results {
+  background-color: var(--wp--preset--color--tld-black);
+  color: var(--wp--preset--color--white);
+  isolation: isolate;
+  overflow: clip;
+  position: relative;
 
-  h1 {
-    text-align: center;
-    margin-bottom: 2.5rem;
-  }
+  h1, h2, h3 { color: var(--wp--preset--color--white); }
+}
 
-  article {
-    position: relative;
-    margin-bottom: 1.25rem;
-    display: flex;
-    padding: 1.5rem;
-    flex-direction: column;
-    align-items: flex-start;
-    align-self: stretch;
-    border-radius: 1rem;
-    background: #FAFAFA;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+// ── Hero: eyebrow, "Search results for …", search form ───────────────────────
+.c-search-hero {
+  padding-block: fluid(56, 150) fluid(48, 120);
 
-    @media (width >= $bp-medium) {
-      padding: 2rem;
-    }
-
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    }
-  }
-
-  .c-pill-wrap {
+  // Teal glow, top right, as on the product pages
+  &::before {
+    background: tech-glow($tech-teal, 100% 0%);
+    content: "";
+    height: fluid(320, 760);
+    inset: 0 0 auto auto;
+    pointer-events: none;
     position: absolute;
-    top: 0.625rem;
-    right: 0.625rem;
-
-    @media (width >= $bp-medium) {
-      top: 1rem;
-      right: 1rem;
-    }
+    width: fluid(280, 700);
+    z-index: -1;
   }
+}
 
-  .c-btn-textonly {
-    display: inline-flex;
+.c-brand .c-search-hero__title {
+  font-size: fluid(34, 66);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+// Search field: outlined pill with the site's white button inside it.
+// (Not .c-search-form: that class belongs to the header's search bar, _header.scss.)
+.c-search-field {
+  margin-top: fluid(8, 16);
+  max-width: 794px;
+  width: 100%;
+
+  .wp-block-search__inside-wrapper {
     align-items: center;
-    gap: 0.5rem;
-    margin-top: 1rem;
-    color: var(--link-color, #0066CC);
-    text-decoration: none;
-    font-weight: 500;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--wp--preset--color--white);
+    border-radius: 30px;
+    display: flex;
+    gap: 8px;
+    padding: 5px 5px 5px 24px;
+    transition: var(--transition-ease);
 
-    &:hover {
-      text-decoration: underline;
-    }
-
-    svg {
-      transition: transform 0.2s ease;
-    }
-
-    &:hover svg {
-      transform: translateX(4px);
+    // The ring goes round the whole pill, not the bare input inside it
+    &:has(.wp-block-search__input:focus-visible) {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
     }
   }
+
+  .wp-block-search__input {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: var(--wp--preset--color--white);
+    flex: 1 1 auto;
+    font-family: var(--font-primary);
+    font-size: 1.125rem;
+    line-height: 1.556;
+    min-width: 0;
+    outline: 0;
+    padding: 6px 0;
+
+    &::placeholder { color: rgba(255, 255, 255, 0.7); }
+  }
+
+  // Style guide button: 36px high, fully rounded, Google Sans Medium 16/20
+  .wp-block-search__button {
+    background: var(--wp--preset--color--white);
+    border: 0;
+    border-radius: 30px;
+    color: var(--wp--preset--color--primary);
+    cursor: pointer;
+    flex: 0 0 auto;
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 0;
+    min-height: 36px;
+    padding: 5px 24px;
+    transition: var(--transition-ease);
+
+    &:hover,
+    &:focus-visible {
+      background: var(--wp--preset--color--teal-2);
+      color: var(--wp--preset--color--tld-black);
+    }
+  }
+}
+
+// ── Results: a ruled list ────────────────────────────────────────────────────
+.c-search-results {
+  border-top: 1px solid var(--wp--preset--color--primary);
+  padding-block: fluid(40, 110) fluid(56, 180);
+
+  // Blue glow, bottom left
+  &::before {
+    background: tech-glow($tech-blue, 0% 100%);
+    content: "";
+    height: fluid(280, 640);
+    inset: auto auto 0 0;
+    pointer-events: none;
+    position: absolute;
+    width: fluid(300, 760);
+    z-index: -1;
+  }
+}
+
+.c-search-list {
+  border-top: 1px solid rgba(221, 229, 237, 0.45); // Mist
+}
+
+.c-search-result {
+  border-bottom: 1px solid rgba(221, 229, 237, 0.45);
+  padding-block: fluid(24, 44);
+}
+
+.c-brand .c-search-result__title {
+  font-size: fluid(22, 28);
+  letter-spacing: -0.01em;
+  line-height: 1.43;
+
+  a {
+    color: var(--wp--preset--color--white);
+    text-decoration: none;
+    transition: var(--transition-ease);
+
+    &:hover,
+    &:focus-visible { color: var(--wp--preset--color--teal-2); }
+  }
+}
+
+.c-search-result__excerpt {
+  max-width: 1040px;
+
+  // The excerpt's own "read more" is replaced by the Read More link below it
+  .wp-block-post-excerpt__more-text { display: none; }
+}
+
+.c-brand .c-search-result__excerpt p {
+  color: var(--wp--preset--color--white);
+  font-size: fluid(16, 18);
+  line-height: 1.556;
+}
+
+.c-search-result .wp-block-read-more { margin-top: 4px; }
+
+// ── Pagination (as on the News archive) ──────────────────────────────────────
+.c-search-pagination {
+  font-family: var(--font-secondary);
+  font-size: 1.125rem;
+  gap: 8px;
+  margin-top: fluid(40, 80);
+
+  a,
+  .page-numbers {
+    color: var(--wp--preset--color--white);
+    padding: 6px 12px;
+    text-decoration: none;
+  }
+
+  .page-numbers.current {
+    border-bottom: 2px solid var(--wp--preset--color--teal-2);
+    color: var(--wp--preset--color--teal-2);
+  }
+
+  a:hover { color: var(--wp--preset--color--teal-2); }
+}
+
+// ── No results ───────────────────────────────────────────────────────────────
+.c-search-empty {
+  max-width: 1040px;
+
+  .c-buttons { padding-top: 8px; }
 }

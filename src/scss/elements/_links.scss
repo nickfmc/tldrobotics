@@ -11,9 +11,9 @@ button {  // Added button
 }
 
 a:hover,
-a:focus,
+a:focus-visible,
 button:hover,
-button:focus { // Added button states
+button:focus-visible { // Added button states
   color: var(--link-hover);
 }
 

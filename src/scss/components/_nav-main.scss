@@ -90,12 +90,10 @@
     //   top: 25px;
     //   transition: var(--transition-ease);
     // }
-    &:focus {
+    &:focus-visible {
       color: #000;
     border-radius: var(--radius-md, 8px);
     background-color: #FAFAFA;
-    outline: 2px solid var(--wp--preset--color--primary); // Add a visible focus outline
-    outline-offset: -2px;
     }
     
   }
