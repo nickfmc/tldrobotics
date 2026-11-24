@@ -162,3 +162,12 @@ body .wp-block-column {
   position: relative;
   z-index: 3;
 }
+
+// US / Metric values (inc/units.php): mark them so authors can see which
+// measurements the header toggle will swap. Editor only.
+.unit-value {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  white-space: nowrap;
+}

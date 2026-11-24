@@ -10,18 +10,18 @@
 defined( 'ABSPATH' ) || exit;
 
 // The tall lead card, then the rest in grid row order.
-$lead  = array( '15,000 lbs', 'Maximum load capacity' );
+$lead  = array( '{{15,432 lbs|7 t}}', 'Maximum load capacity' );
 $specs = array(
 	array( 'Zero-Meter', 'Turning radius with up to 360° maneuverability' ),
 	array( 'cm-Level', 'Positioning and vehicle localization using multi-sensor fusion' ),
 	array( 'Fail-Safe', 'Obstacle detection and fail-safe braking' ),
 	array( '11,020-Pound', 'Rating for ULD/pallet locks' ),
-	array( '9.3 mph', 'Maximum speed for moving cargo between transfer points' ),
+	array( '{{9.3 mph|15 kph}}', 'Maximum speed for moving cargo between transfer points' ),
 	array( 'API Integration', 'EZFleet telemetry and operations system connectivity' ),
-	array( '96 x 125 in', 'Load space for standard ULDs and pallets' ),
+	array( '{{96 x 125 in|2,438 x 3,175 mm}}', 'Load space for standard ULDs and pallets' ),
 	array( 'iBS Li-ion', 'All-electric powertrain with automatic charging' ),
 	array( 'Two-Way Transfer', 'Automated conveyance moves ULDs and pallets on and off the dolly' ),
-	array( '19 ft', 'Overall length; 8’ 2” wide and 10’ 6” high' ),
+	array( '{{19 ft 0 in|5,800 mm}}', 'Overall length; {{8 ft 2 in|2,500 mm}} wide and {{10 ft 6 in|3,200 mm}} high' ),
 );
 ?>
 <!-- wp:generateblocks/element {"uniqueId":"f3400100","tagName":"div","align":"full","className":"alignfull o-section pat-tech-specs pat-product-specs"} -->
@@ -55,10 +55,10 @@ $specs = array(
             <!-- wp:generateblocks/element {"uniqueId":"f3400500","tagName":"div","className":"pat-tech-spec pat-tech-spec--feature"} -->
             <div class="pat-tech-spec pat-tech-spec--feature">
                 <!-- wp:paragraph {"className":"pat-tech-spec__title"} -->
-                <p class="pat-tech-spec__title"><?php echo esc_html( $lead[0] ); ?></p>
+                <p class="pat-tech-spec__title"><?php echo launchpad_unit_text( $lead[0] ); ?></p>
                 <!-- /wp:paragraph -->
                 <!-- wp:paragraph {"className":"pat-tech-spec__text"} -->
-                <p class="pat-tech-spec__text"><?php echo esc_html( $lead[1] ); ?></p>
+                <p class="pat-tech-spec__text"><?php echo launchpad_unit_text( $lead[1] ); ?></p>
                 <!-- /wp:paragraph -->
             </div>
             <!-- /wp:generateblocks/element -->
@@ -67,10 +67,10 @@ $specs = array(
             <!-- wp:generateblocks/element {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"div","className":"pat-tech-spec"} -->
             <div class="pat-tech-spec">
                 <!-- wp:paragraph {"className":"pat-tech-spec__title"} -->
-                <p class="pat-tech-spec__title"><?php echo esc_html( $spec[0] ); ?></p>
+                <p class="pat-tech-spec__title"><?php echo launchpad_unit_text( $spec[0] ); ?></p>
                 <!-- /wp:paragraph -->
                 <!-- wp:paragraph {"className":"pat-tech-spec__text"} -->
-                <p class="pat-tech-spec__text"><?php echo esc_html( $spec[1] ); ?></p>
+                <p class="pat-tech-spec__text"><?php echo launchpad_unit_text( $spec[1] ); ?></p>
                 <!-- /wp:paragraph -->
             </div>
             <!-- /wp:generateblocks/element -->

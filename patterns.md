@@ -560,3 +560,19 @@ Copy this as the starting point for any new section pattern:
 - [ ] All images have meaningful `alt` text placeholders
 - [ ] Button links have `href="#"` as placeholder
 - [ ] Run `php -l patterns/your-file.php` — no syntax errors
+
+---
+
+## 11. Measurements: US / Metric Values
+
+Measurements follow the header's US | Metric toggle (full reference: `blocks.md` §12). In a pattern, write the pair as a `{{US|Metric}}` token in the copy and print the string with `launchpad_unit_text()` instead of `esc_html()`:
+
+```php
+$lead = array( '{{30,865 lbs|14 t}}', 'Autonomous towing capacity' );
+// …
+<p class="pat-tech-spec__title"><?php echo launchpad_unit_text( $lead[0] ); ?></p>
+```
+
+It escapes the text and turns each token into `<span class="unit-value" data-us="…" data-metric="…">…</span>`. See `patterns/eztow-specs.php` and `patterns/dolly-faq.php`.
+
+Remember that pages already built from a pattern keep their own copy in the database: changing a value in a pattern does not change those pages. Edit the page (toolbar **US / Metric value**) or extend `bin/migrate-unit-values.php`.

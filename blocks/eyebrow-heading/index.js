@@ -55,7 +55,7 @@ registerBlockType( metadata.name, {
 						value={ headingText }
 						onChange={ ( value ) => setAttributes( { headingText: value } ) }
 						placeholder="Heading text…"
-						allowedFormats={ [ 'core/bold', 'core/italic' ] }
+						allowedFormats={ [ 'core/bold', 'core/italic', 'launchpad/unit-value' ] }
 					/>
 				</TagName>
 			</>

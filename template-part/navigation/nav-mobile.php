@@ -44,6 +44,8 @@ $style_class = 'accordion' === $menu_style ? 'c-mobile-menu-accordion' : 'c-mobi
 			?>
 
 			<div class="c-cl-mobile-nav-footer">
+				<?php get_template_part( 'template-part/navigation/unit-toggle', null, array( 'label' => true ) ); ?>
+
 				<div class="wp-block-button c-btn--white">
 					<a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Get in Touch</a>
 				</div>

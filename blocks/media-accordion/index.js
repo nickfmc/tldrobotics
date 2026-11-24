@@ -122,7 +122,7 @@ registerBlockType( itemMetadata.name, {
 							value={ title }
 							onChange={ ( value ) => setAttributes( { title: value } ) }
 							placeholder="Item title…"
-							allowedFormats={ [ 'core/bold', 'core/italic' ] }
+							allowedFormats={ [ 'core/bold', 'core/italic', 'launchpad/unit-value' ] }
 						/>
 					</div>
 					<div className="c-media-accordion__panel">

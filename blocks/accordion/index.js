@@ -98,7 +98,7 @@ registerBlockType( itemMetadata.name, {
 							value={ title }
 							onChange={ ( value ) => setAttributes( { title: value } ) }
 							placeholder="Question or title…"
-							allowedFormats={ [ 'core/bold', 'core/italic' ] }
+							allowedFormats={ [ 'core/bold', 'core/italic', 'launchpad/unit-value' ] }
 						/>
 						<span className={ `c-accordion__icon${ isOpen ? ' is-open' : '' }` } aria-hidden="true" />
 					</div>

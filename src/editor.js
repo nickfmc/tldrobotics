@@ -5,6 +5,9 @@
 import { registerBlockStyle, unregisterBlockType, getBlockType } from '@wordpress/blocks';
 import domReady from '@wordpress/dom-ready';
 
+// "US / Metric value" inline format (toolbar button in RichText fields).
+import './js/editor/unit-format.js';
+
 registerBlockStyle( 'core/paragraph', {
 	name: 'secondaryfont',
 	label: 'Secondary Font',

@@ -15,8 +15,13 @@ import { initTeamCards }          from './modules/team-cards.js';
 import { initBarReveal }          from './modules/bar-reveal.js';
 import { initLogoCarousels }      from './modules/logo-carousel.js';
 import { initAccordions }         from './modules/accordion.js';
+import { initApplicationPanels }  from './modules/application-panels.js';
+import { initUnitToggle }         from './modules/unit-toggle.js';
 
 document.addEventListener( 'DOMContentLoaded', () => {
+	// US / Metric values — first, so held-back metric values show at once
+	initUnitToggle();
+
 	// Accessibility widget (floating panel)
 	if ( document.getElementById( 'a11y-widget' ) ) {
 		new AccessibilityWidget();
@@ -39,6 +44,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	initTeamCards();
 	initBarReveal();
 	initLogoCarousels();
+	initApplicationPanels();
 
 	// Accordion blocks
 	initAccordions();

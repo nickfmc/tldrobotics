@@ -11,8 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 // Image, eyebrow, title, text, button label, link.
 $products = array(
-	array( 'product-eztow.webp', 'EZTow Autonomous Tow Tractor', 'A Hauler That Moves Materials Indoors and Out, 24/7', 'Reduce costs, improve safety, and keep materials moving around the clock. EZTow is a turnkey autonomous towing solution for airport and industrial sites with 14 metric tons of towing capacity, indoor and outdoor flexibility, and seamless integration with the logistics systems your teams already use.', 'Discover the Benefits', '/products/autonomous-tow-tractor/' ),
-	array( 'product-ezdolly.webp', 'EZDolly Autonomous Cargo Dolly', 'A Handler That Docks, Loads, and Delivers Cargo With Pinpoint Accuracy', 'Cut transfer times, boost throughput, and keep cargo moving safely. EZDolly is an autonomous cargo dolly that handles up to 15,000 lbs, moves through tight spaces with up to 360° maneuverability, and connects to EZFleet or your existing operations system for full tracking and oversight.', 'Explore its Capabilities', '/products/autonomous-cargo-dolly/' ),
+	array( 'product-eztow.webp', 'EZTow Autonomous Tow Tractor', 'A Hauler That Moves Materials Indoors and Out, 24/7', 'Reduce costs, improve safety, and keep materials moving around the clock. EZTow is a turnkey autonomous towing solution for airport and industrial sites with {{30,865 lbs|14 t}} of towing capacity, indoor and outdoor flexibility, and seamless integration with the logistics systems your teams already use.', 'Discover the Benefits', '/products/autonomous-tow-tractor/' ),
+	array( 'product-ezdolly.webp', 'EZDolly Autonomous Cargo Dolly', 'A Handler That Docks, Loads, and Delivers Cargo With Pinpoint Accuracy', 'Cut transfer times, boost throughput, and keep cargo moving safely. EZDolly is an autonomous cargo dolly that handles up to {{15,432 lbs|7 t}}, moves through tight spaces with up to 360° maneuverability, and connects to EZFleet or your existing operations system for full tracking and oversight.', 'Explore its Capabilities', '/products/autonomous-cargo-dolly/' ),
 	array( 'product-ezfleet.webp', 'EZFleet Autonomous Driving System', 'Tech That Keeps Your Driverless Operations Moving', 'Bring autonomous driving and fleet management together to keep vehicles on task and people and assets safe. Our Autonomous Driving System supports vehicle operation, mission coordination, and fleet oversight, giving your team the technology to move materials and the visibility to manage operations.', 'See How it Works', '/products/autonomous-driving-system/' ),
 );?>
 <!-- wp:generateblocks/element {"uniqueId":"a0400100","tagName":"div","align":"full","className":"alignfull o-section pat-home-products"} -->
@@ -45,7 +45,7 @@ $products = array(
         ?>
         <!-- wp:launchpad/image-card <?php echo serialize_block_attributes( $attrs ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> -->
         <!-- wp:paragraph -->
-        <p><?php echo esc_html( $product[3] ); ?></p>
+        <p><?php echo launchpad_unit_text( $product[3] ); ?></p>
         <!-- /wp:paragraph -->
         <!-- wp:generateblocks/element {"uniqueId":"a04010<?php echo esc_attr( $n ); ?>","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-a04010<?php echo esc_attr( $n ); ?>{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->
         <div class="gb-element-a04010<?php echo esc_attr( $n ); ?> c-buttons pat-buttons">

@@ -28,3 +28,6 @@ require_once get_template_directory() . '/inc/admin.php';
 
 // Per-project custom functions.
 require_once get_template_directory() . '/inc/gdt-custom.php';
+
+// US / Metric unit values (helper, [unit] shortcode, head script).
+require_once get_template_directory() . '/inc/units.php';

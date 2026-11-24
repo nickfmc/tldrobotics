@@ -10,14 +10,14 @@
 defined( 'ABSPATH' ) || exit;
 
 // The tall lead card, then the rest in grid row order.
-$lead  = array( '14 metric tons (~44klbs)', 'Autonomous towing capacity' );
+$lead  = array( '{{30,865 lbs|14 t}}', 'Autonomous towing capacity' );
 $specs = array(
 	array( '80-Volt Battery Options', 'Choose from lead-acid or lithium-ion for power that lasts a full shift on a single charge' ),
-	array( '2,000 daN (~4,000 lbf)', 'Rated drawbar pull for towing carts and trailers' ),
-	array( '6.3 in', 'Ground clearance at the center of the wheelbase' ),
-	array( '15.6 ft', 'Turning radius in autonomous mode; 11.8 ft in manual mode' ),
-	array( '-4°F to 113°F', 'Specified operating temperature range' ),
-	array( '2-Level Hitch', 'Manual rear hitch at 13.8 or 17.1 in; automatic coupling optional' ),
+	array( '{{4,500 lbf|2,000 daN}}', 'Rated drawbar pull for towing carts and trailers' ),
+	array( '{{6.3 in|160 mm}}', 'Ground clearance at the center of the wheelbase' ),
+	array( '{{15 ft 7 in|4,750 mm}}', 'Turning radius in autonomous mode; {{11 ft 10 in|3,600 mm}} in manual mode' ),
+	array( '{{-4 to 113 °F|-20 to +45 °C}}', 'Specified operating temperature range' ),
+	array( '2-Level Hitch', 'Manual rear hitch at {{13.8 or 17.1 in|350 or 435 mm}}; automatic coupling optional' ),
 	array( '2 Driving Modes', 'Autonomous and manual operation options' ),
 	array( '11.2 mph', 'Maximum autonomous speed; load and route limits apply' ),
 	array( '5 Navigation Inputs', 'GNSS, LiDAR, camera, odometry, radar, and inertial measurement unit' ),
@@ -55,10 +55,10 @@ $specs = array(
             <!-- wp:generateblocks/element {"uniqueId":"f0400500","tagName":"div","className":"pat-tech-spec pat-tech-spec--feature"} -->
             <div class="pat-tech-spec pat-tech-spec--feature">
                 <!-- wp:paragraph {"className":"pat-tech-spec__title"} -->
-                <p class="pat-tech-spec__title"><?php echo esc_html( $lead[0] ); ?></p>
+                <p class="pat-tech-spec__title"><?php echo launchpad_unit_text( $lead[0] ); ?></p>
                 <!-- /wp:paragraph -->
                 <!-- wp:paragraph {"className":"pat-tech-spec__text"} -->
-                <p class="pat-tech-spec__text"><?php echo esc_html( $lead[1] ); ?></p>
+                <p class="pat-tech-spec__text"><?php echo launchpad_unit_text( $lead[1] ); ?></p>
                 <!-- /wp:paragraph -->
             </div>
             <!-- /wp:generateblocks/element -->
@@ -67,10 +67,10 @@ $specs = array(
             <!-- wp:generateblocks/element {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"div","className":"pat-tech-spec"} -->
             <div class="pat-tech-spec">
                 <!-- wp:paragraph {"className":"pat-tech-spec__title"} -->
-                <p class="pat-tech-spec__title"><?php echo esc_html( $spec[0] ); ?></p>
+                <p class="pat-tech-spec__title"><?php echo launchpad_unit_text( $spec[0] ); ?></p>
                 <!-- /wp:paragraph -->
                 <!-- wp:paragraph {"className":"pat-tech-spec__text"} -->
-                <p class="pat-tech-spec__text"><?php echo esc_html( $spec[1] ); ?></p>
+                <p class="pat-tech-spec__text"><?php echo launchpad_unit_text( $spec[1] ); ?></p>
                 <!-- /wp:paragraph -->
             </div>
             <!-- /wp:generateblocks/element -->

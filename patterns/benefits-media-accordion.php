@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 $items = array(
 	array( 'Tow Without Tailpipe Emissions', 'product-eztow.webp' ),
 	array( 'Reduce Hands-on Work at the Hitch', 'application-industrial.webp' ),
-	array( 'Connect Indoor and Outdoor Routes', 'application-airport.webp', 'Run routes through buildings and across outdoor work areas with the same tractor. EZTow’s specified operating range of -4°F to 113°F supports indoor and outdoor use, with rain and visibility limits defined for deployment planning.' ),
+	array( 'Connect Indoor and Outdoor Routes', 'application-airport.webp', 'Run routes through buildings and across outdoor work areas with the same tractor. EZTow’s specified operating range of {{-4 to 113 °F|-20 to +45 °C}} supports indoor and outdoor use, with rain and visibility limits defined for deployment planning.' ),
 	array( 'Share Routes With Site Traffic', 'company-2.webp' ),
 	array( 'Consolidate Material Runs', 'product-ezdolly.webp' ),
 	array( 'Take the Wheel When Needed', 'testimonial.webp' ),
@@ -42,7 +42,7 @@ $placeholder = 'Up to 200 Lorem ipsum dolor sit amet, consectetur adipiscing eli
         <!-- wp:launchpad/media-accordion-item<?php echo $attrs ? ' ' . wp_json_encode( $attrs ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> -->
         <details class="wp-block-launchpad-media-accordion-item c-media-accordion__item"<?php echo 2 === $i ? ' open' : ''; ?>><summary class="c-media-accordion__summary"><h3 class="c-media-accordion__title"><?php echo esc_html( $item[0] ); ?></h3></summary><div class="c-media-accordion__panel"><figure class="c-media-accordion__media"><img src="<?php echo esc_url( $image['url'] ); ?>" alt=""<?php echo $image['id'] ? ' class="wp-image-' . (int) $image['id'] . '"' : ''; ?>/></figure><div class="c-media-accordion__content">
             <!-- wp:paragraph -->
-            <p><?php echo esc_html( $item[2] ?? $placeholder ); ?></p>
+            <p><?php echo launchpad_unit_text( $item[2] ?? $placeholder ); ?></p>
             <!-- /wp:paragraph -->
         </div></div></details>
         <!-- /wp:launchpad/media-accordion-item -->

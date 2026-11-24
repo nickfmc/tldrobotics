@@ -340,6 +340,41 @@ $approved: ":is(.pat-tech, .pat-dolly, .pat-tow, .pat-about)";
   }
 }
 
+// Scroll reveal: the first panel pins near the top of the screen and the
+// second slides up over it, replacing it. Sticky only (no script): it needs
+// room for a whole panel, so it applies on wide, tall-enough screens, and
+// everywhere else the two panels simply stack.
+// The section drops the page grid here, because a grid item can only stick
+// within its own row; the gutters become padding instead.
+// Both panels take the taller one's height (--application-height, set by
+// src/js/modules/application-panels.js) so the second covers the first exactly.
+@media (width >= $bp-large) and (height >= 720px) {
+  .pat-home-applications.pat-home-applications {
+    display: block;
+    padding-inline: max(var(--grid-gutter), calc((100% - var(--wrapper-width-base)) / 2));
+
+    // A little more scroll after the second panel lands, before both move on
+    &::after {
+      content: "";
+      display: block;
+      height: 12vh;
+    }
+  }
+
+  .pat-home-application {
+    // Solid, so the panel underneath does not show through
+    background: color-mix(in srgb, var(--wp--preset--color--white) 60%, var(--wp--preset--color--mist));
+    min-height: var(--application-height, 0);
+    position: sticky;
+    top: clamp(16px, 6vh, 72px);
+
+    + .pat-home-application {
+      box-shadow: 0 -16px 40px rgba(0, 48, 87, 0.1);
+      margin-top: fluid(120, 240);
+    }
+  }
+}
+
 .pat-home-usecase {
   background: linear-gradient(90.37deg, var(--wp--preset--color--primary) 74.212%, var(--wp--preset--color--secondary) 99.96%);
   margin-top: auto;

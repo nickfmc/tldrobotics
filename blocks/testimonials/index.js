@@ -69,7 +69,7 @@ registerBlockType( ITEM, {
 					value={ quote }
 					onChange={ ( value ) => setAttributes( { quote: value } ) }
 					placeholder={ __( 'Quote…', 'launchpad' ) }
-					allowedFormats={ [ 'core/bold', 'core/italic' ] }
+					allowedFormats={ [ 'core/bold', 'core/italic', 'launchpad/unit-value' ] }
 				/>
 				<RichText
 					tagName="p"

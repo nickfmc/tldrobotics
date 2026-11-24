@@ -1,6 +1,6 @@
 /* ==========================================================================
    LOGO CAROUSEL BLOCK (blocks/logo-carousel)
-   A row of logos that scrolls left in an endless loop. The script
+   A row of logos that scrolls right in an endless loop. The script
    (src/js/modules/logo-carousel.js) copies the set of logos, measures it and
    adds .is-ready; until then, and under reduced motion, the row is still and
    scrolls by hand.
@@ -49,7 +49,9 @@
 }
 
 .c-logo-carousel.is-ready .c-logo-carousel__track {
-  animation: logo-carousel var(--logo-carousel-duration, 30s) linear infinite;
+  // reverse: the keyframes run right-to-left, so played backwards the logos
+  // travel left to right, out from behind the title's rule
+  animation: logo-carousel var(--logo-carousel-duration, 30s) linear infinite reverse;
   will-change: transform;
 }
 

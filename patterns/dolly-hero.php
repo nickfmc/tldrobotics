@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 $icons    = array( 'icon-dolly-capacity.svg', 'icon-dolly-maneuver.svg', 'icon-dolly-positioning.svg' );
 $features = array(
-	'Transfer more cargo in fewer trips with up to 15,000 lbs of capacity.',
+	'Transfer more cargo in fewer trips with up to {{15,432 lbs|7 t}} of capacity.',
 	'Navigate tight spaces with 360° turn-in-place maneuverability.',
 	'Make handoffs smoother with centimeter-level vehicle positioning.',
 );
@@ -59,7 +59,7 @@ $features = array(
             <figure class="wp-block-image size-full pat-tech-icon"><img src="<?php echo esc_url( get_theme_file_uri( 'img/ezdolly/' . $icons[ $i ] ) ); ?>" alt=""/></figure>
             <!-- /wp:image -->
             <!-- wp:paragraph {"className":"pat-tech-feature__text"} -->
-            <p class="pat-tech-feature__text"><?php echo esc_html( $feature ); ?></p>
+            <p class="pat-tech-feature__text"><?php echo launchpad_unit_text( $feature ); ?></p>
             <!-- /wp:paragraph -->
         </div>
         <!-- /wp:generateblocks/element -->

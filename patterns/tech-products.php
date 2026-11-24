@@ -18,7 +18,7 @@ $promos = array(
 	),
 	array(
 		'Automate Cargo Loading and Transfers With EZDolly',
-		'Carry containers and pallets up to 15,000 lbs with EZDolly, an all-electric, fully driverless dolly with powered load transfer and ADS technology. Connect EZDolly to EZFleet to manage missions and monitor vehicle activity alongside the rest of your compatible fleet.',
+		'Carry containers and pallets up to {{15,432 lbs|7 t}} with EZDolly, an all-electric, fully driverless dolly with powered load transfer and ADS technology. Connect EZDolly to EZFleet to manage missions and monitor vehicle activity alongside the rest of your compatible fleet.',
 		'Explore EZDolly',
 		'technology/ezfleet-promo-ezdolly.webp',
 	),
@@ -37,7 +37,7 @@ $promos = array(
             <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">Powered by ADS Technology</span><span class="c-eyebrow-heading__text"><?php echo esc_html( $promo[0] ); ?></span></h2>
             <!-- /wp:launchpad/eyebrow-heading -->
             <!-- wp:paragraph -->
-            <p><?php echo esc_html( $promo[1] ); ?></p>
+            <p><?php echo launchpad_unit_text( $promo[1] ); ?></p>
             <!-- /wp:paragraph -->
             <?php $gb = sprintf( 'e18001%02x', $b1 = ( $b1 ?? 0 ) + 1 ); ?>
             <!-- wp:generateblocks/element {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-<?php echo esc_attr( $gb ); ?>{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->

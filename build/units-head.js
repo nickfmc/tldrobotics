@@ -1,0 +1,1 @@
+(()=>{try{"metric"===window.localStorage.getItem("launchpad_units")&&document.documentElement.setAttribute("data-units","metric")}catch(t){}})();

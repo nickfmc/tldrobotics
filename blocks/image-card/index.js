@@ -238,7 +238,7 @@ registerBlockType( metadata.name, {
 									value={ title }
 									onChange={ ( value ) => setAttributes( { title: value } ) }
 									placeholder={ __( 'Card title', 'launchpad' ) }
-									allowedFormats={ [ 'core/bold', 'core/italic' ] }
+									allowedFormats={ [ 'core/bold', 'core/italic', 'launchpad/unit-value' ] }
 								/>
 							</Heading>
 							<div { ...innerBlocksProps } />

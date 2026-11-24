@@ -367,3 +367,30 @@ Prefer a native block over a pattern-only build when editors need to swap an ima
 
 In a pattern, write a dynamic block's attributes with `serialize_block_attributes()` so quotes and dashes are escaped the way the editor would save them (see `patterns/home-products.php`).
 
+
+---
+
+## 12. US / Metric Unit Values
+
+The header carries a global **US | Metric** toggle. Any measurement that should follow it is wrapped in one span, which always holds both values (they are hand-written pairs from the client's conversion sheet, never calculated):
+
+```html
+<span class="unit-value" data-us="30,865 lbs" data-metric="14 t">30,865 lbs</span>
+```
+
+The text inside the span is the US value (the default, and what search engines and no-JS visitors read). `src/js/modules/unit-toggle.js` swaps it and remembers the choice in `localStorage` (`launchpad_units`); `build/units-head.js` runs in `<head>` so Metric visitors never see US values flash. Both are external files because the CSP blocks inline scripts.
+
+Three ways to produce the span — all give identical markup:
+
+| Where | How |
+|---|---|
+| Any RichText field in the editor | Select the value → toolbar **US / Metric value** → fill in both → Insert. Click it again to edit or remove. Format name: `launchpad/unit-value` (`src/js/editor/unit-format.js`). |
+| Plain-text fields, widgets, form HTML | `[unit us="30,865 lbs" metric="14 t"]` |
+| PHP (`render.php`, template parts, patterns) | `launchpad_unit( '30,865 lbs', '14 t' )`, or `launchpad_unit_text( $copy )` to escape a string and expand `{{30,865 lbs|14 t}}` tokens in it. All in `inc/units.php`. |
+
+Rules for blocks:
+
+- A RichText field that restricts formats must list `'launchpad/unit-value'` in `allowedFormats`, or the button will not appear there.
+- `wp_kses_post()` keeps the span and its `data-*` attributes, so RichText attributes rendered that way need nothing extra. Never run a value through `esc_html()` after it has been marked up.
+- Always include the unit in both values, and keep units consistent with the sheet: `lbs` / `t`, `ft in` / `mm`, `mph` / `kph`, `°F` / `°C`.
+- A script that needs to react to a change listens for `launchpad:unitschange` on `document` (`event.detail.units` is `us` or `metric`).

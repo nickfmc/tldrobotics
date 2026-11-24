@@ -1,0 +1,85 @@
+/* ==========================================================================
+   US / METRIC UNIT VALUES + TOGGLE
+   Markup contract: inc/units.php · behaviour: js/modules/unit-toggle.js
+   ========================================================================== */
+
+// ++ The values +++++++++++++++++++++++++++++++++
+// A value and its unit never wrap apart.
+.unit-value { white-space: nowrap; }
+
+// Visitor chose Metric (set in <head> by units-head.js): hold the US fallback
+// text back until unit-toggle.js has swapped it, so it never flashes.
+html[data-units="metric"] .unit-value:not(.is-ready) { visibility: hidden; }
+
+
+// ++ The toggle +++++++++++++++++++++++++++++++++
+// Square-edged segmented switch (style guide: controls and panels are square).
+.c-unit-toggle {
+  --unit-toggle-ink: var(--wp--preset--color--primary);
+  --unit-toggle-on-ink: var(--wp--preset--color--white);
+
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  gap: 12px;
+  margin-inline: 1rem 0.5rem;
+}
+
+.c-unit-toggle__label {
+  color: var(--unit-toggle-ink);
+  font-family: var(--font-secondary);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.c-unit-toggle__options {
+  border: 1px solid var(--unit-toggle-ink);
+  display: inline-flex;
+}
+
+.c-unit-toggle__option {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--unit-toggle-ink);
+  cursor: pointer;
+  font-family: var(--font-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  margin: 0;
+  min-height: 28px;
+  padding: 0 10px;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, color 180ms ease;
+
+  &:hover { background-color: var(--wp--preset--color--mist); }
+
+  &[aria-pressed="true"] {
+    background-color: var(--unit-toggle-ink);
+    color: var(--unit-toggle-on-ink);
+  }
+
+  &:focus-visible { outline-offset: 2px; }
+}
+
+// Mobile menu footer sits on the dark panel: reverse the switch.
+.c-cl-mobile-nav-footer .c-unit-toggle {
+  --unit-toggle-ink: var(--wp--preset--color--white);
+  --unit-toggle-on-ink: var(--wp--preset--color--navy);
+
+  align-self: flex-start;
+  margin-inline: 0;
+
+  .c-unit-toggle__option {
+    font-size: 14px;
+    min-height: 40px; // comfortable touch target
+    padding: 0 16px;
+
+    &:hover:not([aria-pressed="true"]) { background-color: rgba(255, 255, 255, 0.15); }
+  }
+}

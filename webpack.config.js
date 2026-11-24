@@ -15,6 +15,8 @@ module.exports = {
 		'editor-styles': path.resolve( __dirname, 'src/editor-styles.js' ),
 		// Block editor customizations (block styles, unregister unused blocks)
 		'editor': path.resolve( __dirname, 'src/editor.js' ),
+		// Sets <html data-units> before first paint (loaded in <head>; CSP forbids inline)
+		'units-head': path.resolve( __dirname, 'src/js/units-head.js' ),
 		// Theme blocks
 		'search-trigger':  path.resolve( __dirname, 'blocks/search-trigger/index.js' ),
 		'eyebrow-heading': path.resolve( __dirname, 'blocks/eyebrow-heading/index.js' ),

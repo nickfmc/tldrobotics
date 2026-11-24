@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 $items = array(
 	array( 'Consolidate Material Runs', 'product-eztow-cutout.webp', 'Group compatible carts or trailers into a single towing run instead of moving each load separately. EZTow supports trailer-based material transport, with towing load and train configuration assessed against the route and required clearances.' ),
 	array( 'Choose Battery Options That Fit Your Fleet', 'product-eztow-cutout.webp', 'Choose lead-acid or lithium-ion battery power to match your fleet’s charging plans and operational needs. EZTow gives you the flexibility to select the battery option that works for your site.' ),
-	array( 'Connect Indoor and Outdoor Routes', 'product-eztow-cutout.webp', 'Run routes through buildings and across outdoor work areas with the same tractor. EZTow’s specified operating range of -4°F to 113°F, along with rain and visibility parameters, supports reliable material handling across diverse weather conditions.' ),
+	array( 'Connect Indoor and Outdoor Routes', 'product-eztow-cutout.webp', 'Run routes through buildings and across outdoor work areas with the same tractor. EZTow’s specified operating range of {{-4 to 113 °F|-20 to +45 °C}}, along with rain and visibility parameters, supports reliable material handling across diverse weather conditions.' ),
 	array( 'Reduce Hands-on Work at the Hitch', 'product-eztow-cutout.webp', 'Spend less time connecting and disconnecting trailers. Equip EZTow with optional automatic hooking and unhooking to automate the coupling step as well as the towing route.' ),
 	array( 'Share Routes With Site Traffic', 'product-eztow-cutout.webp', 'Introduce manual or driverless towing alongside vehicles already working on site. EZTow is designed for mixed traffic, with LiDAR, a dedicated safety controller, emergency stops, and audible and visual signals supporting vehicle safety.' ),
 	array( 'Take the Wheel When Needed', 'product-eztow-cutout.webp', 'Automate regular towing routes and retain an onboard driving option for other tasks or interventions. EZTow supports autonomous and manual operation, with in-cabin controls that keep manual driving available when needed.' ),
@@ -43,7 +43,7 @@ $items = array(
             <!-- wp:launchpad/media-accordion-item<?php echo $attrs ? ' ' . wp_json_encode( $attrs ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> -->
             <details class="wp-block-launchpad-media-accordion-item c-media-accordion__item"<?php echo 0 === $i ? ' open' : ''; ?>><summary class="c-media-accordion__summary"><h3 class="c-media-accordion__title"><?php echo esc_html( $item[0] ); ?></h3></summary><div class="c-media-accordion__panel"><figure class="c-media-accordion__media"><img src="<?php echo esc_url( $image['url'] ); ?>" alt=""<?php echo $image['id'] ? ' class="wp-image-' . (int) $image['id'] . '"' : ''; ?>/></figure><div class="c-media-accordion__content">
                 <!-- wp:paragraph -->
-                <p><?php echo esc_html( $item[2] ); ?></p>
+                <p><?php echo launchpad_unit_text( $item[2] ); ?></p>
                 <!-- /wp:paragraph -->
             </div></div></details>
             <!-- /wp:launchpad/media-accordion-item -->
