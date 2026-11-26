@@ -286,7 +286,8 @@ add_filter( 'render_block_generateblocks/query-page-numbers', 'launchpad_gb_page
  * @param array  $block Parsed block.
  */
 function launchpad_hero_video_attributes( $html, $block ) {
-	if ( ! preg_match( '/pat-(home|about)-hero__video/', $block['attrs']['className'] ?? '' ) ) {
+	// Home and About heroes, and the video tile in the product / technology hero.
+	if ( ! preg_match( '/pat-(home|about|tech)-hero__video/', $block['attrs']['className'] ?? '' ) ) {
 		return $html;
 	}
 

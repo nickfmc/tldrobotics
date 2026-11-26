@@ -114,6 +114,17 @@
   }
 }
 
+// Autoplaying video in the poster's place: a core Video block with the classes
+// "pat-tech-hero__media pat-tech-hero__video" (silent loop, no controls — see
+// launchpad_hero_video_attributes()). Same tile shape as the poster image.
+.pat-tech-hero__video video {
+  aspect-ratio: 1184 / 671 !important; // core sets the file's own ratio inline
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
 // ── Feature band: three icon + statement items ───────────────────────────────
 .pat-tech-features {
   border-block: 1px solid var(--wp--preset--color--primary);
