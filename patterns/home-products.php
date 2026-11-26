@@ -33,12 +33,10 @@ $products = array(
         <?php
         $n     = sprintf( '%02x', $card = ( $card ?? 0 ) + 1 );
         $image  = launchpad_pattern_image( $product[0] );
-        $cutout = launchpad_pattern_image( str_replace( '.webp', '-cutout.webp', $product[0] ) );
+        // No product cut-out on the reveal face (client request): gradient and text only.
         $attrs  = array(
             'imageId'        => $image['id'],
             'imageUrl'       => $image['url'],
-            'revealImageId'  => $cutout['id'],
-            'revealImageUrl' => $cutout['url'],
             'eyebrow'  => $product[1],
             'title'    => $product[2],
         );
