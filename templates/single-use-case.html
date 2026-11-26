@@ -26,9 +26,14 @@
                     </div>
                     <!-- /wp:generateblocks/element -->
 
-                    <!-- wp:post-title {"level":1,"className":"c-news-post-hero__title"} /-->
+                    <!-- The post title is the short eyebrow / H1; the large headline is the use case's "hero heading" field. -->
+                    <!-- wp:post-title {"level":1,"className":"c-news-post-hero__title c-use-case-hero__title"} /-->
 
-                    <!-- wp:post-excerpt {"excerptLength":45,"className":"c-news-post-hero__excerpt"} /-->
+                    <!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"launchpad/use-case-copy","args":{"key":"hero_heading"}}}},"className":"c-use-case-hero__heading"} -->
+                    <p class="c-use-case-hero__heading"></p>
+                    <!-- /wp:paragraph -->
+
+                    <!-- wp:post-excerpt {"excerptLength":100,"className":"c-news-post-hero__excerpt"} /-->
                 </div>
                 <!-- /wp:generateblocks/element -->
 
@@ -47,7 +52,7 @@
 
         <!-- wp:generateblocks/element {"uniqueId":"f1300900","tagName":"div","align":"full","className":"alignfull pat-home-light c-news-post-footer"} -->
         <div class="alignfull pat-home-light c-news-post-footer">
-            <!-- wp:pattern {"slug":"launchpad/home-cta"} /-->
+            <!-- wp:pattern {"slug":"launchpad/use-case-cta"} /-->
 
             <!-- wp:generateblocks/element {"uniqueId":"f1301000","tagName":"div","align":"full","className":"alignfull o-section c-news-related pat-news-related"} -->
             <div class="alignfull o-section c-news-related pat-news-related">

@@ -8,10 +8,18 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Heading, then one paragraph per entry (HTML allowed: line breaks, links).
 $points = array(
-	array( 'Sales and Demos', 'Tell us about your routes and loads, and we’ll show you how driverless towing could fit your site.' ),
-	array( 'Customer Support', 'Already running our vehicles? Our regional teams keep your fleet moving, wherever you operate.' ),
-	array( 'Press and Partners', 'For media requests and partnership ideas, send us a note and the right person will reply.' ),
+	array(
+		'Physical Address',
+		array(
+			'<strong>FRANCE</strong><br>21 Boulevard de la Marquette, Hall B<br>31000 Toulouse, France',
+			'<strong>GERMANY</strong><br>Kastanienallee 84<br>10435 Berlin-Bezirk Pankow, Germany',
+			'<strong>USA</strong><br>812 Bloomfield Avenue<br>Windsor, CT 06095, USA',
+		),
+	),
+	array( 'Email Address', array( '<a href="mailto:info@tld-robotics.com">info@tld-robotics.com</a>' ) ),
+	array( 'Phone Number', array( '<a href="tel:+33532108190">+33 (0)5 3210 8190</a>' ) ),
 );
 
 // The Contact form: first Gravity Forms form titled "Contact", else form 1.
@@ -31,11 +39,11 @@ if ( class_exists( 'GFAPI' ) ) {
     <!-- wp:generateblocks/element {"uniqueId":"f2000200","tagName":"div","className":"pat-contact__intro","styles":{"display":"flex","flexDirection":"column","justifyContent":"center","rowGap":"clamp(16px,1vw,24px)"},"css":".gb-element-f2000200{display:flex;flex-direction:column;justify-content:center;row-gap:clamp(16px,1vw,24px)}"} -->
     <div class="gb-element-f2000200 pat-contact__intro">
         <!-- wp:launchpad/eyebrow-heading {"tagName":"h1","className":"is-style-display"} -->
-        <h1 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-display"><span class="is-eyebrow">Talk to Our Team</span><span class="c-eyebrow-heading__text">Contact TLD Robotics</span></h1>
+        <h1 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-display"><span class="is-eyebrow">Connect With Us</span><span class="c-eyebrow-heading__text">Contact TLD Robotics</span></h1>
         <!-- /wp:launchpad/eyebrow-heading -->
 
         <!-- wp:paragraph {"className":"pat-contact__lede"} -->
-        <p class="pat-contact__lede">Whether you’re planning a first driverless route or expanding an existing fleet, we’re ready to help. Send us a few details about your airport or industrial operation and a member of our team will be in touch.</p>
+        <p class="pat-contact__lede">Get the TLD Robotics contact information you need, including physical address, email address, and phone number details. To reach out directly, complete and submit the short form. A member of our team will respond shortly.</p>
         <!-- /wp:paragraph -->
     </div>
     <!-- /wp:generateblocks/element -->
@@ -59,11 +67,11 @@ if ( class_exists( 'GFAPI' ) ) {
     <!-- wp:generateblocks/element {"uniqueId":"f2000500","tagName":"div","className":"pat-contact__info","styles":{"display":"flex","flexDirection":"column","rowGap":"clamp(16px,1vw,24px)"},"css":".gb-element-f2000500{display:flex;flex-direction:column;row-gap:clamp(16px,1vw,24px)}"} -->
     <div class="gb-element-f2000500 pat-contact__info">
         <!-- wp:heading {"className":"is-style-h3"} -->
-        <h2 class="wp-block-heading is-style-h3">One Team for Your Driverless Operations</h2>
+        <h2 class="wp-block-heading is-style-h3">TLD Robotics. Real autonomy at work.</h2>
         <!-- /wp:heading -->
 
         <!-- wp:paragraph -->
-        <p>TLD Robotics supports airport and industrial customers at more than 35 sites in over 10 countries, with local teams in every region where our vehicles operate. Tell us what you need and we’ll route your message to the right people.</p>
+        <p>Every operation exists at the edge of what it believes is possible. TLD Robotics helps move that edge by building fully driverless towing and material-handling equipment for complete operational routes, indoors and outdoors. By bringing vehicle engineering, autonomy, fleet software, deployment, and support together, we turn the first route into a measurable, repeatable foundation for expansion. Today, our vehicles operate at more than 35 sites in 10+ countries and have completed over 50,000 autonomous missions. Backed by TLD’s industrial manufacturing capabilities, we deliver autonomy customers can operate and scale — not another technology project to manage.</p>
         <!-- /wp:paragraph -->
 
         <!-- wp:generateblocks/element {"uniqueId":"f2000600","tagName":"div","className":"pat-contact__points","styles":{"display":"grid","gridTemplateColumns":"repeat(3,minmax(0,1fr))","columnGap":"clamp(20px,1.208vw,29px)","rowGap":"24px","@media (max-width:599px)":{"gridTemplateColumns":"minmax(0,1fr)"}},"css":".gb-element-f2000600{column-gap:clamp(20px,1.208vw,29px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}@media (max-width:599px){.gb-element-f2000600{grid-template-columns:minmax(0,1fr)}}"} -->
@@ -75,9 +83,11 @@ if ( class_exists( 'GFAPI' ) ) {
                 <!-- wp:heading {"level":3,"className":"is-style-eyebrow"} -->
                 <h3 class="wp-block-heading is-style-eyebrow"><?php echo esc_html( $point[0] ); ?></h3>
                 <!-- /wp:heading -->
+                <?php foreach ( $point[1] as $line ) : ?>
                 <!-- wp:paragraph -->
-                <p><?php echo esc_html( $point[1] ); ?></p>
+                <p><?php echo wp_kses_post( $line ); ?></p>
                 <!-- /wp:paragraph -->
+                <?php endforeach; ?>
             </div>
             <!-- /wp:generateblocks/element -->
             <?php endforeach; ?>

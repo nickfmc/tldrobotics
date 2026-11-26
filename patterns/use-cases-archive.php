@@ -20,11 +20,11 @@ defined( 'ABSPATH' ) || exit;
             <!-- wp:generateblocks/element {"uniqueId":"f1000400","tagName":"div","className":"c-news-hero__intro pat-news-hero__intro"} -->
             <div class="c-news-hero__intro pat-news-hero__intro">
                 <!-- wp:launchpad/eyebrow-heading {"tagName":"h1","className":"is-style-display"} -->
-                <h1 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-display"><span class="is-eyebrow">TLD Robotics Use Cases</span><span class="c-eyebrow-heading__text">Autonomy at Work</span></h1>
+                <h1 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-display"><span class="is-eyebrow">Success Stories</span><span class="c-eyebrow-heading__text">Autonomous Material Handling Use Cases</span></h1>
                 <!-- /wp:launchpad/eyebrow-heading -->
 
                 <!-- wp:paragraph {"className":"c-news-hero__lede"} -->
-                <p class="c-news-hero__lede">See how airports and industrial sites put driverless towing to work. Each use case covers the route, the vehicles and how TLD Robotics fit into the operation already running on site.</p>
+                <p class="c-news-hero__lede">Explore autonomous material handling use cases, including real-world cargo and container transport success stories, from airport and industrial operations.</p>
                 <!-- /wp:paragraph -->
 
                 <!-- wp:generateblocks/element {"uniqueId":"f1000500","tagName":"div","className":"c-news-filters pat-news-filters"} -->

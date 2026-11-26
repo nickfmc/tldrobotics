@@ -215,3 +215,50 @@ function gdt_use_case_gb_query_args( array $args, array $attributes ): array {
   return $args;
 }
 add_filter( 'generateblocks_query_wp_query_args', 'gdt_use_case_gb_query_args', 10, 2 );
+
+
+/**
+ * Per-use-case copy that sits outside the post body, from the approved content
+ * docs: the large hero headline (the post title is the short eyebrow / H1 above
+ * it) and the heading of the closing contact banner. Edited in the editor's
+ * Custom Fields panel.
+ */
+function gdt_use_case_register_copy_meta() {
+  foreach ( array( 'use_case_hero_heading', 'use_case_cta_heading' ) as $key ) {
+    register_post_meta( 'use-case', $key, array(
+      'type'              => 'string',
+      'single'            => true,
+      'show_in_rest'      => true,
+      'sanitize_callback' => 'sanitize_text_field',
+      'auth_callback'     => function () { return current_user_can( 'edit_posts' ); },
+    ) );
+  }
+}
+add_action( 'init', 'gdt_use_case_register_copy_meta' );
+
+
+/**
+ * Binding source for those fields:
+ *   {"source":"launchpad/use-case-copy","args":{"key":"cta_heading","fallback":"Contact Us"}}
+ * Keys: hero_heading, cta_heading. "fallback" is used when the field is empty.
+ */
+function gdt_use_case_register_binding_source() {
+  if ( ! function_exists( 'register_block_bindings_source' ) ) {
+    return;
+  }
+  register_block_bindings_source( 'launchpad/use-case-copy', array(
+    'label'              => 'Use case copy',
+    'uses_context'       => array( 'postId' ),
+    'get_value_callback' => function ( array $args, WP_Block $block ) {
+      $keys = array( 'hero_heading' => 'use_case_hero_heading', 'cta_heading' => 'use_case_cta_heading' );
+      $key  = $keys[ $args['key'] ?? '' ] ?? '';
+      if ( ! $key ) {
+        return '';
+      }
+      $post_id = $block->context['postId'] ?? get_the_ID();
+      $value   = (string) get_post_meta( $post_id, $key, true );
+      return esc_html( wptexturize( '' !== $value ? $value : (string) ( $args['fallback'] ?? '' ) ) );
+    },
+  ) );
+}
+add_action( 'init', 'gdt_use_case_register_binding_source' );

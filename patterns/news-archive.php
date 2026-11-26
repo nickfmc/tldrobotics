@@ -20,11 +20,11 @@ defined( 'ABSPATH' ) || exit;
             <!-- wp:generateblocks/element {"uniqueId":"d0600400","tagName":"div","className":"c-news-hero__intro pat-news-hero__intro"} -->
             <div class="c-news-hero__intro pat-news-hero__intro">
                 <!-- wp:launchpad/eyebrow-heading {"tagName":"h1","className":"is-style-display"} -->
-                <h1 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-display"><span class="is-eyebrow">TLD Robotics Newsroom</span><span class="c-eyebrow-heading__text">News &amp; Insights</span></h1>
+                <h1 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-display"><span class="is-eyebrow">All the latest from TLD Robotics</span><span class="c-eyebrow-heading__text">Driverless Towing News &amp; Insights</span></h1>
                 <!-- /wp:launchpad/eyebrow-heading -->
 
                 <!-- wp:paragraph {"className":"c-news-hero__lede"} -->
-                <p class="c-news-hero__lede">Announcements, deployments and perspectives from TLD Robotics on driverless towing and material handling for airports and industry.</p>
+                <p class="c-news-hero__lede">All the latest from TLD Robotics: your trusted source for driverless towing news and insights. Check out the newest advancements in autonomous tug tractors, cargo and material handling technology, and more.</p>
                 <!-- /wp:paragraph -->
 
                 <!-- wp:generateblocks/element {"uniqueId":"d0600500","tagName":"div","className":"c-news-filters pat-news-filters"} -->

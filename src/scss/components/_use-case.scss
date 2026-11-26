@@ -1,0 +1,103 @@
+/* ==========================================================================
+   SINGLE USE CASE (single-use-case.html)
+   Shares the News single layout (_news.scss); only what differs lives here.
+   Copy fields: inc/cpt-use-cases.php (launchpad/use-case-copy binding).
+   ========================================================================== */
+@use "../_index" as *;
+@use "home" as *;
+
+// ── Hero: eyebrow H1 over the large headline ────────────────────────────────
+// The post title is the short keyword line (the page's H1). When the use case
+// has a hero heading, the title drops to an eyebrow and the heading takes the
+// display size. Without one the title keeps the News hero size.
+.c-use-case-hero__heading:empty { display: none; }
+
+.c-brand .c-news-post-hero__intro:has(.c-use-case-hero__heading:not(:empty)) .c-use-case-hero__title {
+  color: var(--wp--preset--color--teal-2);
+  font-family: var(--font-primary);
+  font-size: fluid(14, 16);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.75;
+  text-transform: uppercase;
+}
+
+.c-brand .c-use-case-hero__heading {
+  @include heading-level(1);
+
+  color: var(--wp--preset--color--white);
+  font-family: var(--font-secondary);
+  font-size: fluid(32, 54);
+  line-height: 1.22;
+  margin: 0;
+  text-wrap: balance;
+}
+
+
+// ── Body: "At a Glance" facts panel ─────────────────────────────────────────
+.c-brand .c-news-post-body__content .c-use-case-glance {
+  border: 1px solid var(--wp--preset--color--primary);
+  margin-bottom: fluid(32, 64);
+  padding: fluid(20, 40);
+
+  h2 {
+    color: var(--wp--preset--color--teal-2);
+    font-family: var(--font-primary);
+    font-size: fluid(14, 16);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.75;
+    margin: 0 0 12px;
+    text-transform: uppercase;
+  }
+
+  ul {
+    display: grid;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    margin: 0;
+    padding: 0;
+
+    &::before { content: none; }
+  }
+}
+
+// Customer quote
+.c-brand .c-news-post-body__content .wp-block-quote {
+  border-left: 3px solid var(--wp--preset--color--teal-2);
+  margin: fluid(24, 48) 0;
+  padding: 4px 0 4px fluid(16, 32);
+
+  // The copy carries its own quotation marks; drop the decorative one.
+  &::before { content: none; }
+
+  p {
+    color: var(--wp--preset--color--white);
+    font-family: var(--font-secondary);
+    font-size: fluid(20, 28);
+    line-height: 1.4;
+    margin: 0 0 12px;
+  }
+
+  cite {
+    color: var(--wp--preset--color--teal-2);
+    font-size: 1rem;
+    font-style: normal;
+  }
+}
+
+
+// ── Contact module: the heading takes the paragraph's place beside the button ─
+:is(.c-home, .c-brand) .pat-use-case-cta .pat-use-case-cta__title {
+  color: var(--wp--preset--color--white);
+  flex: 1 1 420px;
+  font-size: fluid(24, 36);
+  line-height: 1.25;
+  margin: 0;
+  max-width: var(--cta-text, 802px);
+}

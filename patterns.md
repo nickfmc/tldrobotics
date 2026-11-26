@@ -575,4 +575,4 @@ $lead = array( '{{30,865 lbs|14 t}}', 'Autonomous towing capacity' );
 
 It escapes the text and turns each token into `<span class="unit-value" data-us="…" data-metric="…">…</span>`. See `patterns/eztow-specs.php` and `patterns/dolly-faq.php`.
 
-Remember that pages already built from a pattern keep their own copy in the database: changing a value in a pattern does not change those pages. Edit the page (toolbar **US / Metric value**) or extend `bin/migrate-unit-values.php`.
+Remember that pages already built from a pattern keep their own copy in the database: changing a value in a pattern does not change those pages. Edit the page (toolbar **US / Metric value**) or extend `migrations/migrate-unit-values.php`.
