@@ -15,6 +15,9 @@ $logos = array(
 	'logo-john-deere.svg'     => 'John Deere',
 	'logo-daimler-truck.svg'  => 'Daimler Truck',
 	'logo-japan-airlines.svg' => 'Japan Airlines',
+	'logo-munich-airport.svg'  => 'Munich Airport',
+	'logo-bosch.svg'           => 'Bosch',
+	'logo-lufthansa-cargo.svg' => 'Lufthansa Cargo',
 );
 ?>
 <!-- wp:generateblocks/element {"uniqueId":"a0500100","tagName":"div","align":"full","className":"alignfull o-section o-section--flush pat-home-logos"} -->
