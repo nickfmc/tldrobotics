@@ -107,7 +107,6 @@ defined( 'ABSPATH' ) || exit;
     <!-- wp:generateblocks/element {"uniqueId":"f1000900","tagName":"div","align":"full","className":"alignfull pat-home-light"} -->
     <div class="alignfull pat-home-light">
         <!-- wp:pattern {"slug":"launchpad/home-cta"} /-->
-        <!-- wp:pattern {"slug":"launchpad/promo-two-up"} /-->
     </div>
     <!-- /wp:generateblocks/element -->
 
