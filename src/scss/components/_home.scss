@@ -468,7 +468,9 @@ $approved: ":is(.pat-tech, .pat-dolly, .pat-tow, .pat-about)";
   }
 }
 
-.pat-home-cta__media {
+// Doubled class: outranks the generic image resets (core, .c-brand img),
+// which come later in the editor and would shrink the photo to its own height.
+.pat-home-cta__media.pat-home-cta__media {
   align-self: stretch;
 
   img { height: 100%; object-fit: cover; width: 100%; }

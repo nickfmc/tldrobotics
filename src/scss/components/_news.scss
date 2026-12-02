@@ -544,7 +544,9 @@
   margin-inline: auto;
 }
 
-.c-brand .c-news-post-body__content {
+// Article copy on the dark surface. A mixin so the block editor can show a
+// news post or case study the same way (src/editor-styles.scss).
+@mixin news-post-body {
   p {
     color: rgba(255, 255, 255, 0.86);
     font-size: inherit;
@@ -594,6 +596,8 @@
 
   .wp-block-embed { max-width: 1400px; }
 }
+
+.c-brand .c-news-post-body__content { @include news-post-body; }
 
 
 // ── Contact module + Continue Reading (light run) ───────────────────────────

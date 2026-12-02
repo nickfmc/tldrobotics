@@ -407,8 +407,10 @@
 
 // Contact bar: bold title close above the copy (834px wide in the design),
 // and the buttons centred on the title and copy together. The row wrapper is
-// flattened so the title, copy and buttons share one grid.
-#{$approved} .pat-home-cta__body {
+// flattened so the title, copy and buttons share one grid. The class is doubled
+// so this layout also holds in the editor, where GenerateBlocks prints the
+// block's own flex styles after the theme's.
+#{$approved} .pat-home-cta__body.pat-home-cta__body {
   --cta-text: 834px;
 
   align-items: center;
@@ -515,7 +517,7 @@
   .pat-tech-faq__intro { grid-column: 1 / -1; }
 
   // Contact bar: back to title, then copy with the buttons beside or below it
-  #{$approved} .pat-home-cta__body {
+  #{$approved} .pat-home-cta__body.pat-home-cta__body {
     align-items: stretch;
     display: flex;
     row-gap: 12px;

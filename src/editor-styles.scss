@@ -48,6 +48,7 @@
 @use "./scss/components/_contact.scss";
 @use "./scss/components/_search.scss";
 @use "./scss/components/_404.scss" as *;
+@use "./scss/components/_plain-page.scss" as plain;
 
 
 // ++ UTILITIES +++++++++++++++++++++++++++++++++
@@ -171,3 +172,50 @@ body .wp-block-column {
   text-underline-offset: 0.18em;
   white-space: nowrap;
 }
+
+
+// Plain pages (templates/page.html): the canvas is dark, as on the front end.
+// "post-type-page" is one of the few body classes WordPress copies onto the
+// editor canvas; a page built from a full-page section (.c-brand, .c-home)
+// styles itself, so it is left out. Written from "body" so it works both in
+// the iframed canvas and in the older in-page one.
+body.post-type-page:not(:has(.c-brand, .c-home)) {
+  @include plain.plain-page-surface;
+
+  // The page title field above the content
+  .editor-post-title,
+  .editor-post-title__input { color: var(--wp--preset--color--white); }
+
+  // Empty-paragraph prompt and block appender stay readable on dark
+  [data-rich-text-placeholder]::after { color: rgba(255, 255, 255, 0.6); }
+}
+
+
+// News posts and case studies: dark canvas with the article type from the
+// front end (templates/single-news.html, single-use-case.html).
+body.post-type-news,
+body.post-type-use-case {
+  --focus-ring: var(--wp--preset--color--teal-2);
+
+  background-color: var(--wp--preset--color--tld-black);
+  color: var(--wp--preset--color--white);
+  font-size: var(--wp--preset--font-size--body);
+  line-height: 1.6;
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--wp--preset--color--white);
+    font-family: var(--font-secondary);
+    font-weight: 500;
+  }
+
+  .editor-post-title,
+  .editor-post-title__input { color: var(--wp--preset--color--white); }
+
+  [data-rich-text-placeholder]::after { color: rgba(255, 255, 255, 0.6); }
+
+  @include news.news-post-body;
+}
+
+// Contact bar photo: the editor's Image block sets height:auto inline on the
+// <img>, which leaves a strip under the photo. Fill the bar as on the front end.
+.pat-home-cta__media img { height: 100% !important; }
