@@ -147,7 +147,7 @@ body .wp-block-column {
   .pat-about-member__body,
   .pat-about-member__back { transform: none !important; }
 
-  .pat-about-member__back { position: static; }
+  .pat-about-member__back { opacity: 1; position: static; }
 
   .pat-about-member__body {
     bottom: auto;

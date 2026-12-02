@@ -18,7 +18,7 @@
   --alert-color:   var(--color-red);
   --text-color:    var(--wp--preset--color--tld-black);
   --link-color:    var(--wp--preset--color--secondary);
-  --link-hover:    var(--color-gray-dark);
+  --link-hover:    var(--wp--preset--color--primary); // light surfaces; dark ones use Teal 2 (components/_accessibility.scss)
   --border-color:  var(--color-gray-med);
   --heading-color: var(--wp--preset--color--navy);
 

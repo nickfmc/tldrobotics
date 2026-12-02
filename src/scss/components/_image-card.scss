@@ -1,11 +1,13 @@
 /* ==========================================================================
    IMAGE CARD BLOCK (blocks/image-card)
-   Two faces in one grid cell:
-     - photo face: photo, eyebrow and a large title over a blue fade;
-     - reveal face: teal-to-blue gradient, cut-out image, eyebrow, title, text
-       and button. It fades in on hover or keyboard focus.
-   The faces cross-fade; nothing resizes or moves. The card is as tall as its
-   683:740 shape or the reveal face's content, whichever is taller.
+   A flip card, two faces in one grid cell:
+     - front: photo, eyebrow and a large title over a blue fade;
+     - back (reveal face): teal-to-blue gradient, cut-out image, eyebrow, title,
+       text and button.
+   The card turns on hover, on keyboard focus inside it, and on tap
+   (.is-flipped, set by src/js/modules/image-cards.js), the same way as the
+   About team cards. The card is as tall as its 683:740 shape or the back
+   face's content, whichever is taller.
    Used for the homepage product cards (patterns/home-products.php).
    ========================================================================== */
 @use "../_index" as *;
@@ -17,7 +19,7 @@
   box-sizing: border-box;
   color: var(--wp--preset--color--white);
   display: grid;
-  overflow: hidden;
+  perspective: 1600px;
   position: relative;
 
   p { color: inherit; }
@@ -42,13 +44,20 @@
   width: 100%;
 }
 
+// Front (photo + title) and back turn together, each hiding its far side
+.c-image-card.has-reveal .c-image-card__bg,
+.c-image-card.has-reveal .c-image-card__face,
+.c-image-card__reveal {
+  backface-visibility: hidden;
+  transition: transform 600ms ease;
+}
+
 // ── Photo face (default) ─────────────────────────────────────────────────────
 .c-image-card__face,
 .c-image-card__reveal {
   grid-area: 1 / 1;
   min-width: 0;
   position: relative;
-  transition: opacity 300ms ease;
   z-index: 1;
 }
 
@@ -85,14 +94,14 @@
   padding: fluid(70, 140) fluid(20, 40) fluid(20, 40);
 }
 
-// ── Reveal face (hover / focus) ──────────────────────────────────────────────
+// ── Back face (hover / focus / tap) ──────────────────────────────────────────
 .c-image-card__reveal {
   background: linear-gradient(180deg, var(--wp--preset--color--secondary) 0%, var(--wp--preset--color--primary) 63.552%);
   display: flex;
   flex-direction: column;
   gap: fluid(20, 32);
-  opacity: 0; // not visibility: the button stays tabbable so focus can reveal it
   padding: fluid(24, 60);
+  transform: rotateY(-180deg); // turned away, but its button stays tabbable so focus can flip the card
   z-index: 2;
 }
 
@@ -134,18 +143,22 @@
   > * { margin-block: 0; }
 }
 
-// Revealed: mouse hover, or keyboard focus on the card's button
-.c-image-card.has-reveal:hover,
-.c-image-card.has-reveal:focus-within {
-  .c-image-card__face { opacity: 0; }
-  .c-image-card__reveal { opacity: 1; }
+// ── Turned ───────────────────────────────────────────────────────────────────
+@mixin image-card-flipped {
+  .c-image-card__bg,
+  .c-image-card__face { transform: rotateY(180deg); }
+
+  .c-image-card__reveal { transform: rotateY(0deg); }
 }
 
-// No hover on touch screens: show the reveal face from the start
-@media (hover: none) {
-  .c-image-card.has-reveal {
-    .c-image-card__face { opacity: 0; }
-    .c-image-card__reveal { opacity: 1; }
+// Tap (touch screens, image-cards.js) or keyboard focus on the card's button.
+// Never in the editor, where the back face stays put for editing.
+.c-image-card.has-reveal:not(.c-image-card--editor) {
+  &.is-flipped,
+  &:focus-within { @include image-card-flipped; }
+
+  @media (hover: hover) {
+    &:hover { @include image-card-flipped; }
   }
 }
 
@@ -158,8 +171,9 @@
   &::before { content: none; }
 
   .c-image-card__reveal {
+    backface-visibility: visible;
     background: linear-gradient(180deg, rgba(0, 147, 157, 0.75) 0%, rgba(1, 79, 154, 0.85) 63.552%);
-    opacity: 1;
+    transform: none;
   }
 
   // Empty photo: the upload placeholder fills the card behind the text

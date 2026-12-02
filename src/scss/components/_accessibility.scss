@@ -6,6 +6,7 @@
      not after a mouse click on a link or button.
    - Colour comes from --focus-ring: TLD Blue on light surfaces, Teal 2 on the
      dark ones listed below. Add a new dark section's class to that list.
+     The same list sets --link-hover, the text link hover colour.
    - :where() keeps these rules at zero specificity, so a component can draw
      its own indicator (buttons, the search field, Gravity Forms) without
      !important. A component that removes the outline must replace it.
@@ -40,15 +41,24 @@
 .c-search-hero,
 .c-search-results,
 .c-cl-mobile-nav .c-modal-nav-wrap,
-.c-mobile-menu-sliding { --focus-ring: var(--wp--preset--color--teal-2); }
+.c-mobile-menu-sliding {
+  --focus-ring: var(--wp--preset--color--teal-2);
+  --link-hover: var(--wp--preset--color--teal-2); // text link hover (elements/_links.scss): light teal on dark
+}
 
 // Light surfaces that sit inside a dark one
 .pat-home-light,
 .pat-product-case,
-.pat-home-application { --focus-ring: var(--wp--preset--color--primary); }
+.pat-home-application {
+  --focus-ring: var(--wp--preset--color--primary);
+  --link-hover: var(--wp--preset--color--primary);
+}
 
 // ...and the blue panel inside those light cards
-.pat-home-usecase { --focus-ring: var(--wp--preset--color--teal-2); }
+.pat-home-usecase {
+  --focus-ring: var(--wp--preset--color--teal-2);
+  --link-hover: var(--wp--preset--color--teal-2);
+}
 
 :where(a, button, input, textarea, select, summary, [tabindex], [contenteditable="true"]):focus:not(:focus-visible) {
   outline: none;

@@ -4,7 +4,7 @@
  * Slug: launchpad/home-products
  * Categories: columns
  * Inserter: no
- * Description: Section heading and three Image Card blocks. Hover or focus reveals the gradient, copy and button (_home.scss).
+ * Description: Section heading and three Image Card blocks. Hover, focus or tap flips the card to its gradient face with the copy and button (_image-card.scss).
  */
 
 defined( 'ABSPATH' ) || exit;

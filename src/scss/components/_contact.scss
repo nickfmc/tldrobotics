@@ -51,7 +51,7 @@
 
 .c-brand .pat-contact__lede {
   font-family: var(--font-secondary);
-  font-size: fluid(18, 22);
+  font-size: var(--wp--preset--font-size--subhead);
   line-height: 1.545;
 }
 
@@ -66,7 +66,7 @@
 .c-brand .pat-contact__point h3 {
   color: var(--wp--preset--color--teal-2);
   font-family: var(--font-primary);
-  font-size: fluid(14, 16);
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1.75;

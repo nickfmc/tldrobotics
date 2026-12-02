@@ -86,9 +86,9 @@
                 { "slug": "heading-3", "name": "Heading 3 (40)", "size": "clamp(28px, 1.667vw, 40px)" },
                 { "slug": "heading-4", "name": "Heading 4 (28)", "size": "clamp(22px, 1.167vw, 28px)" },
                 { "slug": "heading-5", "name": "Heading 5 (22)", "size": "clamp(18px, 0.917vw, 22px)" },
-                { "slug": "subhead",   "name": "Subhead (20)",   "size": "clamp(16px, 0.833vw, 20px)" },
-                { "slug": "body-lg",   "name": "Body Large (18)", "size": "clamp(16px, 0.75vw, 18px)" },
-                { "slug": "body",      "name": "Body (16)",      "size": "16px"                       },
+                { "slug": "subhead",   "name": "Subhead (20)",   "size": "clamp(18px, 0.833vw, 20px)" },
+                { "slug": "body-lg",   "name": "Body Large (18)", "size": "18px"                     },
+                { "slug": "body",      "name": "Body (18)",      "size": "clamp(16px, 0.75vw, 18px)"  },
                 { "slug": "label",     "name": "Label (14)",     "size": "14px"                       }
             ]
         },

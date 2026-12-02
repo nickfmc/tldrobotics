@@ -23,6 +23,9 @@ require_once get_template_directory() . '/inc/cpt-news.php';
 require_once get_template_directory() . '/inc/cpt-use-cases.php';
 require_once get_template_directory() . '/inc/search.php';
 
+// Hardening: user enumeration, XML-RPC.
+require_once get_template_directory() . '/inc/security.php';
+
 // Admin customizations.
 require_once get_template_directory() . '/inc/admin.php';
 

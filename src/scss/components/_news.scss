@@ -91,7 +91,7 @@
 
 .c-brand .c-news-hero__lede {
   font-family: var(--font-secondary);
-  font-size: fluid(18, 22);
+  font-size: var(--wp--preset--font-size--subhead);
   line-height: 1.545;
   max-width: 644px;
 }
@@ -110,7 +110,7 @@
 .c-brand .c-news-filters__title {
   color: var(--wp--preset--color--teal-2);
   font-family: var(--font-primary);
-  font-size: fluid(14, 16);
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1.75;
@@ -215,7 +215,7 @@
     color: inherit;
     margin: 8px 0 16px;
 
-    p { font-size: fluid(16, 18); line-height: 1.556; }
+    p { font-size: var(--wp--preset--font-size--body); line-height: 1.556; }
   }
 
   .wp-block-post-excerpt__more-text { display: none; }
@@ -318,7 +318,7 @@
 .c-brand .c-promo-two-up__lede {
   color: var(--wp--preset--color--tld-black);
   font-family: var(--font-secondary);
-  font-size: fluid(18, 22);
+  font-size: var(--wp--preset--font-size--subhead);
   line-height: 1.545;
 }
 
@@ -433,13 +433,13 @@
   }
 }
 
-// CATEGORY | 5 MIN READ
+// CATEGORY | 5 MIN READ, below the intro paragraph
 .c-news-post-hero__meta {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: 0 14px;
-  margin: 0;
+  margin: fluid(8, 16) 0 0;
 
   > * { margin: 0; }
 
@@ -517,9 +517,9 @@
 }
 
 .c-news-post-body__content {
-  --news-measure: 1036px;
+  --news-measure: 1400px;
 
-  font-size: fluid(16, 18);
+  font-size: var(--wp--preset--font-size--body);
   line-height: 1.6;
 
   > :not(.wp-block-columns):not(.wp-block-embed):not(.wp-block-image) { max-width: var(--news-measure); }
@@ -530,6 +530,18 @@
   }
 
   .wp-block-column > :first-child { margin-top: 0; }
+}
+
+// News posts: the whole content area (columns, embeds and images included) is
+// capped and centred. Case studies only cap the text column (see _use-case.scss).
+.c-brand.c-news-single:not(.c-use-case-single) .c-news-post-body__content {
+  margin-inline: auto;
+  max-width: var(--news-measure);
+}
+
+// The measured column is centred (beats per-block inline margins, e.g. quotes)
+.c-brand.c-news-single .c-news-post-body__content > :not(.wp-block-columns):not(.wp-block-embed):not(.wp-block-image) {
+  margin-inline: auto;
 }
 
 .c-brand .c-news-post-body__content {

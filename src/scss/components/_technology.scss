@@ -65,7 +65,7 @@
 
 .c-brand .pat-tech-hero__lede {
   font-family: var(--font-secondary);
-  font-size: fluid(18, 22);
+  font-size: var(--wp--preset--font-size--subhead);
   line-height: 1.545;
 }
 
@@ -201,7 +201,7 @@
 
 .c-tech .c-media-accordion__content,
 .c-tech .c-accordion__content {
-  font-size: fluid(15, 18);
+  font-size: var(--wp--preset--font-size--body);
   line-height: 1.556;
 
   p { font-size: inherit; line-height: inherit; }
@@ -447,7 +447,7 @@
   .c-promo-two-up__lede {
     color: var(--wp--preset--color--white);
     font-family: var(--font-primary);
-    font-size: fluid(16, 18);
+    font-size: var(--wp--preset--font-size--body);
     line-height: 1.556;
   }
 
@@ -537,4 +537,15 @@
 
 @media (width < $bp-small) {
   .pat-tech-spec--feature { grid-row: auto; }
+}
+
+
+// ── News section head (product, technology and About pages) ──────────────────
+// The button always sits under the heading, never beside it. Doubled class so
+// it holds over a page saved with the older side-by-side block styles.
+.pat-tech-news__head.pat-tech-news__head {
+  align-items: flex-start;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  row-gap: 20px;
 }

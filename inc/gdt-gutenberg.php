@@ -307,3 +307,27 @@ function launchpad_hero_video_attributes( $html, $block ) {
 	return $tags->get_updated_html();
 }
 add_filter( 'render_block_core/video', 'launchpad_hero_video_attributes', 10, 2 );
+
+
+/**
+ * About team cards: the LinkedIn link (GenerateBlocks Text with the class
+ * pat-about-member__linkedin) opens in a new tab. Added on render so it holds
+ * whenever an editor changes the URL; placeholder "#" links are left alone.
+ */
+function launchpad_about_linkedin_new_tab( $html, $block ) {
+	if ( false === strpos( $block['attrs']['className'] ?? '', 'pat-about-member__linkedin' ) ) {
+		return $html;
+	}
+
+	$tags = new WP_HTML_Tag_Processor( $html );
+	if ( $tags->next_tag( 'a' ) ) {
+		$href = (string) $tags->get_attribute( 'href' );
+		if ( '' !== $href && '#' !== $href[0] ) {
+			$tags->set_attribute( 'target', '_blank' );
+			$tags->set_attribute( 'rel', 'noopener noreferrer' );
+		}
+	}
+
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_generateblocks/text', 'launchpad_about_linkedin_new_tab', 10, 2 );

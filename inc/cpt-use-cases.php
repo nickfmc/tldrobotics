@@ -164,6 +164,8 @@ function gdt_use_case_filters_all_pill( string $html, array $block ): string {
 add_filter( 'render_block_core/categories', 'gdt_use_case_filters_all_pill', 10, 2 );
 
 
+
+
 /**
  * GenerateBlocks Query tweaks keyed off a custom flag in the block's "query" attribute:
  * - "useCaseFeatured": true → the newest use case, within the current category

@@ -137,10 +137,14 @@
   }
 
 // HAS CHILDREN DROPDOWN
+  // The chevron sits inside the link's own right padding, so the space after it
+  // matches the space between plain items (20px here + the next item's 16px):
+  // text, 7px, 10px chevron glyph, 20px.
   .c-main-menu > .menu-item-has-children > a {
-    position: relative; 
-   
-}
+    padding-right: 37px;
+    position: relative;
+  }
+  .c-main-menu > .menu-item-has-children > .dropdown-toggle { right: 15px; } // 20px button, glyph inset 5px
 
 .c-main-menu > .menu-item-has-children:hover > a::before {
   transform: rotate(180deg);

@@ -10,9 +10,9 @@ defined( 'ABSPATH' ) || exit;
 
 $columns = array(
 	array(
-		'Autonomous Driving System' => '/products/autonomous-driving-system/',
 		'Autonomous Tow Tractor'    => '/products/autonomous-tow-tractor/',
 		'Autonomous Cargo Dolly'    => '/products/autonomous-cargo-dolly/',
+		'Autonomous Driving System' => '/products/autonomous-driving-system/',
 	),
 	array(
 		'Use Cases'          => '/use-cases/',
@@ -22,8 +22,8 @@ $columns = array(
 	),
 );
 $social  = array(
-	'icon-linkedin.svg' => array( 'Follow Us On LinkedIn', 'https://www.linkedin.com/' ),
-	'icon-youtube.svg'  => array( 'Follow Us On YouTube', 'https://www.youtube.com/' ),
+	'icon-linkedin.svg' => array( 'Follow Us on LinkedIn', 'https://www.linkedin.com/company/tld-robotics/home/' ),
+	'icon-youtube.svg'  => array( 'Follow Us on YouTube', 'https://www.youtube.com/@tld-robotics' ),
 );
 ?>
 <!-- wp:generateblocks/element {"uniqueId":"d1000100","tagName":"div","className":"c-site-footer pat-site-footer"} -->
@@ -66,7 +66,7 @@ $social  = array(
         <ul class="wp-block-list c-site-footer__social">
             <?php foreach ( $social as $icon => $item ) : ?>
             <!-- wp:list-item -->
-            <li><a href="<?php echo esc_url( $item[1] ); ?>"><img src="<?php echo esc_url( get_theme_file_uri( 'img/home/' . $icon ) ); ?>" alt="" width="24" height="24"/><?php echo esc_html( $item[0] ); ?></a></li>
+            <li><a href="<?php echo esc_url( $item[1] ); ?>" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'img/home/' . $icon ) ); ?>" alt="" width="24" height="24"/><?php echo esc_html( $item[0] ); ?></a></li>
             <!-- /wp:list-item -->
             <?php endforeach; ?>
         </ul>

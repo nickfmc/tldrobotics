@@ -4,7 +4,7 @@
     "name": "launchpad/image-card",
     "title": "Image Card",
     "category": "myblocks",
-    "description": "Photo card with an eyebrow and title. Hovering or focusing the card fades to a gradient face with a cut-out image, text and button.",
+    "description": "Photo card with an eyebrow and title. Hovering, focusing or tapping the card flips it to a gradient face with a cut-out image, text and button.",
     "keywords": ["card", "image", "product", "hover", "reveal"],
     "supports": {
         "html": false,

@@ -162,7 +162,7 @@
 
 .c-brand .c-search-result__excerpt p {
   color: var(--wp--preset--color--white);
-  font-size: fluid(16, 18);
+  font-size: var(--wp--preset--font-size--body);
   line-height: 1.556;
 }
 

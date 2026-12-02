@@ -1,0 +1,6 @@
+<svg width="81" height="81" viewBox="0 0 81 81" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Line icon in the benefit-icon style: Teal 3 ring with a Robotics Teal segment, outlined play triangle -->
+<path d="M70.81 23A35 35 0 1 0 70.81 58" stroke="#D3F2F1" stroke-width="3" stroke-linecap="round"/>
+<path d="M73.39 28.53A35 35 0 0 1 73.39 52.47" stroke="#00939D" stroke-width="3" stroke-linecap="round"/>
+<path d="M33 27.6V53.4a1.6 1.6 0 0 0 2.42 1.37l21.5-12.9a1.6 1.6 0 0 0 0-2.74l-21.5-12.9A1.6 1.6 0 0 0 33 27.6Z" stroke="#D3F2F1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

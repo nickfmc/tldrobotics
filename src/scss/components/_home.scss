@@ -72,12 +72,12 @@ $approved: ":is(.pat-tech, .pat-dolly, .pat-tow, .pat-about)";
   h2 { font-size: fluid(28, 40); letter-spacing: -0.01em; line-height: 1.25; }
   h3 { font-size: fluid(22, 28); letter-spacing: -0.01em; line-height: 1.43; } // Heading4_M_28
 
-  p { font-size: fluid(16, 18); line-height: 1.556; }
+  p { font-size: var(--wp--preset--font-size--body); line-height: 1.556; }
 
   // Eyebrow typography lives in elements/_headings.scss; sections set colour.
   --eyebrow-color: var(--wp--preset--color--teal-2);
 
-  .is-style-subhead { font-size: fluid(16, 20); line-height: 1.6; }
+  .is-style-subhead { font-size: var(--wp--preset--font-size--subhead); line-height: 1.6; }
   .is-style-display { font-size: fluid(36, 66); letter-spacing: 0; line-height: 1.06; }
   .is-style-h2-lg   { font-size: fluid(32, 54); line-height: 1.22; }
 
@@ -254,7 +254,7 @@ $approved: ":is(.pat-tech, .pat-dolly, .pat-tow, .pat-about)";
 }
 
 :is(.c-home, .c-brand) .pat-home-benefit__title {
-  color: var(--wp--preset--color--teal-3);
+  color: var(--wp--preset--color--white);
   font-size: fluid(22, 28);
   line-height: 1.43;
   margin-bottom: 20px;
@@ -329,7 +329,8 @@ $approved: ":is(.pat-tech, .pat-dolly, .pat-tow, .pat-about)";
   &__body {
 
     > p:not(.is-style-eyebrow) { margin-top: 12px; }
-    .c-buttons { padding-top: 12px; }
+    // Room under the button before the blue use case panel (plus the 12px row gap)
+    .c-buttons { padding-block: 12px fluid(16, 36); }
   }
 
   &__media img {

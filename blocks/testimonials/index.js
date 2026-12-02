@@ -8,7 +8,7 @@
  *
  * Front-end output (blocks/testimonials/render.php):
  *   <div class="wp-block-launchpad-testimonials c-testimonials js-testimonials">
- *     <div class="wp-block-launchpad-testimonial c-testimonial">
+ *     <div class="wp-block-launchpad-testimonial c-testimonial" data-image-src="…">
  *       <p class="c-testimonial__quote is-style-subhead">…</p>
  *       <p class="c-testimonial__name">…</p>
  *     </div>
@@ -16,7 +16,8 @@
  *   </div>
  */
 import { registerBlockType } from '@wordpress/blocks';
-import { useBlockProps, useInnerBlocksProps, InnerBlocks, RichText } from '@wordpress/block-editor';
+import { useBlockProps, useInnerBlocksProps, InnerBlocks, RichText, InspectorControls, MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
+import { PanelBody, Button, TextControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import metadata from './block.json';
 import itemMetadata from './item/block.json';
@@ -58,11 +59,45 @@ registerBlockType( metadata.name, {
 
 registerBlockType( ITEM, {
 	edit( { attributes, setAttributes } ) {
-		const { quote, name } = attributes;
+		const { quote, name, imageId, imageUrl, imageAlt } = attributes;
 		const blockProps = useBlockProps( { className: 'c-testimonial' } );
 
 		return (
 			<div { ...blockProps }>
+				{ /* Image tied to this quote: on the site it replaces the image beside the slider while the quote shows. */ }
+				<InspectorControls>
+					<PanelBody title={ __( 'Quote image', 'launchpad' ) }>
+						<p>{ __( 'Shown beside the slider while this quote is up. Leave empty to keep the section image.', 'launchpad' ) }</p>
+						{ imageUrl && <img src={ imageUrl } alt="" style={ { display: 'block', marginBottom: 12, width: '100%' } } /> }
+						<MediaUploadCheck>
+							<MediaUpload
+								allowedTypes={ [ 'image' ] }
+								value={ imageId }
+								onSelect={ ( media ) => setAttributes( { imageId: media.id, imageUrl: media.url, imageAlt: media.alt || '' } ) }
+								render={ ( { open } ) => (
+									<Button variant="secondary" onClick={ open }>
+										{ imageUrl ? __( 'Replace image', 'launchpad' ) : __( 'Choose image', 'launchpad' ) }
+									</Button>
+								) }
+							/>
+						</MediaUploadCheck>
+						{ imageUrl && (
+							<>
+								<Button variant="link" isDestructive style={ { marginLeft: 12 } } onClick={ () => setAttributes( { imageId: 0, imageUrl: '', imageAlt: '' } ) }>
+									{ __( 'Remove', 'launchpad' ) }
+								</Button>
+								<div style={ { marginTop: 16 } }>
+									<TextControl
+										label={ __( 'Alt text', 'launchpad' ) }
+										value={ imageAlt }
+										onChange={ ( value ) => setAttributes( { imageAlt: value } ) }
+										__nextHasNoMarginBottom
+									/>
+								</div>
+							</>
+						) }
+					</PanelBody>
+				</InspectorControls>
 				<RichText
 					tagName="p"
 					className="c-testimonial__quote is-style-subhead"

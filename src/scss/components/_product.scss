@@ -49,9 +49,11 @@
 
 .pat-product-video .pat-tech-split-head { padding-bottom: fluid(32, 60); }
 
-.pat-product-video__player {
+// Doubled class: ".c-brand figure { margin: 0 }" would otherwise drop the
+// auto inline margins and leave the video left-aligned on wide screens.
+.pat-product-video .pat-product-video__player {
   aspect-ratio: 1772 / 950;
-  margin-block: 0;
+  margin: 0 auto;
 
   video {
     display: block;
@@ -64,6 +66,50 @@
   &:empty {
     background: rgba(0, 147, 157, 0.12);
     border: 2px solid var(--wp--preset--color--secondary);
+  }
+}
+
+// Play button over the poster (src/js/modules/video-play.js): the same in every
+// browser, then the native controls take over once the video starts.
+.pat-product-video__player.has-play-button { position: relative; }
+
+.c-video-play {
+  appearance: none;
+  background: rgba(21, 30, 41, 0.2); // TLD black
+  border: 0;
+  cursor: pointer;
+  inset: 0;
+  padding: 0;
+  position: absolute;
+  transition: background-color 0.25s ease;
+
+  // Line icon (ring + play triangle, as the benefit icons) on a dark disc so
+  // it reads over any poster.
+  &::after {
+    background: rgba(21, 30, 41, 0.72) url("../img/icons/video-play.svg") no-repeat center / 62%;
+    border-radius: 50%;
+    content: "";
+    height: fluid(88, 140);
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+    width: fluid(88, 140);
+  }
+
+  &:hover,
+  &:focus-visible { background-color: rgba(21, 30, 41, 0.05); }
+
+  &:hover::after,
+  &:focus-visible::after {
+    background-color: rgba(21, 30, 41, 0.88);
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--wp--preset--color--white);
+    outline-offset: -6px;
   }
 }
 

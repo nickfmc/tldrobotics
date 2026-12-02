@@ -149,7 +149,7 @@ main > .wp-block-post-content > :last-child:not(.alignfull) {
   margin: 0;
   padding: 0 0 10px 12px;
   position: relative;
-  font-size: clamped(16px, 18px);
+  font-size: var(--wp--preset--font-size--body);
 }
 
 .wp-block-post-content ul:not(.wp-block-post-template) > li::before {
@@ -188,7 +188,7 @@ main > .wp-block-post-content > :last-child:not(.alignfull) {
   padding: 0 0 0.5rem 23px;
   position: relative;
   text-indent: 0;
-  font-size: clamped(16px, 17px);
+  font-size: var(--wp--preset--font-size--body);
   list-style: none;
 }
 

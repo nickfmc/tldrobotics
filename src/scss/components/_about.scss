@@ -130,10 +130,26 @@
 }
 
 // Values list: uppercase words divided by teal rules
-.c-brand .pat-about-value__tags {
-  display: flex;
-  flex-wrap: wrap;
+// Four words: one row when the card has room, otherwise two rows of two —
+// never three and one. 620px is the widest the four-word row gets.
+// The body takes the width left beside the icon (a container cannot size
+// itself from its content).
+.pat-about-value__body {
+  container-type: inline-size;
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%; // when the card stacks icon over text
+}
+
+// Doubled class: outranks the 20px indent post-content lists get, so the
+// first rule lines up with the paragraph above.
+.c-brand .pat-about-value__tags.pat-about-value__tags {
+  display: grid;
   gap: 12px 0;
+  grid-template-columns: repeat(2, max-content);
+
+  @container (min-width: 620px) { grid-template-columns: repeat(4, max-content); }
+
   list-style: none;
   margin: fluid(12, 30) 0 0;
   padding: 0;
@@ -150,6 +166,10 @@
     white-space: nowrap;
 
     &::before { content: none; }
+
+    // Tight cards: narrower gaps so two words still fit side by side
+    @container (max-width: 360px) { padding-inline: 12px; }
+    @container (max-width: 300px) { font-size: 14px; padding-inline: 8px; }
   }
 }
 
@@ -205,6 +225,7 @@
 .pat-about-member__photo,
 .pat-about-member__body,
 .pat-about-member__back {
+  -webkit-backface-visibility: hidden; // Safari before 15.4
   backface-visibility: hidden;
   transition: transform 600ms ease;
 }
@@ -221,7 +242,10 @@
 // Name and role sit on a blue fade over the foot of the photo
 .pat-about-member__body {
   background: linear-gradient(180deg, rgba(1, 79, 154, 0) 0%, var(--wp--preset--color--primary) 47.115%, var(--wp--preset--color--navy) 100%);
-  bottom: 0;
+  // 1px past the photo's foot. The photo's height is a fraction of a pixel and
+  // each face is drawn as its own layer while turning, so a flush overlay can
+  // land a pixel short and let the photo's pale bottom row flash (Safari most).
+  bottom: -1px;
   left: 0;
   padding: fluid(48, 86) fluid(14, 23) fluid(12, 20);
   position: absolute;
@@ -239,7 +263,7 @@
 }
 
 .c-brand .pat-about-member__role {
-  font-size: fluid(15, 20);
+  font-size: var(--wp--preset--font-size--body);
   line-height: 1.6;
   margin: 0;
 }
@@ -250,11 +274,22 @@
   color: var(--wp--preset--color--white);
   display: flex;
   flex-direction: column;
-  inset: 0;
+  inset: 0 0 -1px; // matches the front overlay's 1px overhang
   justify-content: flex-end; // text sits at the foot, as in Figma
   padding: fluid(18, 34) fluid(16, 40);
   position: absolute;
   transform: rotateY(-180deg);
+
+  // Belt and braces for backface-visibility. The scrolling bio can be drawn as
+  // its own layer, and some browsers (Safari, some GPUs) then ignore the hidden
+  // back face and show the bio mirrored over the portrait. So the back is also
+  // transparent until the card is edge-on (ease reaches the half turn at about
+  // 185ms of 600ms). Opacity, not visibility: the link must stay tabbable so
+  // keyboard focus can turn the card.
+  opacity: 0;
+  transition: transform 600ms ease, opacity 0s linear 185ms;
+
+  * { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 }
 
 .pat-about-member__back-name {
@@ -303,7 +338,7 @@
 }
 
 .c-brand .pat-about-member__bio p {
-  font-size: fluid(14, 18);
+  font-size: var(--wp--preset--font-size--body);
   line-height: 1.556;
   margin: 0;
 
@@ -315,7 +350,7 @@
   .pat-about-member__photo,
   .pat-about-member__body { transform: rotateY(180deg); }
 
-  .pat-about-member__back { transform: rotateY(0deg); }
+  .pat-about-member__back { opacity: 1; transform: rotateY(0deg); }
 }
 
 .pat-about-member.is-flipped,
@@ -367,7 +402,7 @@
 .c-about .c-accordion .c-accordion__title { font-family: var(--font-primary); font-size: fluid(17, 20); font-weight: 700; letter-spacing: 0; line-height: 1.6; }
 
 .c-about .c-accordion__content {
-  font-size: fluid(15, 18);
+  font-size: var(--wp--preset--font-size--body);
   line-height: 1.556;
 
   p { font-size: inherit; line-height: inherit; }

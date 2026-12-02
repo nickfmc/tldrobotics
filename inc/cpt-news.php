@@ -194,6 +194,20 @@ add_filter( 'render_block_core/categories', 'gdt_news_filters_all_pill', 10, 2 )
 
 
 /**
+ * News and use case categories are plain labels, not links to the term archive:
+ * on listing cards (core/post-terms with the eyebrow style) and in the single
+ * post hero (class c-news-post-hero__category).
+ */
+function gdt_news_hero_category_unlink( string $html, array $block ): string {
+  if ( ! preg_match( '/c-news-post-hero__category|is-style-eyebrow/', $block['attrs']['className'] ?? '' ) ) {
+    return $html;
+  }
+  return preg_replace( '#<a\b[^>]*>(.*?)</a>#s', '$1', $html );
+}
+add_filter( 'render_block_core/post-terms', 'gdt_news_hero_category_unlink', 10, 2 );
+
+
+/**
  * GenerateBlocks Query tweaks keyed off a custom flag in the block's "query" attribute
  * (the editor keeps unknown keys):
  * - "newsFeatured": true → the newest news post, within the current category on

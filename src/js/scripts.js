@@ -12,9 +12,12 @@ import { initDropdownMenu }       from './modules/dropdown-menu.js';
 import { initTestimonials }       from './modules/testimonials.js';
 import { initHeroVideo }          from './modules/hero-video.js';
 import { initTeamCards }          from './modules/team-cards.js';
+import { initImageCards }         from './modules/image-cards.js';
 import { initBarReveal }          from './modules/bar-reveal.js';
 import { initLogoCarousels }      from './modules/logo-carousel.js';
 import { initAccordions }         from './modules/accordion.js';
+import { initModelViewers }       from './modules/model-viewer.js';
+import { initVideoPlay }          from './modules/video-play.js';
 import { initApplicationPanels }  from './modules/application-panels.js';
 import { initUnitToggle }         from './modules/unit-toggle.js';
 
@@ -41,6 +44,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 	// Homepage
 	initTestimonials();
 	initHeroVideo();
+	initImageCards();
 	initTeamCards();
 	initBarReveal();
 	initLogoCarousels();
@@ -48,4 +52,6 @@ document.addEventListener( 'DOMContentLoaded', () => {
 
 	// Accordion blocks
 	initAccordions();
+	initModelViewers();
+	initVideoPlay();
 } );

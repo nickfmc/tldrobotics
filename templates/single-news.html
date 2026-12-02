@@ -17,15 +17,6 @@
                     <p class="c-news-post-hero__back"><a href="/news-insights/">News &amp; Insights</a></p>
                     <!-- /wp:paragraph -->
 
-                    <!-- wp:generateblocks/element {"uniqueId":"d2200600","tagName":"div","className":"c-news-post-hero__meta is-style-eyebrow pat-news-post-hero__meta"} -->
-                    <div class="c-news-post-hero__meta is-style-eyebrow pat-news-post-hero__meta">
-                        <!-- wp:post-terms {"term":"news-category","className":"c-news-post-hero__category"} /-->
-                        <!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"launchpad/news-read-time"}}},"className":"c-news-post-hero__read-time"} -->
-                        <p class="c-news-post-hero__read-time"></p>
-                        <!-- /wp:paragraph -->
-                    </div>
-                    <!-- /wp:generateblocks/element -->
-
                     <!-- wp:post-title {"level":1,"className":"c-news-post-hero__title"} /-->
 
                     <!-- wp:generateblocks/element {"uniqueId":"d2200700","tagName":"div","className":"c-news-post-hero__dateline pat-news-post-hero__dateline"} -->
@@ -38,6 +29,16 @@
                     <!-- /wp:generateblocks/element -->
 
                     <!-- wp:post-excerpt {"excerptLength":45,"className":"c-news-post-hero__excerpt"} /-->
+
+                    <!-- Category | read time, below the intro. The category is plain text here (see gdt_news_hero_category_unlink). -->
+                    <!-- wp:generateblocks/element {"uniqueId":"d2200600","tagName":"div","className":"c-news-post-hero__meta is-style-eyebrow pat-news-post-hero__meta"} -->
+                    <div class="c-news-post-hero__meta is-style-eyebrow pat-news-post-hero__meta">
+                        <!-- wp:post-terms {"term":"news-category","className":"c-news-post-hero__category"} /-->
+                        <!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"launchpad/news-read-time"}}},"className":"c-news-post-hero__read-time"} -->
+                        <p class="c-news-post-hero__read-time"></p>
+                        <!-- /wp:paragraph -->
+                    </div>
+                    <!-- /wp:generateblocks/element -->
                 </div>
                 <!-- /wp:generateblocks/element -->
 

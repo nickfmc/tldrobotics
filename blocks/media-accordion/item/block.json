@@ -4,8 +4,9 @@
     "name": "launchpad/media-accordion-item",
     "title": "Media Accordion Item",
     "category": "myblocks",
-    "description": "One item: title, image and content.",
+    "description": "One item: title, content and an optional image of its own.",
     "parent": ["launchpad/media-accordion"],
+    "usesContext": ["launchpad/mediaAccordionShared"],
     "supports": {
         "html": false,
         "reusable": false

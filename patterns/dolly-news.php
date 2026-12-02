@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:generateblocks/element {"uniqueId":"f3a00100","tagName":"div","align":"full","className":"alignfull o-section pat-tech-news"} -->
 <div class="alignfull o-section pat-tech-news">
 
-    <!-- wp:generateblocks/element {"uniqueId":"f3a00200","tagName":"div","className":"pat-tech-news__head","styles":{"display":"flex","alignItems":"flex-end","flexWrap":"wrap","columnGap":"clamp(16px,1.667vw,40px)","rowGap":"clamp(16px,1.667vw,40px)"},"css":".gb-element-f3a00200{align-items:flex-end;column-gap:clamp(16px,1.667vw,40px);display:flex;flex-wrap:wrap;row-gap:clamp(16px,1.667vw,40px)}"} -->
+    <!-- wp:generateblocks/element {"uniqueId":"f3a00200","tagName":"div","className":"pat-tech-news__head","styles":{"display":"flex","flexDirection":"column","alignItems":"flex-start","rowGap":"20px"},"css":".gb-element-f3a00200{align-items:flex-start;display:flex;flex-direction:column;row-gap:20px}"} -->
     <div class="gb-element-f3a00200 pat-tech-news__head">
         <!-- wp:launchpad/eyebrow-heading -->
         <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">TLD Robotics News and Insights</span><span class="c-eyebrow-heading__text">See What’s Making Headlines at TLD Robotics</span></h2>

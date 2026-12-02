@@ -51,8 +51,8 @@ $style_class = 'accordion' === $menu_style ? 'c-mobile-menu-accordion' : 'c-mobi
 				</div>
 
 				<ul class="c-cl-mobile-nav-footer-social">
-					<li><a target="_blank" rel="noreferrer noopener" href="https://www.linkedin.com/"><img src="<?php echo esc_url( get_theme_file_uri( 'img/home/icon-linkedin.svg' ) ); ?>" alt="" width="24" height="24" />Follow Us On LinkedIn</a></li>
-					<li><a target="_blank" rel="noreferrer noopener" href="https://www.youtube.com/"><img src="<?php echo esc_url( get_theme_file_uri( 'img/home/icon-youtube.svg' ) ); ?>" alt="" width="24" height="24" />Follow Us On YouTube</a></li>
+					<li><a target="_blank" rel="noreferrer noopener" href="https://www.linkedin.com/company/tld-robotics/home/"><img src="<?php echo esc_url( get_theme_file_uri( 'img/home/icon-linkedin.svg' ) ); ?>" alt="" width="24" height="24" />Follow Us on LinkedIn</a></li>
+					<li><a target="_blank" rel="noreferrer noopener" href="https://www.youtube.com/@tld-robotics"><img src="<?php echo esc_url( get_theme_file_uri( 'img/home/icon-youtube.svg' ) ); ?>" alt="" width="24" height="24" />Follow Us on YouTube</a></li>
 				</ul>
 
 				<p class="c-cl-mobile-nav-footer-group"><a href="https://alvest.fr/" target="_blank" rel="noreferrer noopener">An Alvest Group Company</a></p>

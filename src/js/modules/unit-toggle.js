@@ -42,7 +42,14 @@ function applyUnits( units ) {
 	} );
 
 	document.querySelectorAll( '.c-unit-toggle [data-unit]' ).forEach( ( button ) => {
-		button.setAttribute( 'aria-pressed', String( button.dataset.unit === units ) );
+		const on = button.dataset.unit === units;
+		button.setAttribute( 'aria-pressed', String( on ) );
+
+		// Screen readers get the same sentence the tooltip shows.
+		const tip = on ? button.dataset.tipOn : button.dataset.tip;
+		if ( tip ) {
+			button.setAttribute( 'aria-description', tip );
+		}
 	} );
 }
 

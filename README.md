@@ -19,6 +19,13 @@ Get ready to launch into Full Site Editing with style. Credit goes to Trevor Rob
 * Custom ACF blocks are registerd in gdt-gutenberg.php and managed in template-part/block/blockname 
 * Theme supports Toolset blocks and WP Stackable blocks.
 
+## SECURITY
+* **In the theme** (`inc/security.php`): the users REST route needs a signed-in editor, author archives and `/?author=N` return 404, oEmbed and feeds do not name authors, the core users sitemap is off, and XML-RPC is refused.
+* **Theme code rules**: every PHP file starts with an `ABSPATH` (or `WP_CLI`) guard; output is escaped at the point of output (`esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`); the theme reads no `$_GET` / `$_POST` data, registers no AJAX or REST routes, and prints no inline scripts (the site runs a strict CSP). Uploads: `.glb` only, checked against the glTF file signature; SVG uploads stay off.
+* **Third parties**: fonts and scripts are self-hosted. `@google/model-viewer` is bundled and makes no third-party requests: its built-in Google / jsDelivr CDN fallbacks are removed at build time (`webpack.local-decoders.js`, which fails the build if they reappear after an update) and the Draco and KTX2 decoders ship in `build/decoders/`. Meshopt decoding is inside the bundle. The decoders are WebAssembly, so the CSP needs `'wasm-unsafe-eval'` in `script-src` (and `worker-src 'self' blob:` for Draco / KTX2 models).
+* **Deploy only what runs**: `build/`, `blocks/`, `fonts/`, `img/`, `inc/`, `parts/`, `patterns/`, `template-part/`, `templates/`, `functions.php`, `style.css`, `theme.json`, `screenshot.png`. Leave out `src/`, `node_modules/`, `tools/`, `migrations/`, `docs/`, `*.md`, `package*.json`, `webpack.config.js`, `bs-config.js` — or deny them at the web server. They hold no secrets, but they are readable by URL.
+* **Server, not theme**: security headers (CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`), hiding `Server` / `X-Powered-By`, removing `/readme.html`, TLS, login rate limiting / 2FA, and `DISALLOW_FILE_EDIT` in `wp-config.php`.
+
 ## TO DO
 * nothing...
 

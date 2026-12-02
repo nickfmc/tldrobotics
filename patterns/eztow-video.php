@@ -4,10 +4,14 @@
  * Slug: launchpad/eztow-video
  * Categories: featured, text
  * Inserter: no
- * Description: Split section head (eyebrow heading left, intro right) above a wide Video block. The Video block is empty until a file is chosen.
+ * Description: Split section head (eyebrow heading left, intro right) above a wide Video block. Plays the EZTow overview video from the Media Library with a poster frame.
  */
 
 defined( 'ABSPATH' ) || exit;
+
+// Video and its poster come from the Media Library; without them the Video block is left empty.
+$video  = launchpad_pattern_image( 'eztow/eztow-overview.mp4' );
+$poster = launchpad_pattern_image( 'eztow/eztow-overview-poster.webp' );
 ?>
 <!-- wp:generateblocks/element {"uniqueId":"f0200100","tagName":"div","align":"full","className":"alignfull o-section pat-product-video"} -->
 <div class="alignfull o-section pat-product-video">
@@ -23,9 +27,15 @@ defined( 'ABSPATH' ) || exit;
     </div>
     <!-- /wp:generateblocks/element -->
 
+    <?php if ( $video['id'] ) : ?>
+    <!-- wp:video {"id":<?php echo (int) $video['id']; ?>,"className":"pat-product-video__player"} -->
+    <figure class="wp-block-video pat-product-video__player"><video controls<?php echo $poster['id'] ? ' poster="' . esc_url( $poster['url'] ) . '"' : ''; ?> preload="none" src="<?php echo esc_url( $video['url'] ); ?>"></video></figure>
+    <!-- /wp:video -->
+    <?php else : ?>
     <!-- wp:video {"className":"pat-product-video__player"} -->
     <figure class="wp-block-video pat-product-video__player"></figure>
     <!-- /wp:video -->
+    <?php endif; ?>
 
 </div>
 <!-- /wp:generateblocks/element -->

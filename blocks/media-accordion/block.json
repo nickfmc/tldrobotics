@@ -4,7 +4,7 @@
     "name": "launchpad/media-accordion",
     "title": "Media Accordion",
     "category": "myblocks",
-    "description": "Accordion list beside an image. Opening an item swaps in its image; on small screens each image sits inside its open item.",
+    "description": "Accordion list beside an image. One shared image for the whole block, or an image per item that swaps in when the item opens.",
     "keywords": ["accordion", "tabs", "features", "benefits", "image"],
     "supports": {
         "html": false,
@@ -12,6 +12,36 @@
         "align": ["wide", "full"],
         "color": { "text": true, "background": false },
         "spacing": { "margin": true, "padding": true }
+    },
+    "attributes": {
+        "mediaId": {
+            "type": "number"
+        },
+        "mediaUrl": {
+            "type": "string",
+            "source": "attribute",
+            "selector": ".c-media-accordion__media--shared img",
+            "attribute": "src"
+        },
+        "mediaAlt": {
+            "type": "string",
+            "source": "attribute",
+            "selector": ".c-media-accordion__media--shared img",
+            "attribute": "alt",
+            "default": ""
+        },
+        "modelId": {
+            "type": "number"
+        },
+        "modelUrl": {
+            "type": "string",
+            "source": "attribute",
+            "selector": ".c-media-accordion__media--shared",
+            "attribute": "data-model-src"
+        }
+    },
+    "providesContext": {
+        "launchpad/mediaAccordionShared": "mediaUrl"
     },
     "textdomain": "launchpad",
     "editorScript": "file:../../build/media-accordion.js"

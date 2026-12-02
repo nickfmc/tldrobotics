@@ -15,7 +15,7 @@
 .c-brand .c-news-post-hero__intro:has(.c-use-case-hero__heading:not(:empty)) .c-use-case-hero__title {
   color: var(--wp--preset--color--teal-2);
   font-family: var(--font-primary);
-  font-size: fluid(14, 16);
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1.75;
@@ -35,6 +35,9 @@
 
 
 // ── Body: "At a Glance" facts panel ─────────────────────────────────────────
+// ── Body: case studies keep a narrower readable column than News (1400px) ───
+.c-use-case-single .c-news-post-body__content { --news-measure: 1036px; }
+
 .c-brand .c-news-post-body__content .c-use-case-glance {
   border: 1px solid var(--wp--preset--color--primary);
   margin-bottom: fluid(32, 64);
@@ -43,7 +46,7 @@
   h2 {
     color: var(--wp--preset--color--teal-2);
     font-family: var(--font-primary);
-    font-size: fluid(14, 16);
+    font-size: 16px;
     font-weight: 700;
     letter-spacing: 0.12em;
     line-height: 1.75;

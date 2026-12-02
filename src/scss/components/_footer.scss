@@ -105,7 +105,7 @@ gap: 24px;
 .c-site-footer__social {
   display: flex;
   flex-direction: column;
-  font-size: clamp(1rem, 0.75vw, 1.125rem);
+  font-size: var(--wp--preset--font-size--body);
   gap: 16px;
   line-height: 1.556;
   list-style: none;

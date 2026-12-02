@@ -4,7 +4,7 @@
     "name": "launchpad/testimonial",
     "title": "Testimonial",
     "category": "myblocks",
-    "description": "One quote and who said it.",
+    "description": "One quote and who said it, with an optional image shown beside the slider while this quote is up.",
     "parent": ["launchpad/testimonials"],
     "supports": {
         "html": false,
@@ -16,6 +16,18 @@
             "default": ""
         },
         "name": {
+            "type": "string",
+            "default": ""
+        },
+        "imageId": {
+            "type": "number",
+            "default": 0
+        },
+        "imageUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "imageAlt": {
             "type": "string",
             "default": ""
         }

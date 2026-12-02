@@ -22,27 +22,41 @@
   // z-index: z(overlay);
 }
 
-#search-button{
-  width: 40px;
+// Search trigger: a text link that matches the top-level menu items
+// (.c-main-menu > li > a in _nav-main.scss), with the same underline on hover.
+#search-button {
+  color: var(--wp--preset--color--tld-black);
+  cursor: pointer;
+  flex: none;
+  font-family: var(--font-secondary);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 41px 0 41px 1rem;
   position: relative;
-  border-radius: 5px;
+  transition: color 180ms ease;
 
-svg {
-  position: relative;
-  left: 10px;
-  top: 0;
-  width: 20px; 
-  height: 20px; 
-  color: var(--wp--preset--color--primary);
-}
-
-&:hover {
   &::after {
-    opacity: 1;
+    background: var(--wp--preset--color--primary);
+    bottom: 30px;
+    content: "";
+    height: 2px;
+    left: 1rem;
+    position: absolute;
+    right: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &[aria-expanded="true"] {
+    color: var(--wp--preset--color--primary);
+
+    &::after { transform: scaleX(1); }
   }
 }
-}
- 
+
 
 #search-popup {
   opacity: 0;

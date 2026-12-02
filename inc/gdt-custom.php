@@ -47,6 +47,36 @@ function launchpad_override_header_template_part( $pre_render, array $block ) {
 }
 add_filter( 'pre_render_block', 'launchpad_override_header_template_part', 10, 2 );
 
+/**
+ * Favicon: the theme ships its own set (img/favicon/, tags in
+ * template-part/favicon-head.php) so it deploys with the code. A Site Icon
+ * chosen in Settings → General overrides it, since WordPress then prints its
+ * own tags.
+ */
+function launchpad_favicon_head() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	get_template_part( 'template-part/favicon-head' );
+}
+add_action( 'wp_head', 'launchpad_favicon_head', 2 );
+add_action( 'admin_head', 'launchpad_favicon_head', 2 );
+add_action( 'login_head', 'launchpad_favicon_head', 2 );
+
+/**
+ * Requests for /favicon.ico (browsers and bots ask for it directly) get the
+ * theme's icon instead of the WordPress logo. WordPress handles a Site Icon
+ * itself when one is set.
+ */
+function launchpad_favicon_ico() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	wp_safe_redirect( get_theme_file_uri( 'img/favicon/favicon.ico' ) );
+	exit;
+}
+add_action( 'do_faviconico', 'launchpad_favicon_ico', 5 );
+
 // Example: ACF icon picker path override
 // add_filter( 'acf_icon_path_suffix', function( $path_suffix ) {
 // 	return 'img/icons/';
@@ -112,3 +142,35 @@ function add_missing_alt_tags_to_content($content) {
 
 // Only apply to standard content
 add_filter('the_content', 'add_missing_alt_tags_to_content', 20);
+
+/**
+ * Allow .glb (binary glTF) uploads for the Media Accordion's 3D model.
+ */
+function launchpad_allow_glb_uploads( $mimes ) {
+	$mimes['glb'] = 'model/gltf-binary';
+	return $mimes;
+}
+add_filter( 'upload_mimes', 'launchpad_allow_glb_uploads' );
+
+/**
+ * PHP reads a .glb as generic binary data, which WordPress then refuses.
+ * Accept it when the file really starts with the glTF signature.
+ */
+function launchpad_check_glb_filetype( $data, $file, $filename ) {
+	if ( 'glb' !== strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) ) ) {
+		return $data;
+	}
+
+	$handle = fopen( $file, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+	$magic  = $handle ? fread( $handle, 4 ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
+	if ( $handle ) {
+		fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+	}
+
+	if ( 'glTF' === $magic ) {
+		$data['ext']  = 'glb';
+		$data['type'] = 'model/gltf-binary';
+	}
+	return $data;
+}
+add_filter( 'wp_check_filetype_and_ext', 'launchpad_check_glb_filetype', 10, 3 );

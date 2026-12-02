@@ -1,0 +1,117 @@
+/* ==========================================================================
+   PLAIN PAGE (templates/page.html — main.c-plain-page)
+   The default for a new page with no template of its own, such as Terms and
+   Conditions or the Privacy Policy: dark like the rest of the site (TLD black,
+   teal corner glow), white text in a readable column.
+
+   Scope: ONLY main.c-plain-page, a class that exists in templates/page.html
+   and nowhere else. Do not key these styles off the body class "default-page":
+   every page has it, including the homepage and the product pages. A page that
+   is built from a full-page section (.c-brand) styles itself, so it is left out.
+   ========================================================================== */
+@use "../_index" as *;
+@use "home" as *;
+
+.c-plain-page:not(:has(.c-brand)) {
+  // Text column (the Page Content block's "constrained" layout reads this)
+  --wp--style--global--content-size: 1000px;
+
+  // Keyboard focus ring colour for a dark surface (_accessibility.scss)
+  --focus-ring: var(--wp--preset--color--teal-2);
+
+  background-color: var(--wp--preset--color--tld-black);
+  color: var(--wp--preset--color--white);
+  isolation: isolate;
+  overflow: clip;
+  padding-block: fluid(56, 140) fluid(64, 160);
+  position: relative;
+
+  // Teal glow, top right
+  &::before {
+    background: tech-glow($tech-teal, 100% 0%);
+    content: "";
+    height: fluid(320, 760);
+    inset: 0 0 auto auto;
+    pointer-events: none;
+    position: absolute;
+    width: fluid(300, 760);
+    z-index: -1;
+  }
+
+  // The section already has top and bottom padding, so the first and last
+  // blocks drop the page-edge spacing that _blocks-default.scss gives them.
+  > .wp-block-post-content > :first-child:not(.alignfull) { margin-top: 0; }
+  > .wp-block-post-content > :last-child:not(.alignfull) { margin-bottom: 0; }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--wp--preset--color--white);
+    font-family: var(--font-secondary);
+    font-weight: 500;
+  }
+
+  h1 {
+    font-size: fluid(36, 66);
+    line-height: 1.06;
+    margin-bottom: fluid(24, 48);
+    margin-top: 0;
+  }
+
+  h2 {
+    font-size: fluid(24, 36);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    margin-bottom: 16px;
+    margin-top: fluid(36, 64);
+  }
+
+  h3 {
+    margin-bottom: 12px;
+    margin-top: 32px;
+  }
+
+  p,
+  li,
+  td,
+  th { color: inherit; }
+
+  // Text links only: buttons keep their own colours
+  a:not(.c-btn):not(.wp-block-button__link) {
+    color: var(--wp--preset--color--teal-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover { color: var(--wp--preset--color--white); }
+  }
+
+  // Table: ruled in Mist on the dark surface, square like the rest of the site
+  .wp-block-table {
+    border: 1px solid rgba(221, 229, 237, 0.35);
+    border-radius: 0;
+
+    th,
+    td {
+      border-color: rgba(221, 229, 237, 0.35) !important;
+      vertical-align: top;
+    }
+
+    td + td,
+    th + th { border-left: 1px solid rgba(221, 229, 237, 0.35); }
+
+    th,
+    thead {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: var(--wp--preset--color--white);
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    // Row hover and stripes: a faint lift on the dark surface, not the light
+    // grey of the default table (which hides the white text)
+    td { transition: background-color 150ms ease; }
+
+    tbody tr:hover td { background-color: rgba(156, 219, 217, 0.12); } // Teal 2
+
+    &.is-style-stripes tbody tr:nth-child(odd) td { background-color: rgba(255, 255, 255, 0.04); }
+    &.is-style-stripes tbody tr:hover td { background-color: rgba(156, 219, 217, 0.12); }
+  }
+}
