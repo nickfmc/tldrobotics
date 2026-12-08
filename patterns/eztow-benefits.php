@@ -19,8 +19,8 @@ $items = array(
 	array( 'Take the Wheel When Needed', 'Automate regular towing routes and retain an onboard driving option for other tasks or interventions. EZTow supports autonomous and manual operation, with in-cabin controls that keep manual driving available when needed.' ),
 );
 $image = launchpad_pattern_image( 'product-eztow-cutout.webp' );
-// 3D model from the Media Library (eztow-v2.glb); the image shows while it loads, or alone when the model is missing.
-$model = launchpad_pattern_image( 'eztow/eztow-v2.glb' );
+// 3D model from the Media Library (eztow-v3.glb); the image shows while it loads, or alone when the model is missing.
+$model = launchpad_pattern_image( 'eztow/eztow-v3.glb' );
 ?>
 <!-- wp:generateblocks/element {"uniqueId":"f0300100","tagName":"div","align":"full","className":"alignfull o-section pat-tech-benefits pat-product-benefits"} -->
 <div class="alignfull o-section pat-tech-benefits pat-product-benefits">

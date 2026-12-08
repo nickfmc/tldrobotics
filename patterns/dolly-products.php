@@ -13,7 +13,7 @@ $promos = array(
 	array(
 		'Take Repetitive Cargo Runs Off Your Drivers’ Schedule',
 		'Move cargo through indoor and outdoor work areas without assigning a driver to every trip. Our automated driving system (ADS) guides EZDolly with centimeter-level positioning, detects people and obstacles with 360° perception, and plans a safe path forward.',
-		'Explore EZFleet',
+		'Explore Our Technology',
 		'ezdolly/ezdolly-promo-ezfleet.webp',
 		'/products/autonomous-driving-system/',
 	),

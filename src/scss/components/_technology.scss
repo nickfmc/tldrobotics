@@ -295,6 +295,70 @@
   margin-bottom: fluid(12, 18);
 }
 
+// ── Safety: the How it works layout, with a lead-in and a longer intro ───────
+// The heading has a lead-in sentence under it, and the intro is a container
+// (copy, closing question), not the single paragraph other split heads use.
+// It follows the feature band, which already draws the line between them, and
+// is followed by the benefits, which draw none: so the rule goes underneath.
+.pat-tech-how.pat-tech-safety {
+  border-bottom: 1px solid var(--wp--preset--color--primary);
+  border-top: 0;
+}
+
+.pat-tech-safety__title,
+.pat-tech-safety__intro {
+  display: flex;
+  flex-direction: column;
+  gap: fluid(14, 20);
+
+  p { margin: 0; }
+}
+
+.c-brand .pat-tech-safety__lead,
+.c-brand .pat-tech-safety__question {
+  font-family: var(--font-secondary);
+  font-size: fluid(18, 24);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.c-brand .pat-tech-safety__question { color: var(--wp--preset--color--teal-2); }
+
+// The intro is taller than the heading, so on two columns the photo moves
+// up under the heading instead of waiting below the intro: the head and body
+// wrappers dissolve and their four children share one grid. The photo runs
+// from under the heading to the foot of the cards.
+@media (width >= $bp-large) {
+  .c-tech .pat-tech-safety.o-section {
+    // The page grid (objects/_wrapper.scss) with its content track split into
+    // the section's two columns (684 : 1404) and a 32px gap between them.
+    --safety-content: min(var(--wrapper-width-base), 100% - (var(--grid-gutter) * 2));
+
+    grid-template-columns:
+      [full-start]    minmax(var(--grid-gutter), 1fr)
+      [wide-start]    minmax(0, calc((var(--wrapper-width-wide) - var(--wrapper-width-base)) / 2))
+      [content-start] calc((var(--safety-content) - 32px) * 684 / 2088)
+                      32px
+                      calc((var(--safety-content) - 32px) * 1404 / 2088)
+      [content-end]   minmax(0, calc((var(--wrapper-width-wide) - var(--wrapper-width-base)) / 2))
+      [wide-end]      minmax(var(--grid-gutter), 1fr)
+      [full-end];
+    grid-template-rows: auto 1fr auto; // row 1 = heading only; the intro's extra height goes to row 2
+    row-gap: fluid(32, 56);
+
+    > .pat-tech-split-head,
+    > .pat-tech-how__body { display: contents; }
+
+    .pat-tech-safety__title { grid-area: 1 / 3; }
+    .pat-tech-safety__intro { grid-area: 1 / 5 / span 2; }
+    .pat-tech-how__media { grid-area: 2 / 3 / span 2; margin-top: 40px; } // extra air under the lead-in
+    .pat-tech-how__list { grid-area: 3 / 5; }
+
+    // Tall, narrow frame: keep the vehicle in it
+    .pat-tech-how__media img { aspect-ratio: auto; min-height: 0; object-position: 58% 50%; }
+  }
+}
+
 // ── Light run: contact module, testimonials, products, news, FAQ ─────────────
 // The module straddles dark above / light below, as on the News archive.
 .c-tech .pat-home-cta {

@@ -185,7 +185,8 @@
 }
 
 // 3D model (src/js/modules/model-viewer.js): the viewer covers the shared
-// image, which stays as the placeholder until the model has drawn.
+// image. While the model loads the image is hidden behind a loading indicator;
+// it shows only without JavaScript or when the model fails.
 .c-media-accordion__media[data-model-src] {
   position: relative;
 
@@ -203,11 +204,47 @@
     width: 100%;
   }
 
+  &.is-loading img { opacity: 0; transition: none; }
+
   &.is-loaded {
     img { opacity: 0; }
     model-viewer { opacity: 1; }
     .c-model-hint { opacity: 1; }
   }
+}
+
+// "Loading 3D view…" in the middle of the frame until the model has drawn
+.c-model-loading {
+  align-items: center;
+  color: var(--wp--preset--color--tld-black);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  gap: 14px;
+  inset: 0;
+  justify-content: center;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  position: absolute;
+}
+
+.c-model-loading__spinner {
+  animation: c-model-spin 0.9s linear infinite;
+  border: 3px solid rgba(21, 30, 41, 0.18); // TLD black
+  border-radius: 50%;
+  border-top-color: var(--wp--preset--color--primary);
+  height: 44px;
+  width: 44px;
+}
+
+@keyframes c-model-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-model-loading__spinner { animation-duration: 2.4s; }
 }
 
 // "Drag to rotate" pill in the viewer's corner

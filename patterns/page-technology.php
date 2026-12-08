@@ -12,9 +12,10 @@ defined( 'ABSPATH' ) || exit;
 <div class="alignfull c-brand c-tech pat-tech">
 
     <!-- wp:pattern {"slug":"launchpad/tech-hero"} /-->
+    <!-- wp:pattern {"slug":"launchpad/tech-safety"} /-->
     <!-- wp:pattern {"slug":"launchpad/tech-benefits"} /-->
-    <!-- wp:pattern {"slug":"launchpad/tech-specs"} /-->
     <!-- wp:pattern {"slug":"launchpad/tech-how"} /-->
+    <!-- wp:pattern {"slug":"launchpad/tech-specs"} /-->
 
     <!-- wp:generateblocks/element {"uniqueId":"b0000200","tagName":"div","align":"full","className":"alignfull pat-home-light pat-tech__light"} -->
     <div class="alignfull pat-home-light pat-tech__light">

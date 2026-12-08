@@ -3,10 +3,12 @@
  *
  * The block saves <figure data-model-src="….glb"> with its image inside. When
  * the figure nears the viewport this loads Google's <model-viewer> (a separate
- * chunk, so pages without a model never download it), adds the viewer over the
- * image and fades the image out once the model has drawn. The figure sits
- * outside the accordion items, so the model loads once and stays put as items
- * open and close. Without JavaScript, or if the model fails, the image stays.
+ * chunk, so pages without a model never download it) and adds the viewer over
+ * the image. Until the model has drawn, a "Loading 3D view" indicator stands in
+ * for the image, so visitors do not see a still photo swap to the model. The
+ * figure sits outside the accordion items, so the model loads once and stays
+ * put as items open and close. Without JavaScript, or if the model fails, the
+ * image shows.
  */
 let library;
 
@@ -48,6 +50,26 @@ function loadLibrary() {
 	return library;
 }
 
+// Image hidden, spinner shown (styles: components/_accordion.scss).
+function showLoading( host ) {
+	const loading = document.createElement( 'span' );
+	loading.className = 'c-model-loading';
+	loading.setAttribute( 'role', 'status' );
+	loading.innerHTML = '<span class="c-model-loading__spinner" aria-hidden="true"></span><span>Loading 3D view…</span>';
+	host.appendChild( loading );
+	host.classList.add( 'is-loading' );
+}
+
+// Model drawn (loaded = true) or given up on (false: the image comes back).
+function endLoading( host, loaded ) {
+	const loading = host.querySelector( '.c-model-loading' );
+	if ( loading ) {
+		loading.remove();
+	}
+	host.classList.remove( 'is-loading' );
+	host.classList.toggle( 'is-loaded', loaded );
+}
+
 function mount( host ) {
 	const image = host.querySelector( 'img' );
 
@@ -74,13 +96,13 @@ function mount( host ) {
 			hint.setAttribute( 'aria-hidden', 'true' ); // the viewer's alt text already says it
 			hint.innerHTML = HINT_ICON + '<span>Drag to rotate</span>';
 
-			viewer.addEventListener( 'load', () => host.classList.add( 'is-loaded' ), { once: true } );
-			viewer.addEventListener( 'error', () => { viewer.remove(); hint.remove(); }, { once: true } );
+			viewer.addEventListener( 'load', () => endLoading( host, true ), { once: true } );
+			viewer.addEventListener( 'error', () => { viewer.remove(); hint.remove(); endLoading( host, false ); }, { once: true } );
 
 			host.appendChild( viewer );
 			host.appendChild( hint );
 		} )
-		.catch( () => {} ); // the image stays
+		.catch( () => endLoading( host, false ) ); // the image comes back
 }
 
 export function initModelViewers() {
@@ -88,6 +110,8 @@ export function initModelViewers() {
 	if ( ! hosts.length ) {
 		return;
 	}
+
+	hosts.forEach( showLoading );
 
 	if ( ! ( 'IntersectionObserver' in window ) ) {
 		hosts.forEach( mount );

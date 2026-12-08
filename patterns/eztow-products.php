@@ -13,7 +13,7 @@ $promos = array(
 	array(
 		'Power Driverless Towing With Precise, Safety-Controlled ADS Technology',
 		'Automate towing runs with centimeter-level positioning, 360° perception, and intelligent path planning. Our automated driving system (ADS) gives EZTow the ability to locate itself, detect obstacles, and plan a safe path without a driver on board. Integrated safety controls govern how it moves and stops to help protect the people and equipment that share its routes.',
-		'Explore EZFleet',
+		'Explore Our Technology',
 		'ezdolly/ezdolly-promo-ezfleet.webp',
 		'/products/autonomous-driving-system/',
 	),
