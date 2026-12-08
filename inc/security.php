@@ -119,3 +119,217 @@ function launchpad_no_pingback_header( $headers ) {
 	return $headers;
 }
 add_filter( 'wp_headers', 'launchpad_no_pingback_header' );
+
+
+/*------------------------------------*\
+    AUTHOR DETAILS
+\*------------------------------------*/
+
+// Content on this site is published by the company, not by named people, and
+// an account's display name can be its e-mail address. So nothing a visitor
+// (or a scraper) can request names an account: every author name reads as the
+// site name, avatars carry no e-mail hash, and SEO markup and the REST API
+// leave the author out. The admin area is untouched.
+
+/**
+ * True for requests that should not see account details: the front end, feeds
+ * and REST requests from visitors who cannot edit.
+ *
+ * @return bool
+ */
+function launchpad_hide_author_details() {
+	if ( wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+		return false;
+	}
+	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+		return ! current_user_can( 'edit_posts' );
+	}
+	return ! is_admin();
+}
+
+/**
+ * Author names (bylines, the Post Author block, comment authors who are
+ * registered users) read as the site name.
+ *
+ * @param string $name Display name.
+ * @return string
+ */
+function launchpad_author_name_is_site( $name ) {
+	return launchpad_hide_author_details() ? get_bloginfo( 'name' ) : $name;
+}
+add_filter( 'the_author', 'launchpad_author_name_is_site', 20 );
+add_filter( 'get_the_author_display_name', 'launchpad_author_name_is_site', 20 );
+add_filter( 'get_the_author_nickname', 'launchpad_author_name_is_site', 20 );
+add_filter( 'get_the_author_user_nicename', 'launchpad_author_name_is_site', 20 );
+add_filter( 'get_the_author_user_login', 'launchpad_author_name_is_site', 20 );
+add_filter( 'get_the_author_first_name', 'launchpad_author_name_is_site', 20 );
+add_filter( 'get_the_author_last_name', '__return_empty_string', 20 );
+
+/**
+ * E-mail and website of an account are never printed on the front end.
+ *
+ * @param string $value Stored value.
+ * @return string
+ */
+function launchpad_author_contact_is_empty( $value ) {
+	return launchpad_hide_author_details() ? '' : $value;
+}
+add_filter( 'get_the_author_user_email', 'launchpad_author_contact_is_empty', 20 );
+add_filter( 'get_the_author_user_url', 'launchpad_author_contact_is_empty', 20 );
+add_filter( 'get_the_author_description', 'launchpad_author_contact_is_empty', 20 );
+
+/**
+ * Comments left by a registered user show the site name, not the account's.
+ *
+ * @param string     $author  Comment author name.
+ * @param string     $id      Comment ID.
+ * @param WP_Comment $comment Comment.
+ * @return string
+ */
+function launchpad_comment_author_is_site( $author, $id = '', $comment = null ) {
+	if ( $comment instanceof WP_Comment && $comment->user_id && launchpad_hide_author_details() ) {
+		return get_bloginfo( 'name' );
+	}
+	return $author;
+}
+add_filter( 'get_comment_author', 'launchpad_comment_author_is_site', 20, 3 );
+
+/**
+ * Author links point at the home page (the archives are 404s, and the real
+ * address spells out the account's slug).
+ *
+ * @param string $link Author archive URL.
+ * @return string
+ */
+function launchpad_author_link_is_home( $link ) {
+	return launchpad_hide_author_details() ? home_url( '/' ) : $link;
+}
+add_filter( 'author_link', 'launchpad_author_link_is_home', 20 );
+
+/**
+ * A Gravatar address is a hash of the e-mail, which can be matched back to
+ * it. Outside the admin area every avatar is the generic silhouette.
+ *
+ * @param array $args Avatar arguments.
+ * @return array
+ */
+function launchpad_avatar_without_email_hash( $args ) {
+	if ( launchpad_hide_author_details() ) {
+		$size        = isset( $args['size'] ) ? (int) $args['size'] : 96;
+		$args['url'] = 'https://secure.gravatar.com/avatar/?d=mm&s=' . $size;
+	}
+	return $args;
+}
+add_filter( 'pre_get_avatar_data', 'launchpad_avatar_without_email_hash', 20 );
+
+/**
+ * REST: posts carry no author ID or author link for visitors.
+ *
+ * @param WP_REST_Response $response Response.
+ * @return WP_REST_Response
+ */
+function launchpad_rest_hide_post_author( $response ) {
+	if ( $response instanceof WP_REST_Response && ! current_user_can( 'edit_posts' ) ) {
+		$data = $response->get_data();
+		if ( is_array( $data ) && array_key_exists( 'author', $data ) ) {
+			unset( $data['author'] );
+			$response->set_data( $data );
+		}
+		$response->remove_link( 'author' );
+	}
+	return $response;
+}
+
+function launchpad_rest_hide_post_author_hooks() {
+	foreach ( get_post_types( array( 'show_in_rest' => true ) ) as $type ) {
+		add_filter( "rest_prepare_{$type}", 'launchpad_rest_hide_post_author', 20 );
+	}
+}
+add_action( 'rest_api_init', 'launchpad_rest_hide_post_author_hooks', 20 );
+
+// Yoast SEO: no <meta name="author">, no "Written by" label for Slack / X, and
+// no author Person in the schema graph (the publisher stays the organisation).
+add_filter( 'wpseo_meta_author', '__return_false' );
+
+function launchpad_yoast_no_written_by( $data ) {
+	if ( is_array( $data ) ) {
+		unset( $data[ __( 'Written by', 'wordpress-seo' ) ], $data['Written by'] );
+	}
+	return $data;
+}
+add_filter( 'wpseo_enhanced_slack_data', 'launchpad_yoast_no_written_by' );
+
+function launchpad_yoast_no_author_piece( $pieces ) {
+	return array_filter(
+		(array) $pieces,
+		function ( $piece ) {
+			return ! ( is_object( $piece ) && 'Yoast\WP\SEO\Generators\Schema\Author' === get_class( $piece ) );
+		}
+	);
+}
+add_filter( 'wpseo_schema_graph_pieces', 'launchpad_yoast_no_author_piece', 20 );
+
+function launchpad_yoast_article_no_author( $data ) {
+	if ( is_array( $data ) ) {
+		unset( $data['author'] );
+	}
+	return $data;
+}
+add_filter( 'wpseo_schema_article', 'launchpad_yoast_article_no_author', 20 );
+
+
+/*------------------------------------*\
+    LOGIN
+\*------------------------------------*/
+
+/**
+ * The sign-in and lost-password screens say whether an account exists ("the
+ * password for … is incorrect", "there is no account with that e-mail"), which
+ * lets anyone test an address. One message for all of those cases.
+ *
+ * @param WP_Error $errors Login errors.
+ * @return WP_Error
+ */
+function launchpad_generic_login_errors( $errors ) {
+	if ( ! $errors instanceof WP_Error ) {
+		return $errors;
+	}
+	$telling = array( 'invalid_username', 'invalid_email', 'incorrect_password', 'invalidcombo' );
+
+	if ( array_intersect( $telling, $errors->get_error_codes() ) ) {
+		foreach ( $telling as $code ) {
+			$errors->remove( $code );
+		}
+		$errors->add( 'launchpad_login_failed', __( 'Those details were not recognised. Please check them and try again.', 'launchpad' ) );
+	}
+	return $errors;
+}
+add_filter( 'wp_login_errors', 'launchpad_generic_login_errors' );
+
+/**
+ * REST: a comment left by a registered user names the site, and carries no
+ * user ID. (The REST API reads the stored name directly, so the comment
+ * filter above does not reach it.)
+ *
+ * @param WP_REST_Response $response Response.
+ * @param WP_Comment       $comment  Comment.
+ * @return WP_REST_Response
+ */
+function launchpad_rest_hide_comment_author( $response, $comment ) {
+	if ( $response instanceof WP_REST_Response && $comment->user_id && ! current_user_can( 'edit_posts' ) ) {
+		$data = $response->get_data();
+		if ( is_array( $data ) ) {
+			if ( isset( $data['author_name'] ) ) {
+				$data['author_name'] = get_bloginfo( 'name' );
+			}
+			unset( $data['author'], $data['author_url'] );
+			$response->set_data( $data );
+		}
+		$response->remove_link( 'author' );
+	}
+	return $response;
+}
+add_filter( 'rest_prepare_comment', 'launchpad_rest_hide_comment_author', 20, 2 );
+
+// Yoast also points each page's WebPage entry at the author.
+add_filter( 'wpseo_schema_webpage', 'launchpad_yoast_article_no_author', 20 );
