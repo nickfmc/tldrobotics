@@ -1,8 +1,9 @@
 <?php
 /**
- * Use Case custom post type + Use Case Category taxonomy.
+ * Success Stories: the "use-case" custom post type + its category taxonomy.
+ * (Shown to visitors and editors as Success Stories; the internal names keep "use-case".)
  *
- * URLs: /use-cases/ (archive), /use-cases/{slug}/ (single), /use-case-category/{term}/ (term archive).
+ * URLs: /success-stories/ (archive), /success-stories/{slug}/ (single), /success-story-category/{term}/ (term archive).
  * Built the same way as News (inc/cpt-news.php) and shares its layouts and
  * styles: templates/archive-use-case.html, taxonomy-use-case-category.html and
  * single-use-case.html, with patterns/use-cases-archive.php.
@@ -14,8 +15,8 @@ defined( 'ABSPATH' ) || exit;
 add_action( 'init', 'gdt_use_case_reg' );
 
 function gdt_use_case_reg() {
-  $singular = 'Use Case';
-  $plural = 'Use Cases';
+  $singular = 'Success Story';
+  $plural = 'Success Stories';
   $labels = array(
     'name'                 => "$plural",
     'singular_name'        => "$singular",
@@ -43,17 +44,17 @@ function gdt_use_case_reg() {
     'query_var'            => true,
     'menu_position'        => 6,
     'menu_icon'            => 'dashicons-location-alt',
-    'rewrite'              => array( 'slug' => 'use-cases', 'with_front' => false ),
+    'rewrite'              => array( 'slug' => 'success-stories', 'with_front' => false ),
     'capability_type'      => 'post',
-    'has_archive'          => 'use-cases',
+    'has_archive'          => 'success-stories',
     'hierarchical'         => false,
     'supports'             => array( 'title', 'editor', 'excerpt', 'author', 'thumbnail', 'revisions', 'custom-fields' )
   );
   register_post_type( 'use-case', $args );
 
   // Use Case Category taxonomy (Airport, Industrial)
-  $singular = 'Use Case Category';
-  $plural = 'Use Case Categories';
+  $singular = 'Success Story Category';
+  $plural = 'Success Story Categories';
   $labels = array(
     'name'              => "$plural",
     'singular_name'     => "$singular",
@@ -75,7 +76,7 @@ function gdt_use_case_reg() {
     'show_ui'           => true,
     'show_admin_column' => true,
     'query_var'         => true,
-    'rewrite'           => array( 'slug' => 'use-case-category', 'with_front' => false )
+    'rewrite'           => array( 'slug' => 'success-story-category', 'with_front' => false )
   );
   register_taxonomy( 'use-case-category', array( 'use-case' ), $args );
 
@@ -94,7 +95,7 @@ function gdt_use_case_reg() {
  * Flush rewrites once after the CPT is first registered (or its rules change).
  */
 function gdt_use_case_flush_rewrites() {
-  $version = '1';
+  $version = '2';
   if ( get_option( 'gdt_use_case_rewrite_version' ) !== $version ) {
     flush_rewrite_rules( false );
     update_option( 'gdt_use_case_rewrite_version', $version );

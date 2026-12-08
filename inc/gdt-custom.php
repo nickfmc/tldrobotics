@@ -174,3 +174,14 @@ function launchpad_check_glb_filetype( $data, $file, $filename ) {
 	return $data;
 }
 add_filter( 'wp_check_filetype_and_ext', 'launchpad_check_glb_filetype', 10, 3 );
+
+
+/**
+ * Gravity Forms: the note above a form reads `* indicates required fields`,
+ * without the quotation marks the plugin puts around the asterisk.
+ */
+function launchpad_gform_required_legend( $legend ) {
+	// Only the pair wrapped round the indicator, not the quotes inside its markup.
+	return preg_replace( '/^\s*(?:&quot;|")(.+?)(?:&quot;|")(\s+indicates\b)/s', '$1$2', (string) $legend );
+}
+add_filter( 'gform_required_legend', 'launchpad_gform_required_legend' );

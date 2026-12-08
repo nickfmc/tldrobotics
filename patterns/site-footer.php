@@ -15,7 +15,7 @@ $columns = array(
 		'Autonomous Driving System' => '/products/autonomous-driving-system/',
 	),
 	array(
-		'Use Cases'          => '/use-cases/',
+		'Success Stories'    => '/success-stories/',
 		'About TLD Robotics' => '/about-us/',
 		'News &amp; Insights' => '/news-insights/',
 		'Contact'            => '/contact/',

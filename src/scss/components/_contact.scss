@@ -116,6 +116,10 @@
   line-height: 1.43;
 }
 
+// The required-fields note belongs to the title: pull the form up so the note
+// sits just under it (the card spaces its children 18px apart).
+.pat-contact__card-title + .gform_wrapper:has(.gform_required_legend) { margin-top: -10px; }
+
 // The submit button spans the form, as in the wireframe
 // (!important: Gravity Forms sizes the button from its own per-form variables)
 .pat-contact__card .gform_wrapper .gform_button { width: 100% !important; }

@@ -19,8 +19,8 @@ $items = array(
 	array( 'Simplify Charging, Reduce Downtime', 'EZDolly runs on a lithium-ion battery and charges automatically. That means fewer charging tasks for your team and more time to keep cargo moving.' ),
 );
 $image = launchpad_pattern_image( 'ezdolly/ezdolly-render.webp' );
-// 3D model from the Media Library (ezdolly.glb); the image shows while it loads, or alone when the model is missing.
-$model = launchpad_pattern_image( 'ezdolly/ezdolly.glb' );
+// 3D model from the Media Library (ezdolly-v2.glb); the image shows while it loads, or alone when the model is missing.
+$model = launchpad_pattern_image( 'ezdolly/ezdolly-v2.glb' );
 ?>
 <!-- wp:generateblocks/element {"uniqueId":"f3300100","tagName":"div","align":"full","className":"alignfull o-section pat-tech-benefits pat-product-benefits"} -->
 <div class="alignfull o-section pat-tech-benefits pat-product-benefits">

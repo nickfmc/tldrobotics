@@ -189,6 +189,14 @@ $gf: ".gform_wrapper.gform-theme--framework:is(#gf-specificity, .gform-theme):is
   }
 
   textarea { min-height: 92px; }
+
+  // A dropdown still on its "Select an option" prompt reads as a placeholder;
+  // the choices in the open list keep the normal text colour.
+  select:has(option.gf_placeholder:checked) {
+    color: var(--gf-ctrl-placeholder-color) !important;
+
+    option:not(.gf_placeholder) { color: var(--gf-ctrl-color); }
+  }
 }
 
 // Confirmation shown in place of the form after a successful submission
@@ -204,6 +212,8 @@ $gf: ".gform_wrapper.gform-theme--framework:is(#gf-specificity, .gform-theme):is
 .gform_wrapper .gform_required_legend {
   color: inherit;
   font-size: 14px;
+  line-height: 1.4;
+  margin: 0 0 20px; // clear of the first field label
 
   .gfield_required { color: inherit; }
 }

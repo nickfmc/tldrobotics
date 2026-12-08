@@ -17,7 +17,7 @@ $applications = array(
 		'application-industrial.webp',
 		'Bosch Case Study',
 		'See how Bosch is using the EZTow tow tractor to automate a critical manufacturing process at its facility in Blaj, Romania.',
-		'/use-cases/bosch-autonomous-tow-tractor/',
+		'/success-stories/bosch-autonomous-tow-tractor/',
 		'logo-bosch.svg',
 		'Bosch',
 	),
@@ -45,7 +45,7 @@ $applications = array(
         <!-- wp:generateblocks/element {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"div","className":"pat-home-application__body","styles":{"display":"flex","flexDirection":"column","rowGap":"12px"},"css":".gb-element-<?php echo esc_attr( $gb ); ?>{display:flex;flex-direction:column;row-gap:12px}"} -->
         <div class="gb-element-<?php echo esc_attr( $gb ); ?> pat-home-application__body">
             <!-- wp:launchpad/eyebrow-heading -->
-            <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">TLD Robotics Use Cases</span><span class="c-eyebrow-heading__text"><?php echo esc_html( $application[0] ); ?></span></h2>
+            <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">TLD Robotics Success Stories</span><span class="c-eyebrow-heading__text"><?php echo esc_html( $application[0] ); ?></span></h2>
             <!-- /wp:launchpad/eyebrow-heading -->
             <!-- wp:paragraph -->
             <p><?php echo esc_html( $application[1] ); ?></p>
@@ -54,14 +54,14 @@ $applications = array(
             <!-- wp:generateblocks/element {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"div","className":"c-buttons pat-buttons","styles":{"alignItems":"center","columnGap":"var(--wp--style--block-gap,0.5em)","display":"flex","flexWrap":"wrap","rowGap":"var(--wp--style--block-gap,0.5em)"},"css":".gb-element-<?php echo esc_attr( $gb ); ?>{align-items:center;column-gap:var(--wp--style--block-gap,0.5em);display:flex;flex-wrap:wrap;row-gap:var(--wp--style--block-gap,0.5em)}"} -->
             <div class="gb-element-<?php echo esc_attr( $gb ); ?> c-buttons pat-buttons">
                 <?php $gb = sprintf( 'e07002%02x', $b2 = ( $b2 ?? 0 ) + 1 ); ?>
-                <!-- wp:generateblocks/text {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"a","htmlAttributes":{"href":"/use-cases/"},"className":"c-btn c-btn--blue"} -->
-                <a class="gb-text c-btn c-btn--blue" href="/use-cases/">See Autonomy at Work</a>
+                <!-- wp:generateblocks/text {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"a","htmlAttributes":{"href":"/success-stories/"},"className":"c-btn c-btn--blue"} -->
+                <a class="gb-text c-btn c-btn--blue" href="/success-stories/">See Autonomy at Work</a>
                 <!-- /wp:generateblocks/text -->
             </div>
             <!-- /wp:generateblocks/element -->
 
             <?php $gb = sprintf( 'a06004%02x', $n4 = ( $n4 ?? 0 ) + 1 ); ?>
-            <!-- wp:generateblocks/element {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"div","className":"pat-home-usecase","styles":{"display":"flex","alignItems":"center","justifyContent":"space-between","columnGap":"clamp(20px,1.417vw,34px)","rowGap":"clamp(20px,1.417vw,34px)","@media (max-width:767px)":{"alignItems":"flex-start","flexDirection":"column"}},"css":".gb-element-<?php echo esc_attr( $gb ); ?>{align-items:center;column-gap:clamp(20px,1.417vw,34px);display:flex;justify-content:space-between;row-gap:clamp(20px,1.417vw,34px)}@media (max-width:767px){.gb-element-<?php echo esc_attr( $gb ); ?>{align-items:flex-start;flex-direction:column}}"} -->
+            <!-- wp:generateblocks/element {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"div","className":"pat-home-usecase","styles":{"display":"flex","alignItems":"center","justifyContent":"space-between","columnGap":"clamp(20px,1.417vw,34px)","rowGap":"clamp(20px,1.417vw,34px)","@media (max-width:1200px)":{"alignItems":"flex-start","flexDirection":"column-reverse"}},"css":".gb-element-<?php echo esc_attr( $gb ); ?>{align-items:center;column-gap:clamp(20px,1.417vw,34px);display:flex;justify-content:space-between;row-gap:clamp(20px,1.417vw,34px)}@media (max-width:1200px){.gb-element-<?php echo esc_attr( $gb ); ?>{align-items:flex-start;flex-direction:column-reverse}}"} -->
             <div class="gb-element-<?php echo esc_attr( $gb ); ?> pat-home-usecase">
                 <?php $gb = sprintf( 'a06005%02x', $n5 = ( $n5 ?? 0 ) + 1 ); ?>
                 <!-- wp:generateblocks/element {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"div","className":"pat-home-usecase__copy","styles":{"display":"flex","flexDirection":"column","rowGap":"12px"},"css":".gb-element-<?php echo esc_attr( $gb ); ?>{display:flex;flex-direction:column;row-gap:12px}"} -->

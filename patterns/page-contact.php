@@ -15,7 +15,7 @@ $points = array(
 		array(
 			'<strong>FRANCE</strong><br>21 Boulevard de la Marquette, Hall B<br>31000 Toulouse, France',
 			'<strong>GERMANY</strong><br>Kastanienallee 84<br>10435 Berlin-Bezirk Pankow, Germany',
-			'<strong>USA</strong><br>812 Bloomfield Avenue<br>Windsor, CT 06095, USA',
+			'<strong>USA</strong><br>1350 East Touhy Avenue, Suite 200,<br>Des Plaines, Illinois 60018,<br>USA',
 		),
 	),
 	array( 'Email Address', array( '<a href="mailto:info@tld-robotics.com">info@tld-robotics.com</a>' ) ),

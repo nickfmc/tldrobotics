@@ -37,8 +37,8 @@ defined( 'ABSPATH' ) || exit;
                 <!-- wp:generateblocks/text {"uniqueId":"e0500200","tagName":"a","htmlAttributes":{"href":"/contact/"},"className":"c-btn c-btn--blue"} -->
                 <a class="gb-text c-btn c-btn--blue" href="/contact/">Contact Us</a>
                 <!-- /wp:generateblocks/text -->
-                <!-- wp:generateblocks/text {"uniqueId":"e0500300","tagName":"a","htmlAttributes":{"href":"/use-cases/"},"className":"c-btn c-btn--outline"} -->
-                <a class="gb-text c-btn c-btn--outline" href="/use-cases/">See Use Cases</a>
+                <!-- wp:generateblocks/text {"uniqueId":"e0500300","tagName":"a","htmlAttributes":{"href":"/success-stories/"},"className":"c-btn c-btn--outline"} -->
+                <a class="gb-text c-btn c-btn--outline" href="/success-stories/">See Success Stories</a>
                 <!-- /wp:generateblocks/text -->
             </div>
             <!-- /wp:generateblocks/element -->

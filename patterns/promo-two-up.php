@@ -9,7 +9,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $promos = array(
-	array( 'Use Cases', '70 Use Cases Lorem ipsum dolor site amet consect adipise elit mattis ligula', 'CTA to Use Cases', '/use-cases/', 'application-industrial.webp' ),
+	array( 'Success Stories', '70 Success Stories Lorem ipsum dolor site amet consect adipise elit mattis ligula', 'CTA to Success Stories', '/success-stories/', 'application-industrial.webp' ),
 	array( 'About', '70 About Lorem ipsum dolor site amet consect adipise elit mattis ligula', 'CTA to About', '/about-us/', 'company-1.webp' ),
 );
 ?>

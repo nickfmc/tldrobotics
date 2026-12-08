@@ -14,7 +14,7 @@ $cases = array(
 	array(
 		'Bosch Automates Towing Across Three Shifts for 24/7 Operations',
 		'At its Blaj facility in Romania, Bosch uses EZTow to automate towing along a 1.6-mile route across three shifts, seven days a week. Explore how the deployment fits into the plant’s existing manufacturing flow and supports Bosch’s goals to improve efficiency and safety while reducing operating costs.',
-		'/use-cases/bosch-autonomous-tow-tractor/',
+		'/success-stories/bosch-autonomous-tow-tractor/',
 		'eztow/eztow-case-bosch.webp',
 		'EZTow towing a cargo container across a concrete yard',
 	),
@@ -33,7 +33,7 @@ $cases = array(
     <!-- wp:generateblocks/element {"uniqueId":"f0500200","tagName":"div","className":"pat-tech-split-head","styles":{"display":"grid","gridTemplateColumns":"minmax(0,508fr) minmax(0,1578fr)","columnGap":"clamp(20px,1.333vw,32px)","rowGap":"clamp(20px,1.333vw,32px)","alignItems":"start","@media (max-width:991px)":{"gridTemplateColumns":"minmax(0,1fr)"}},"css":".gb-element-f0500200{align-items:start;column-gap:clamp(20px,1.333vw,32px);display:grid;grid-template-columns:minmax(0,508fr) minmax(0,1578fr);row-gap:clamp(20px,1.333vw,32px)}@media (max-width:991px){.gb-element-f0500200{grid-template-columns:minmax(0,1fr)}}"} -->
     <div class="gb-element-f0500200 pat-tech-split-head">
         <!-- wp:launchpad/eyebrow-heading {"className":"is-style-h2-lg"} -->
-        <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-h2-lg"><span class="is-eyebrow">System Use Cases</span><span class="c-eyebrow-heading__text">See EZTow in Action</span></h2>
+        <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-h2-lg"><span class="is-eyebrow">EZTow Success Stories</span><span class="c-eyebrow-heading__text">See EZTow in Action</span></h2>
         <!-- /wp:launchpad/eyebrow-heading -->
         <!-- wp:paragraph {"className":"pat-tech-split-head__lede is-style-subhead"} -->
         <p class="pat-tech-split-head__lede is-style-subhead">Learn how airport and industrial teams are putting EZTow to work in their day-to-day operations. Explore the challenges that led them to driverless towing, how they introduced the vehicles into existing workflows, and what deployment looks like on a working site. These stories connect the technology with the people, processes, and decisions behind it. Discover how EZTow could support your own routes and needs.</p>

@@ -132,3 +132,15 @@ gap: 24px;
     text-decoration: underline;
   }
 }
+
+// A page that ends on the Contact CTA (patterns/home-cta.php): the CTA already
+// closes the page, so the footer drops its top rule. Every wrapper between
+// <main> and the CTA has to be the last one, or something else sits between.
+.pat-main:has(
+  > .pat-home-cta:last-child,
+  > :last-child > .pat-home-cta:last-child,
+  > :last-child > :last-child > .pat-home-cta:last-child,
+  > :last-child > :last-child > :last-child > .pat-home-cta:last-child
+) + .c-page-footer .c-site-footer {
+  border-top-color: transparent;
+}

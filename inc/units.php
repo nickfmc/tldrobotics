@@ -105,3 +105,35 @@ function launchpad_units_head_script() {
 	wp_enqueue_script( 'launchpad-units-head', get_theme_file_uri( 'build/units-head.js' ), array(), filemtime( $path ), false );
 }
 add_action( 'wp_enqueue_scripts', 'launchpad_units_head_script', 1 );
+
+
+/**
+ * A second unit toggle above the specification tables and grids, so visitors
+ * can switch where the numbers are. Added at render time, so page content
+ * holds no copy of it; same markup as the header toggle, and unit-toggle.js
+ * keeps every toggle on the page in step.
+ *
+ * Goes in at the top of: .pat-spec-table (launchpad_pattern_spec_table()) and
+ * any .pat-tech-specs__grid that shows a unit value.
+ */
+function launchpad_units_inline_toggle( $content, $block ) {
+	if ( is_admin() || 'generateblocks/element' !== ( $block['blockName'] ?? '' ) ) {
+		return $content;
+	}
+
+	$classes = preg_split( '/\s+/', (string) ( $block['attrs']['className'] ?? '' ) );
+	$table   = in_array( 'pat-spec-table', $classes, true );
+	$grid    = in_array( 'pat-tech-specs__grid', $classes, true ) && false !== strpos( $content, 'class="unit-value"' );
+
+	if ( ! $table && ! $grid ) {
+		return $content;
+	}
+
+	ob_start();
+	get_template_part( 'template-part/navigation/unit-toggle', null, array( 'label' => true ) );
+	$toggle = '<div class="c-unit-toggle-row">' . trim( ob_get_clean() ) . '</div>';
+
+	// Straight after the element's own opening tag.
+	return preg_replace( '/^(\s*<[a-z0-9]+\b[^>]*>)/i', '$1' . $toggle, $content, 1 );
+}
+add_filter( 'render_block', 'launchpad_units_inline_toggle', 10, 2 );

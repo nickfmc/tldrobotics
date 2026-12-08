@@ -36,7 +36,7 @@ $promos = array(
         <!-- wp:generateblocks/element {"uniqueId":"<?php echo esc_attr( $gb ); ?>","tagName":"div","className":"c-promo-two-up__item pat-tech-products__item"} -->
         <div class="c-promo-two-up__item pat-tech-products__item">
             <!-- wp:launchpad/eyebrow-heading -->
-            <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">More Products From TLD Robotics</span><span class="c-eyebrow-heading__text"><?php echo esc_html( $promo[0] ); ?></span></h2>
+            <h2 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading"><span class="is-eyebrow">More From TLD Robotics</span><span class="c-eyebrow-heading__text"><?php echo esc_html( $promo[0] ); ?></span></h2>
             <!-- /wp:launchpad/eyebrow-heading -->
             <!-- wp:paragraph -->
             <p><?php echo launchpad_unit_text( $promo[1] ); ?></p>

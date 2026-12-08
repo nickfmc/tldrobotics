@@ -573,6 +573,8 @@ $lead = array( '{{30,865 lbs|14 t}}', 'Autonomous towing capacity' );
 <p class="pat-tech-spec__title"><?php echo launchpad_unit_text( $lead[0] ); ?></p>
 ```
 
-It escapes the text and turns each token into `<span class="unit-value" data-us="…" data-metric="…">…</span>`. See `patterns/eztow-specs.php` and `patterns/dolly-faq.php`.
+It escapes the text and turns each token into `<span class="unit-value" data-us="…" data-metric="…">…</span>`. See `patterns/dolly-faq.php`.
+
+The EZTow and EZDolly specifications are a table, not cards: `launchpad_pattern_spec_table( $groups, $prefix )` (`inc/gdt-gutenberg.php`) prints a heading and a core Table block per group, three columns (specification, value, details), and expands the same `{{US|Metric}}` tokens. Styles: `.pat-spec-table` in `_product.scss`. On a page, the client edits cells and adds rows with the Table block's own controls.
 
 Remember that pages already built from a pattern keep their own copy in the database: changing a value in a pattern does not change those pages. Edit the page (toolbar **US / Metric value**) or extend `migrations/migrate-unit-values.php`.

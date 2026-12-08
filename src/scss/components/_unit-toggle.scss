@@ -14,9 +14,17 @@ html[data-units="metric"] .unit-value:not(.is-ready) { visibility: hidden; }
 
 // ++ The toggle +++++++++++++++++++++++++++++++++
 // Square-edged segmented switch (style guide: controls and panels are square).
+// In the header it stays quiet: a hairline frame, grey text, and a soft tint
+// on the chosen option. The copy above the specification tables is the
+// prominent one (see "In the page" below).
 .c-unit-toggle {
-  --unit-toggle-ink: var(--wp--preset--color--primary);
-  --unit-toggle-on-ink: var(--wp--preset--color--white);
+  --unit-toggle-ink: var(--wp--preset--color--primary); // tooltip, label
+  --unit-toggle-on-ink: var(--wp--preset--color--white); // tooltip text
+  --unit-toggle-line: #c9d3de;
+  --unit-toggle-off: #6b7280; // Medium Grey
+  --unit-toggle-hover: rgba(221, 229, 237, 0.5); // Mist
+  --unit-toggle-chosen-bg: var(--wp--preset--color--mist);
+  --unit-toggle-chosen-ink: var(--wp--preset--color--primary);
 
   align-items: center;
   display: inline-flex;
@@ -26,7 +34,7 @@ html[data-units="metric"] .unit-value:not(.is-ready) { visibility: hidden; }
 }
 
 .c-unit-toggle__label {
-  color: var(--unit-toggle-ink);
+  color: var(--unit-toggle-off);
   font-family: var(--font-secondary);
   font-size: 14px;
   font-weight: 700;
@@ -35,7 +43,7 @@ html[data-units="metric"] .unit-value:not(.is-ready) { visibility: hidden; }
 }
 
 .c-unit-toggle__options {
-  border: 1px solid var(--unit-toggle-ink);
+  border: 1px solid var(--unit-toggle-line);
   display: inline-flex;
   position: relative; // anchors the tooltip
 }
@@ -45,24 +53,24 @@ html[data-units="metric"] .unit-value:not(.is-ready) { visibility: hidden; }
   background: transparent;
   border: 0;
   border-radius: 0;
-  color: var(--unit-toggle-ink);
+  color: var(--unit-toggle-off);
   cursor: pointer;
   font-family: var(--font-secondary);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1;
   margin: 0;
-  min-height: 28px;
-  padding: 0 10px;
+  min-height: 24px;
+  padding: 0 8px;
   text-transform: uppercase;
   transition: background-color 180ms ease, color 180ms ease;
 
-  &:hover { background-color: var(--wp--preset--color--mist); }
+  &:hover { background-color: var(--unit-toggle-hover); }
 
   &[aria-pressed="true"] {
-    background-color: var(--unit-toggle-ink);
-    color: var(--unit-toggle-on-ink);
+    background-color: var(--unit-toggle-chosen-bg);
+    color: var(--unit-toggle-chosen-ink);
   }
 
   &:focus-visible { outline-offset: 2px; }
@@ -73,7 +81,7 @@ html[data-units="metric"] .unit-value:not(.is-ready) { visibility: hidden; }
 // option already chosen; see unit-toggle.php). TLD Blue and square, like the
 // switch. The bubble lines up with the right edge of the switch so it stays on
 // screen; the pointer is offset to the middle of its own option (offsets follow
-// the option widths: US about 37px, Metric about 67px in the header).
+// the option widths: US about 31px, Metric about 59px in the header).
 .c-unit-toggle__option::before,
 .c-unit-toggle__option::after {
   opacity: 0;
@@ -89,11 +97,11 @@ html[data-units="metric"] .unit-value:not(.is-ready) { visibility: hidden; }
   border-bottom-color: var(--unit-toggle-ink);
   border-top-width: 0;
   content: "";
-  right: 27px; // middle of Metric
+  right: 24px; // middle of Metric
   top: calc(100% + 4px);
 }
 
-.c-unit-toggle__option[data-unit="us"]::before { right: 79px; } // middle of US
+.c-unit-toggle__option[data-unit="us"]::before { right: 69px; } // middle of US
 
 .c-unit-toggle__option::after {
   background: var(--unit-toggle-ink);
@@ -136,6 +144,11 @@ html[data-units="metric"] .unit-value:not(.is-ready) { visibility: hidden; }
 .c-cl-mobile-nav-footer .c-unit-toggle {
   --unit-toggle-ink: var(--wp--preset--color--white);
   --unit-toggle-on-ink: var(--wp--preset--color--navy);
+  --unit-toggle-line: rgba(255, 255, 255, 0.4);
+  --unit-toggle-off: rgba(255, 255, 255, 0.72);
+  --unit-toggle-hover: rgba(255, 255, 255, 0.1);
+  --unit-toggle-chosen-bg: rgba(255, 255, 255, 0.2);
+  --unit-toggle-chosen-ink: var(--wp--preset--color--white);
 
   align-self: flex-start;
   margin-inline: 0;
@@ -164,7 +177,45 @@ html[data-units="metric"] .unit-value:not(.is-ready) { visibility: hidden; }
     font-size: 14px;
     min-height: 40px; // comfortable touch target
     padding: 0 16px;
+  }
+}
 
-    &:hover:not([aria-pressed="true"]) { background-color: rgba(255, 255, 255, 0.15); }
+
+// ++ In the page +++++++++++++++++++++++++++++++
+// Above the specification tables and grids (added by
+// launchpad_units_inline_toggle() in inc/units.php). Right-aligned, on the dark
+// section, and the clear one of the two: white frame, solid chosen option.
+.c-unit-toggle-row {
+  display: flex;
+  grid-column: 1 / -1; // inside a card grid it takes a row of its own
+  justify-content: flex-end;
+  margin-bottom: 20px;
+
+  .c-unit-toggle {
+    --unit-toggle-ink: var(--wp--preset--color--white);
+    --unit-toggle-on-ink: var(--wp--preset--color--navy);
+    --unit-toggle-line: rgba(255, 255, 255, 0.7);
+    --unit-toggle-off: var(--wp--preset--color--white);
+    --unit-toggle-hover: rgba(255, 255, 255, 0.12);
+    --unit-toggle-chosen-bg: var(--wp--preset--color--white);
+    --unit-toggle-chosen-ink: var(--wp--preset--color--navy);
+
+    margin-inline: 0;
+  }
+
+  .c-unit-toggle__label {
+    color: rgba(255, 255, 255, 0.72);
+    font-family: var(--font-primary);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  .c-unit-toggle__option {
+    font-size: 12px;
+    min-height: 32px;
+    padding: 0 12px;
+
+    &::before { right: 31px; } // middle of Metric at this size
+    &[data-unit="us"]::before { right: 89px; }
   }
 }

@@ -20,11 +20,11 @@ defined( 'ABSPATH' ) || exit;
             <!-- wp:generateblocks/element {"uniqueId":"f1000400","tagName":"div","className":"c-news-hero__intro pat-news-hero__intro"} -->
             <div class="c-news-hero__intro pat-news-hero__intro">
                 <!-- wp:launchpad/eyebrow-heading {"tagName":"h1","className":"is-style-display"} -->
-                <h1 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-display"><span class="is-eyebrow">Success Stories</span><span class="c-eyebrow-heading__text">Autonomous Material Handling Use Cases</span></h1>
+                <h1 class="wp-block-launchpad-eyebrow-heading c-eyebrow-heading is-style-display"><span class="is-eyebrow">Success Stories</span><span class="c-eyebrow-heading__text">Autonomous Material Handling Success Stories</span></h1>
                 <!-- /wp:launchpad/eyebrow-heading -->
 
                 <!-- wp:paragraph {"className":"c-news-hero__lede"} -->
-                <p class="c-news-hero__lede">Explore autonomous material handling use cases, including real-world cargo and container transport success stories, from airport and industrial operations.</p>
+                <p class="c-news-hero__lede">Explore autonomous material handling success stories, including real-world cargo and container transport, from airport and industrial operations.</p>
                 <!-- /wp:paragraph -->
 
                 <!-- wp:generateblocks/element {"uniqueId":"f1000500","tagName":"div","className":"c-news-filters pat-news-filters"} -->
@@ -95,7 +95,7 @@ defined( 'ABSPATH' ) || exit;
 
             <!-- wp:generateblocks/query-no-results -->
                 <!-- wp:paragraph {"className":"pat-news-grid__empty"} -->
-                <p class="pat-news-grid__empty">No use cases here yet. Try another category.</p>
+                <p class="pat-news-grid__empty">No success stories here yet. Try another category.</p>
                 <!-- /wp:paragraph -->
             <!-- /wp:generateblocks/query-no-results -->
 

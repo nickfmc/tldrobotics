@@ -617,12 +617,12 @@
   .wp-block-read-more:hover { color: var(--wp--preset--color--primary); }
 }
 
+// Title, with the "All …" button underneath it
 .c-news-related__head {
-  align-items: flex-end;
+  align-items: flex-start;
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px 40px;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 20px;
   margin-bottom: fluid(32, 58);
 }
 

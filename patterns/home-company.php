@@ -33,7 +33,7 @@ defined( 'ABSPATH' ) || exit;
         </div>
         <!-- /wp:generateblocks/element -->
 
-        <!-- wp:generateblocks/element {"uniqueId":"a0900400","tagName":"div","className":"pat-home-company__media","styles":{"display":"grid","gridTemplateColumns":"repeat(2,minmax(0,1fr))","columnGap":"clamp(16px,1.333vw,32px)","rowGap":"clamp(16px,1.333vw,32px)"},"css":".gb-element-a0900400{column-gap:clamp(16px,1.333vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(16px,1.333vw,32px)}"} -->
+        <!-- wp:generateblocks/element {"uniqueId":"a0900400","tagName":"div","className":"pat-home-company__media","styles":{"display":"grid","gridTemplateColumns":"repeat(2,minmax(0,1fr))","columnGap":"clamp(16px,1.333vw,32px)","rowGap":"clamp(16px,1.333vw,32px)","@media (max-width:1200px)":{"gridTemplateColumns":"minmax(0,1fr)"}},"css":".gb-element-a0900400{column-gap:clamp(16px,1.333vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(16px,1.333vw,32px)}@media (max-width:1200px){.gb-element-a0900400{grid-template-columns:minmax(0,1fr)}}"} -->
         <div class="gb-element-a0900400 pat-home-company__media">
             <?php echo launchpad_pattern_image_block( 'company-1.webp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
             <?php echo launchpad_pattern_image_block( 'company-2.webp' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

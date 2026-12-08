@@ -197,6 +197,53 @@ function launchpad_pattern_image_block( $file, $args = array() ) {
 
 
 /**
+ * Specification table markup for a product page (patterns/eztow-specs.php,
+ * dolly-specs.php): a row of column labels, then one heading and one core
+ * Table block per group. Styled by .pat-spec-table in _product.scss.
+ *
+ * Each table carries its own header row for screen readers (hidden on
+ * screen); the visible column labels are decorative, so they are aria-hidden.
+ *
+ * @param array  $groups Group title => rows of [ specification, value, details ].
+ *                       Copy may carry {{US|Metric}} tokens (launchpad_unit_text()).
+ * @param string $prefix Six hex characters that start this pattern's uniqueIds.
+ * @return string Serialized block markup.
+ */
+function launchpad_pattern_spec_table( array $groups, string $prefix ): string {
+	$prefix  = preg_replace( '/[^a-f0-9]/', '', $prefix );
+	$columns = array( 'Specification', 'Value', 'Details' );
+
+	$out  = "<!-- wp:generateblocks/element {\"uniqueId\":\"{$prefix}01\",\"tagName\":\"div\",\"className\":\"pat-spec-table\"} -->\n";
+	$out .= "<div class=\"pat-spec-table\">\n";
+
+	$out .= "<!-- wp:generateblocks/element {\"uniqueId\":\"{$prefix}02\",\"tagName\":\"div\",\"htmlAttributes\":{\"aria-hidden\":\"true\"},\"className\":\"pat-spec-table__cols\"} -->\n";
+	$out .= "<div class=\"pat-spec-table__cols\" aria-hidden=\"true\">\n";
+	foreach ( $columns as $column ) {
+		$out .= "<!-- wp:paragraph -->\n<p>" . esc_html( $column ) . "</p>\n<!-- /wp:paragraph -->\n";
+	}
+	$out .= "</div>\n<!-- /wp:generateblocks/element -->\n";
+
+	$head = '<thead><tr><th>' . implode( '</th><th>', array_map( 'esc_html', $columns ) ) . '</th></tr></thead>';
+
+	foreach ( $groups as $title => $rows ) {
+		$out .= "<!-- wp:heading {\"level\":3,\"className\":\"pat-spec-table__group\"} -->\n";
+		$out .= '<h3 class="wp-block-heading pat-spec-table__group">' . esc_html( $title ) . "</h3>\n<!-- /wp:heading -->\n";
+
+		$body = '';
+		foreach ( $rows as $row ) {
+			$body .= '<tr><td>' . implode( '</td><td>', array_map( 'launchpad_unit_text', $row ) ) . '</td></tr>';
+		}
+
+		$out .= "<!-- wp:table {\"className\":\"pat-spec-table__table\"} -->\n";
+		$out .= '<figure class="wp-block-table pat-spec-table__table"><table class="has-fixed-layout">' . $head . '<tbody>' . $body . "</tbody></table></figure>\n";
+		$out .= "<!-- /wp:table -->\n";
+	}
+
+	return $out . "</div>\n<!-- /wp:generateblocks/element -->";
+}
+
+
+/**
  * GenerateBlocks Media block markup for a pattern image that fills its container
  * (the background of a hero or card). See launchpad_pattern_image().
  *

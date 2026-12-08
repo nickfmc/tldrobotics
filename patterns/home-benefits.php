@@ -20,7 +20,7 @@ $benefits = array(
 <!-- wp:generateblocks/element {"uniqueId":"a0300100","tagName":"div","align":"full","className":"alignfull o-section pat-home-benefits"} -->
 <div class="alignfull o-section pat-home-benefits">
 
-    <!-- wp:generateblocks/element {"uniqueId":"a0300200","tagName":"div","className":"pat-home-benefits__inner","styles":{"display":"grid","gridTemplateColumns":"minmax(0,462fr) minmax(0,1632fr)","columnGap":"32px","rowGap":"32px","alignItems":"start","@media (max-width:991px)":{"gridTemplateColumns":"minmax(0,1fr)"}},"css":".gb-element-a0300200{align-items:start;column-gap:32px;display:grid;grid-template-columns:minmax(0,462fr) minmax(0,1632fr);row-gap:32px}@media (max-width:991px){.gb-element-a0300200{grid-template-columns:minmax(0,1fr)}}"} -->
+    <!-- wp:generateblocks/element {"uniqueId":"a0300200","tagName":"div","className":"pat-home-benefits__inner","styles":{"display":"grid","gridTemplateColumns":"minmax(0,462fr) minmax(0,1632fr)","columnGap":"32px","rowGap":"32px","alignItems":"start","@media (max-width:1240px)":{"gridTemplateColumns":"minmax(0,1fr)"}},"css":".gb-element-a0300200{align-items:start;column-gap:32px;display:grid;grid-template-columns:minmax(0,462fr) minmax(0,1632fr);row-gap:32px}@media (max-width:1240px){.gb-element-a0300200{grid-template-columns:minmax(0,1fr)}}"} -->
     <div class="gb-element-a0300200 pat-home-benefits__inner">
 
         <!-- wp:generateblocks/element {"uniqueId":"a0300300","tagName":"div","className":"pat-home-benefits__intro","styles":{"display":"flex","flexDirection":"column","rowGap":"12px"},"css":".gb-element-a0300300{display:flex;flex-direction:column;row-gap:12px}"} -->
@@ -31,7 +31,7 @@ $benefits = array(
         </div>
         <!-- /wp:generateblocks/element -->
 
-        <!-- wp:generateblocks/element {"uniqueId":"a0300400","tagName":"div","className":"pat-home-benefits__list","styles":{"display":"grid","gridTemplateColumns":"repeat(4,minmax(0,1fr))","columnGap":"clamp(24px,1.458vw,35px)","rowGap":"clamp(24px,1.458vw,35px)","@media (max-width:991px)":{"gridTemplateColumns":"repeat(2,minmax(0,1fr))"},"@media (max-width:767px)":{"gridTemplateColumns":"minmax(0,1fr)"}},"css":".gb-element-a0300400{column-gap:clamp(24px,1.458vw,35px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:clamp(24px,1.458vw,35px)}@media (max-width:991px){.gb-element-a0300400{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:767px){.gb-element-a0300400{grid-template-columns:minmax(0,1fr)}}"} -->
+        <!-- wp:generateblocks/element {"uniqueId":"a0300400","tagName":"div","className":"pat-home-benefits__list","styles":{"display":"grid","gridTemplateColumns":"repeat(4,minmax(0,1fr))","columnGap":"clamp(24px,1.458vw,35px)","rowGap":"clamp(24px,1.458vw,35px)","@media (max-width:1240px)":{"gridTemplateColumns":"repeat(2,minmax(0,1fr))"},"@media (max-width:767px)":{"gridTemplateColumns":"minmax(0,1fr)"}},"css":".gb-element-a0300400{column-gap:clamp(24px,1.458vw,35px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:clamp(24px,1.458vw,35px)}@media (max-width:1240px){.gb-element-a0300400{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:767px){.gb-element-a0300400{grid-template-columns:minmax(0,1fr)}}"} -->
         <div class="gb-element-a0300400 pat-home-benefits__list">
             <?php for ( $i = 1; $i <= 4; $i++ ) : ?>
             <?php $gb = sprintf( 'a03005%02x', $n5 = ( $n5 ?? 0 ) + 1 ); ?>
