@@ -42,6 +42,8 @@ module.exports = {
 		'editor': path.resolve( __dirname, 'src/editor.js' ),
 		// Sets <html data-units> before first paint (loaded in <head>; CSP forbids inline)
 		'units-head': path.resolve( __dirname, 'src/js/units-head.js' ),
+		// Starts Google Tag Manager / Google tag from Settings → Tracking (inc/tracking.php)
+		'tracking-head': path.resolve( __dirname, 'src/js/tracking-head.js' ),
 		// Theme blocks
 		'search-trigger':  path.resolve( __dirname, 'blocks/search-trigger/index.js' ),
 		'eyebrow-heading': path.resolve( __dirname, 'blocks/eyebrow-heading/index.js' ),

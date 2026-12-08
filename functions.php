@@ -34,3 +34,6 @@ require_once get_template_directory() . '/inc/gdt-custom.php';
 
 // US / Metric unit values (helper, [unit] shortcode, head script).
 require_once get_template_directory() . '/inc/units.php';
+
+// Google Tag Manager / Google tag (Settings → Tracking).
+require_once get_template_directory() . '/inc/tracking.php';
